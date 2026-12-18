@@ -1,4 +1,5 @@
-export const briefs = [
+import { scheduled } from './scheduled';
+const initialBriefs = [
   {
     slug: "prompt-dai-hay-vi-du",
     title: "Prompt dài hơn có cứu được một bản tóm tắt dở?",
@@ -33,3 +34,10 @@ export const briefs = [
     ]
   }
 ];
+
+export function publishedBriefs(now = Date.now()) {
+  return [
+    ...scheduled.filter(b => Date.parse(b.publishAt) <= now).reverse(),
+    ...initialBriefs,
+  ];
+}

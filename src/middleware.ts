@@ -66,7 +66,10 @@ export default auth(async function middleware(req) {
 
   const isLoggedIn = !!req.auth;
   const isApiAuthRoute = nextUrl.pathname.startsWith(API_AUTH_PREFIX);
-  const isPublicRoute = PUBLIC_ROUTES.includes(nextUrl.pathname) || 
+  const isPublicRoute = PUBLIC_ROUTES.includes(nextUrl.pathname) ||
+                        nextUrl.pathname === '/llms.txt' ||
+                        nextUrl.pathname === '/doc-nhanh' ||
+                        nextUrl.pathname.startsWith('/doc-nhanh/') || 
                         nextUrl.pathname.startsWith('/blog') || 
                         nextUrl.pathname.startsWith('/search') ||
                         nextUrl.pathname.startsWith('/tag') || 
@@ -103,3 +106,4 @@ export const config = {
     '/((?!api|_next/static|_next/image|images|favicon.ico).*)'
   ],
 }
+

@@ -1,15 +1,14 @@
+export const dynamic = 'force-dynamic';
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { briefs } from "../briefs";
+import { publishedBriefs } from "../briefs";
 import { getCanonicalSiteUrl } from "@/lib/seo-url";
 
 type Props = { params: Promise<{ slug: string }> };
-export function generateStaticParams() {
-  return briefs.map(({ slug }) => ({ slug }));
-}
+
 async function getBrief({ params }: Props) {
   const { slug } = await params;
-  return briefs.find(b => b.slug === slug) ?? notFound();
+  return publishedBriefs().find(b => b.slug === slug) ?? notFound();
 }
 export async function generateMetadata(props: Props) {
   const b = await getBrief(props);
@@ -22,3 +21,4 @@ export default async function Page(props: Props) {
     {b.paragraphs.map(p => <p key={p} className="my-5 text-lg leading-relaxed">{p}</p>)}
   </article><aside className="mt-10 border-t pt-5"><Link className="underline" href="/contact">Liên hệ tài trợ chuyên mục Đọc nhanh</Link></aside></main>;
 }
+
