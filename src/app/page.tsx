@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { publishedBriefs } from './doc-nhanh/briefs';
 import { BlogGrid } from "@/components/blog/BlogGrid";
 import { FeaturedPosts } from "@/components/blog/FeaturedPosts";
 import Loading from "@/components/loading";
@@ -74,6 +76,21 @@ export default async function Home() {
     return (
         <main className="flex flex-col min-h-screen bg-slate-50/50 text-slate-900 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px]">
             <h1 className="sr-only">Bloai Blog - Tin tức AI và công nghệ mới nhất</h1>
+            <section aria-labelledby="doc-nhanh-heading" className="mx-auto w-full max-w-7xl px-4 pt-24 sm:px-6 lg:px-8 lg:pt-28">
+                <div className="border-y-2 border-slate-900 bg-white px-4 py-4 sm:px-6">
+                    <div className="flex items-baseline justify-between gap-4">
+                        <h2 id="doc-nhanh-heading" className="text-2xl font-extrabold tracking-tight">Đọc nhanh</h2>
+                        <Link href="/doc-nhanh" className="text-sm font-semibold text-blue-700 hover:underline">Xem tất cả →</Link>
+                    </div>
+                    <ul className="mt-3 grid gap-3 md:grid-cols-3 md:gap-6">
+                        {publishedBriefs().slice(0, 3).map(brief => (
+                            <li key={brief.slug} className="border-l-2 border-blue-600 pl-3">
+                                <Link href={`/doc-nhanh/${brief.slug}`} className="font-semibold leading-snug hover:underline">{brief.title}</Link>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </section>
             <HydrateClient>
                 {/* Featured Posts */}
                 {featuredPosts.length > 0 && (
