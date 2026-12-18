@@ -1,33 +1,43 @@
 'use client';
 import { api } from '@/trpc/react';
-import { useEffect } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
+import { useEffect, useRef, useState } from 'react';
 
 export const useBlogViews = (slug: string) => {
-    const queryClient = useQueryClient(); 
-    const { data: views, isLoading: isViewsLoading } = api.blog.getViews.useQuery(
+    const utils = api.useUtils();
+    const handledSlug = useRef<string>();
+    const [readSlug, setReadSlug] = useState<string>();
+    const { data: views, isLoading } = api.blog.getViews.useQuery(
         { slug },
-        { enabled: !!slug }
+        { enabled: !!slug && readSlug === slug, staleTime: 60_000 },
     );
     
-    const { mutate: incrementViews } = api.blog.viewCount.useMutation({
-        onSuccess: (updatedViews) => {
-            queryClient.setQueryData(['blog', 'getViews', { input: { slug } }], updatedViews);
-        }
+    const { mutate: incrementViews, isPending } = api.blog.viewCount.useMutation({
+        onSuccess: (updatedViews, input) => {
+            utils.blog.getViews.setData(input, updatedViews);
+        },
+        onError: (_, input) => {
+            sessionStorage.removeItem(`viewed-${input.slug}`);
+            if (handledSlug.current === input.slug) setReadSlug(input.slug);
+        },
     });
 
     useEffect(() => {
-        if (slug) {
-            const sessionKey = `viewed-${slug}`;
-            if (typeof window !== 'undefined' && !sessionStorage.getItem(sessionKey)) {
-                incrementViews({ slug });
-                sessionStorage.setItem(sessionKey, 'true');
-            }
+        if (!slug || handledSlug.current === slug) return;
+
+        handledSlug.current = slug;
+        const sessionKey = `viewed-${slug}`;
+        if (sessionStorage.getItem(sessionKey)) {
+            setReadSlug(slug);
+            return;
         }
+
+        setReadSlug(undefined);
+        sessionStorage.setItem(sessionKey, 'true');
+        incrementViews({ slug });
     }, [slug, incrementViews]);
 
     return {
         views,
-        isLoading: isViewsLoading,
+        isLoading: isLoading || isPending,
     };
 };

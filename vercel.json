@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/blog-views",
+      "schedule": "0 21 * * *"
+    }
+  ]
+}

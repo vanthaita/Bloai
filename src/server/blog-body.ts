@@ -1,26 +1,17 @@
 import { createHash, randomUUID } from "node:crypto";
-import { Prisma, PrismaClient } from "@prisma/client";
+import { Prisma } from "@prisma/client";
 import { env } from "@/env";
+import { secondaryDb } from "@/server/secondary-db";
 
-const secondaryUrl = env.DATABASE_URL_SECONDARY;
 const writePercent = env.BLOG_SECONDARY_WRITE_PERCENT ?? 0;
 
-function endpoint(url: string) {
-  const parsed = new URL(url);
-  return parsed.hostname.replace(/-pooler(?=\.)/, "");
-}
-
-if (secondaryUrl && endpoint(secondaryUrl) === endpoint(env.DATABASE_URL)) {
-  throw new Error("Blog body storage requires a separate PostgreSQL endpoint");
-}
-if (writePercent > 0 && !secondaryUrl) {
+if (writePercent > 0 && !secondaryDb) {
   throw new Error("Set DATABASE_URL_SECONDARY before enabling secondary blog writes");
 }
 
-let secondary: PrismaClient | undefined;
 function bodyDb() {
-  if (!secondaryUrl) throw new Error("DATABASE_URL_SECONDARY is required to read remote blog bodies");
-  return secondary ??= new PrismaClient({ datasourceUrl: secondaryUrl });
+  if (!secondaryDb) throw new Error("DATABASE_URL_SECONDARY is required to read remote blog bodies");
+  return secondaryDb;
 }
 
 export async function prepareBlogBody(
@@ -78,7 +69,7 @@ export async function hydrateBlogBody<T extends { bodyVersion: string | null; co
 }
 
 export async function findMatchingBodyVersions(query: string) {
-  if (!secondaryUrl) return [];
+  if (!secondaryDb) return [];
   const pattern = `%${query.replace(/[\\%_]/g, "\\$&")}%`;
   const rows = await bodyDb().$queryRaw<{ version: string }[]>`
     SELECT "version" FROM "BlogBody" WHERE "content" ILIKE ${pattern}

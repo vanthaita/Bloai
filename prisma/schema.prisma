@@ -92,6 +92,7 @@ model Blog {
     updatedAt        DateTime   @updatedAt
     readTime         Int
     views            Int        @default(0)
+    syncedViewCount  Int        @default(0)
     likes            Int        @default(0)
     tags             Tag[]     
     comments         Comment[]

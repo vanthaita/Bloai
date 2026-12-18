@@ -24,7 +24,6 @@ export const CACHE_TTL = {
   SUGGESTED: 1800,      // 30 phút – bài viết gợi ý
   SEARCH: 60,           // 1 phút  – kết quả tìm kiếm
   COMMENTS: 120,        // 2 phút  – bình luận
-  VIEWS: 60,            // 1 phút  – view count realtime
   TAG_DETAIL: 600,      // 10 phút – tag detail + blogs
 } as const
 
@@ -81,70 +80,4 @@ export async function invalidatePattern(pattern: string): Promise<void> {
 export async function invalidatePatterns(patterns: string[]): Promise<void> {
   if (!redis) return
   await Promise.all(patterns.map(invalidatePattern))
-}
-
-// ─── View counter (Redis-first, sync DB async) ────────────────────────────────
-
-const VIEW_KEY = (slug: string) => `views:${slug}`
-
-/**
- * Tăng view count trong Redis (INCR) và trả về giá trị mới.
- * Đặt TTL khi key được tạo lần đầu (không override TTL nếu key đã tồn tại).
- */
-export async function incrementViewInRedis(slug: string): Promise<number | null> {
-  if (!redis) return null
-
-  const key = VIEW_KEY(slug)
-  const newCount = await redis.incr(key)
-
-  // Chỉ set expire lần đầu (khi count = 1)
-  if (newCount === 1) {
-    await redis.expire(key, CACHE_TTL.VIEWS)
-  }
-
-  return newCount
-}
-
-/**
- * Lấy view count từ Redis (dùng cho realtime display).
- * Trả về null nếu Redis không khả dụng hoặc key chưa có.
- */
-export async function getViewFromRedis(slug: string): Promise<number | null> {
-  if (!redis) return null
-  const val = await redis.get<number>(VIEW_KEY(slug))
-  return val !== null ? Number(val) : null
-}
-
-// ─── Batch view sync (dùng cho cron job hoặc background sync) ────────────────
-
-/**
- * Lấy tất cả view keys đang pending sync về DB.
- * Trả về map: slug → views
- */
-export async function getPendingViewCounts(): Promise<Record<string, number>> {
-  if (!redis) return {}
-
-  const result: Record<string, number> = {}
-  let cursor = 0
-
-  do {
-    const [nextCursor, keys] = await redis.scan(cursor, {
-      match: 'views:*',
-      count: 100,
-    })
-    cursor = Number(nextCursor)
-
-    if (keys.length > 0) {
-      const pipeline = redis.pipeline()
-      for (const key of keys) pipeline.get(key)
-      const values = await pipeline.exec()
-
-      keys.forEach((key, i) => {
-        const slug = key.replace('views:', '')
-        result[slug] = Number(values[i]) || 0
-      })
-    }
-  } while (cursor !== 0)
-
-  return result
 }

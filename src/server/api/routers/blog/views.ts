@@ -1,60 +1,19 @@
 import { z } from "zod";
 import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
-import { getCachedData, CACHE_TTL, incrementViewInRedis, getViewFromRedis } from "@/lib/redis";
+import { getCachedData, CACHE_TTL } from "@/lib/redis";
+import { readBlogViews, recordBlogView } from "@/server/blog-views";
+
+const viewInput = z.object({ slug: z.string().min(1).max(500) });
+
+export const blogViewProcedures = {
+  viewCount: publicProcedure.input(viewInput)
+    .mutation(({ input }) => recordBlogView(decodeURIComponent(input.slug))),
+  getViews: publicProcedure.input(viewInput)
+    .query(({ input }) => readBlogViews(decodeURIComponent(input.slug))),
+};
 
 export const viewsRouter = createTRPCRouter({
-  viewCount: publicProcedure
-    .input(z.object({ slug: z.string() }))
-    .mutation(async ({ input, ctx }) => {
-      const decodedSlug = decodeURIComponent(input.slug);
-
-      // 1. Tăng nhanh trong Redis (non-blocking với DB)
-      const redisCount = await incrementViewInRedis(decodedSlug);
-
-      // 2. Đồng bộ về DB bất đồng bộ (không block response)
-      setImmediate(async () => {
-        try {
-          const blog = await ctx.db.blog.findUnique({
-            where: { slug: decodedSlug },
-            select: { id: true, views: true },
-          });
-          if (blog) {
-            await ctx.db.blog.update({
-              where: { id: blog.id },
-              data: { views: blog.views + 1 },
-            });
-          }
-        } catch (e) {
-          console.error("[viewCount] DB sync failed:", e);
-        }
-      });
-
-      // 3. Trả về ngay từ Redis (nếu có) hoặc fallback DB
-      if (redisCount !== null) return redisCount;
-
-      const blog = await ctx.db.blog.findUnique({
-        where: { slug: decodedSlug },
-        select: { views: true },
-      });
-      return (blog?.views ?? 0) + 1;
-    }),
-
-  getViews: publicProcedure
-    .input(z.object({ slug: z.string() }))
-    .query(async ({ input, ctx }) => {
-      const decodedSlug = decodeURIComponent(input.slug);
-
-      // Thử Redis trước (realtime counter)
-      const redisViews = await getViewFromRedis(decodedSlug);
-      if (redisViews !== null) return redisViews;
-
-      // Fallback về DB
-      const blog = await ctx.db.blog.findUnique({
-        where: { slug: decodedSlug },
-        select: { views: true },
-      });
-      return blog?.views ?? 0;
-    }),
+  ...blogViewProcedures,
 
   getLeaderBoard: publicProcedure
     .input(

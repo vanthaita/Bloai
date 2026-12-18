@@ -54,6 +54,8 @@ Dự án được phát triển bởi nhóm sinh viên Đại học Công Nghệ
 
 Production giữ phần ghi bài mới ở Neon chính với `BLOG_SECONDARY_WRITE_PERCENT=0`. Cấu hình tách Markdown chỉ dành cho nhu cầu dung lượng lưu trữ. Hạn mức CU-hours của Neon tính riêng cho từng project, theo kích thước và thời gian chạy của các compute. [Cách Neon tính CU-hours](https://neon.com/docs/introduction/plans#compute)
 
+Neon thứ hai nhận lượt xem mới qua [bảng bộ đếm](prisma/secondary/blog-view-counter.sql), gồm ID bài và tổng số lượt mới. Trang chi tiết cộng số lượt này với số lịch sử. Job Vercel chạy mỗi ngày vào khoảng 04:00–04:59 giờ Việt Nam để cập nhật số lượt trên thẻ bài và bảng xếp hạng. Dùng `CRON_SECRET` trong môi trường production và áp dụng migration `Blog.syncedViewCount` trên Neon chính trước khi deploy.
+
 Bloai dùng `DATABASE_URL` cho tài khoản, metadata bài viết, slug, tag, bình luận, newsletter và nội dung đã lưu. Khi bật Neon thứ hai, một phần bài mới chỉ lưu phần Markdown trên Neon thứ hai. Neon chính vẫn giữ metadata và mã phiên bản nội dung để các trang danh sách, liên kết và sitemap tiếp tục hoạt động. Bài cũ và các lần sửa tiếp tục dùng nơi đã lưu nội dung.
 
 ### Triển khai
