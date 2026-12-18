@@ -15,23 +15,13 @@ type Props = {
     params: Promise<{ slug: string }>
 }
 
-export async function generateStaticParams() {
-    const blogs = await db.blog.findMany({
-        select: { slug: true },
-        orderBy: { publishDate: 'desc' },
-    }).catch((error) => {
-        console.error("Failed to generate blog static params:", error);
-        return [];
-    });
-
-    return blogs.map((blog) => ({
-        slug: blog.slug,
-    }));
+export function generateStaticParams() {
+    // Let ISR generate each article on its first visit instead of querying every article at build time.
+    return [];
 }
 
 const getCachedBlog = unstable_cache(
     async (slug: string) => {
-        console.log(`*** Actually Fetching Blog for slug: ${slug} (via cache wrapper) ***`);
         const blog = await db.blog.findUnique({
             where: { slug },
             select: {

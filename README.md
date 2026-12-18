@@ -52,6 +52,8 @@ Dự án được phát triển bởi nhóm sinh viên Đại học Công Nghệ
 
 ## PostgreSQL thứ hai cho nội dung bài viết
 
+Production giữ phần ghi bài mới ở Neon chính với `BLOG_SECONDARY_WRITE_PERCENT=0`. Cấu hình tách Markdown chỉ dành cho nhu cầu dung lượng lưu trữ. Hạn mức CU-hours của Neon tính riêng cho từng project, theo kích thước và thời gian chạy của các compute. [Cách Neon tính CU-hours](https://neon.com/docs/introduction/plans#compute)
+
 Bloai dùng `DATABASE_URL` cho tài khoản, metadata bài viết, slug, tag, bình luận, newsletter và nội dung đã lưu. Khi bật Neon thứ hai, một phần bài mới chỉ lưu phần Markdown trên Neon thứ hai. Neon chính vẫn giữ metadata và mã phiên bản nội dung để các trang danh sách, liên kết và sitemap tiếp tục hoạt động. Bài cũ và các lần sửa tiếp tục dùng nơi đã lưu nội dung.
 
 ### Triển khai

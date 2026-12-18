@@ -3,7 +3,7 @@ import { Prisma, PrismaClient } from "@prisma/client";
 import { env } from "@/env";
 
 const secondaryUrl = env.DATABASE_URL_SECONDARY;
-const writePercent = env.BLOG_SECONDARY_WRITE_PERCENT ?? (secondaryUrl ? 50 : 0);
+const writePercent = env.BLOG_SECONDARY_WRITE_PERCENT ?? 0;
 
 function endpoint(url: string) {
   const parsed = new URL(url);
