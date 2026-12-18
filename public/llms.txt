@@ -1,0 +1,6 @@
+# Bloai
+Bài viết tiếng Việt về AI, công nghệ và công việc hằng ngày.
+- [Đọc nhanh](https://www.bloai.blog/doc-nhanh): mục lục bài ngắn và ví dụ thực hành.
+- [Blog](https://www.bloai.blog/blog): thư viện bài viết.
+- [RSS](https://www.bloai.blog/feed.xml): cập nhật từ blog.
+- [Sitemap](https://www.bloai.blog/sitemap.xml): danh sách URL để khám phá.

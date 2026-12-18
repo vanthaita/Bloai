@@ -43,6 +43,7 @@ const Footer = () => {
               <ul className="space-y-3">
                 {[
                   { label: 'Trang chủ', href: '/' },
+                  { label: 'Đọc nhanh', href: '/doc-nhanh' },
                   { label: 'Danh mục', href: '/tags' },
                   { label: 'Về chúng tôi', href: '/about' },
                   { label: 'Liên hệ', href: '/contact' },

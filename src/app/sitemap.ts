@@ -1,3 +1,4 @@
+import { briefs } from './doc-nhanh/briefs';
 import { MetadataRoute } from 'next';
 import { db } from '@/server/db';
 import { getCanonicalBlogUrl, getCanonicalSiteUrl } from '@/lib/seo-url';
@@ -96,6 +97,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     return [
         ...staticUrls,
+        { url: baseUrl + '/doc-nhanh' },
+        ...briefs.map(b => ({ url: baseUrl + '/doc-nhanh/' + b.slug })),
         ...blogEntries,
     ];
 }
