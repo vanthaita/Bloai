@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { db } from '@/server/db';
+import { findMatchingBodyVersions } from '@/server/blog-body';
 
 export const revalidate = 300;
 
@@ -31,6 +32,10 @@ function getSingleParam(value: string | string[] | undefined): string {
 export default async function SearchPage({ searchParams }: PageProps) {
   const params = (await searchParams) ?? {};
   const q = getSingleParam(params.q)?.trim();
+  const matchingVersions = q ? await findMatchingBodyVersions(q).catch(() => {
+    console.error('Secondary blog body search is unavailable');
+    return null;
+  }) : [];
 
   const results = q
     ? await db.blog.findMany({
@@ -38,7 +43,8 @@ export default async function SearchPage({ searchParams }: PageProps) {
           OR: [
             { title: { contains: q, mode: 'insensitive' } },
             { metaDescription: { contains: q, mode: 'insensitive' } },
-            { content: { contains: q, mode: 'insensitive' } },
+            { bodyVersion: null, content: { contains: q, mode: 'insensitive' } },
+            ...(matchingVersions?.length ? [{ bodyVersion: { in: matchingVersions } }] : []),
           ],
         },
         select: {
@@ -80,6 +86,9 @@ export default async function SearchPage({ searchParams }: PageProps) {
       {q ? (
         <section className="mt-8">
           <h2 className="text-lg font-semibold text-gray-900">Kết quả cho: {q}</h2>
+          {matchingVersions === null && (
+            <p className="mt-3 text-gray-600">Tạm thời chỉ tìm được theo tiêu đề, mô tả và nội dung lưu ở cơ sở dữ liệu chính.</p>
+          )}
 
           {results.length === 0 ? (
             <p className="mt-3 text-gray-600">Không tìm thấy bài viết phù hợp.</p>

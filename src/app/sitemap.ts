@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             updatedAt: true,
             canonicalUrl: true,
             content: true,
+            bodyVersion: true,
             imageUrl: true,
         },
         orderBy: { updatedAt: 'desc' },
@@ -25,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const blogEntries: MetadataRoute.Sitemap = [];
 
     for (const blog of blogs) {
-        if (!blog.content?.trim() || !blog.imageUrl?.trim()) continue;
+        if ((!blog.bodyVersion && !blog.content.trim()) || !blog.imageUrl?.trim()) continue;
 
         const sitemapUrl = getCanonicalBlogUrl(blog.slug, blog.canonicalUrl);
 

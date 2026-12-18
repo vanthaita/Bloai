@@ -8,6 +8,7 @@ export async function GET() {
         
         // Fetch latest blogs
         const data = await api.blog.getAllBlog({
+            includeContent: false,
             page: 1,
             limit: 20,
         });

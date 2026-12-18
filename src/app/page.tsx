@@ -64,8 +64,8 @@ export const metadata = {
 export default async function Home() {
     // Parallel fetch for better performance
     const [featuredData, allPostsData] = await Promise.all([
-        api.blog.getAllBlog({ page: 1, limit: 3 }),
-        api.blog.getAllBlog({ page: 1, limit: 18 }),
+        api.blog.getAllBlog({ includeContent: false, page: 1, limit: 3 }),
+        api.blog.getAllBlog({ includeContent: false, page: 1, limit: 18 }),
     ]);
 
     const featuredPosts = featuredData.blogs || [];

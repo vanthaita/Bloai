@@ -1,3 +1,4 @@
+import { exposeBlogBody, hydrateBlogBodies, hydrateBlogBody, prepareBlogBody } from "@/server/blog-body";
 import { z } from "zod";
 import { createTRPCRouter, publicProcedure, protectedProcedure } from "@/server/api/trpc";
 import { TRPCError } from "@trpc/server";
@@ -42,11 +43,12 @@ export const postsRouter = createTRPCRouter({
 
           const allTags = await prisma.tag.findMany({ where: { name: { in: uniqueTags } } });
 
+          const body = await prepareBlogBody(input.content, { slug: input.slug });
           return prisma.blog.create({
             data: {
               title: input.title,
               slug: input.slug,
-              content: input.content,
+              ...body,
               metaDescription: input.metaDescription,
               imageUrl: input.thumbnail as string,
               imageAlt: input.imageAlt,
@@ -75,7 +77,7 @@ export const postsRouter = createTRPCRouter({
         await invalidatePatterns(["blogs:all:*", "tags:all:*", "leaderboard:*"]);
         revalidateTag("blog");
 
-        return { success: true, result };
+        return { success: true, result: exposeBlogBody(result, input.content) };
       } catch (err) {
         console.error(err);
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Failed to create blog post" });
@@ -124,12 +126,17 @@ export const postsRouter = createTRPCRouter({
 
           await prisma.blog.update({ where: { id: input.id }, data: { tags: { set: [] } } });
 
+          const location = await prisma.blog.findUniqueOrThrow({
+            where: { id: input.id },
+            select: { bodyVersion: true },
+          });
+          const body = await prepareBlogBody(input.content, location);
           return prisma.blog.update({
             where: { id: input.id },
             data: {
               title: input.title,
               slug: input.slug,
-              content: input.content,
+              ...body,
               metaDescription: input.metaDescription,
               imageUrl: input.thumbnail,
               imageAlt: input.imageAlt,
@@ -154,7 +161,7 @@ export const postsRouter = createTRPCRouter({
         ]);
         revalidateTag("blog");
 
-        return { success: true, result };
+        return { success: true, result: exposeBlogBody(result, input.content) };
       } catch (err) {
         console.error(err);
         throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "Failed to update blog post" });
@@ -175,6 +182,7 @@ export const postsRouter = createTRPCRouter({
                 title: true,
                 slug: true,
                 content: true,
+                bodyVersion: true,
                 imageUrl: true,
                 imageAlt: true,
                 publishDate: true,
@@ -204,7 +212,7 @@ export const postsRouter = createTRPCRouter({
               throw new TRPCError({ code: "NOT_FOUND", message: "Blog not found" });
             }
 
-            return blog;
+            return hydrateBlogBody(blog);
           },
           CACHE_TTL.BLOG_DETAIL
         );
@@ -218,13 +226,14 @@ export const postsRouter = createTRPCRouter({
   getAllBlog: publicProcedure
     .input(
       z.object({
+        includeContent: z.boolean().optional().default(true),
         page: z.number().int().positive().optional().default(1),
         limit: z.number().int().positive().optional().default(6),
       })
     )
     .query(async ({ ctx, input }) => {
       return getCachedData(
-        `blogs:all:${input.page}:${input.limit}`,
+        `blogs:all:${input.page}:${input.limit}:${input.includeContent ? "full" : "cards"}`,
         async () => {
           const skip = (input.page - 1) * input.limit;
           const [blogs, totalBlogs] = await Promise.all([
@@ -237,7 +246,9 @@ export const postsRouter = createTRPCRouter({
             ctx.db.blog.count(),
           ]);
           return {
-            blogs,
+            blogs: input.includeContent
+              ? await hydrateBlogBodies(blogs)
+              : blogs.map((blog) => exposeBlogBody(blog, "")),
             total: totalBlogs,
             totalPages: Math.ceil(totalBlogs / input.limit),
             currentPage: input.page,
@@ -251,6 +262,7 @@ export const postsRouter = createTRPCRouter({
   getBlogByTags: publicProcedure
     .input(
       z.object({
+        includeContent: z.boolean().optional().default(true),
         page: z.number().int().positive().optional().default(1),
         limit: z.number().int().positive().optional().default(10),
         tag: z.string(),
@@ -258,7 +270,7 @@ export const postsRouter = createTRPCRouter({
     )
     .query(async ({ ctx, input }) => {
       return getCachedData(
-        `blogs:tag:${input.tag}:${input.page}:${input.limit}`,
+        `blogs:tag:${input.tag}:${input.page}:${input.limit}:${input.includeContent ? "full" : "cards"}`,
         async () => {
           const skip = (input.page - 1) * input.limit;
           const tagFilter = {
@@ -275,7 +287,9 @@ export const postsRouter = createTRPCRouter({
             ctx.db.blog.count({ where: tagFilter }),
           ]);
           return {
-            blogs,
+            blogs: input.includeContent
+              ? await hydrateBlogBodies(blogs)
+              : blogs.map((blog) => exposeBlogBody(blog, "")),
             total: totalBlogs,
             totalPages: Math.ceil(totalBlogs / input.limit),
             currentPage: input.page,

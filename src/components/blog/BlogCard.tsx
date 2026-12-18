@@ -6,12 +6,12 @@ import { FaEye, FaBookOpen } from '@/components/icons';
 import { formatDate } from '@/lib/dateUtils';
 import { OptimizedImage } from '@/components/OptimizedImage';
 
-type Blog = Prisma.BlogGetPayload<{
+type Blog = Omit<Prisma.BlogGetPayload<{
   include: {
     tags: true;
     author: true;
   };
-}> & {};
+}>, "bodyVersion">;
 
 interface BlogCardProps {
   blog: Blog;

@@ -3,7 +3,7 @@ import { api } from '@/trpc/react';
 import Link from 'next/link';
 
 export function NewsTicker() {
-  const { data, isLoading } = api.blog.getAllBlog.useQuery({ limit: 5 });
+  const { data, isLoading } = api.blog.getAllBlog.useQuery({ includeContent: false, limit: 5 });
   const blogs = data?.blogs || [];
 
   if (isLoading || blogs.length === 0) {

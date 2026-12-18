@@ -10,12 +10,12 @@ import { TrendingUp, ArrowRight } from 'lucide-react';
 import { formatDate } from '@/lib/dateUtils';
 import { OptimizedImage } from '@/components/OptimizedImage';
 
-type Blog = Prisma.BlogGetPayload<{
+type Blog = Omit<Prisma.BlogGetPayload<{
   include: {
     tags: true;
     author: true;
   };
-}>;
+}>, "bodyVersion">;
 
 interface FeaturedPostsProps {
   posts: Blog[];

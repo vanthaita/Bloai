@@ -6,6 +6,7 @@ import { Blog, SuggestedBlog } from '@/types/helper.type';
 import { unstable_cache } from 'next/cache';
 import Link from 'next/link';
 import { db } from '@/server/db';
+import { hydrateBlogBody } from '@/server/blog-body';
 import { getCanonicalBlogUrl } from '@/lib/seo-url';
 
 export const revalidate = 3600; // ISR: revalidate every hour for better performance
@@ -31,13 +32,14 @@ export async function generateStaticParams() {
 const getCachedBlog = unstable_cache(
     async (slug: string) => {
         console.log(`*** Actually Fetching Blog for slug: ${slug} (via cache wrapper) ***`);
-        return db.blog.findUnique({
+        const blog = await db.blog.findUnique({
             where: { slug },
             select: {
                 id: true,
                 title: true,
                 slug: true,
                 content: true,
+                bodyVersion: true,
                 imageUrl: true,
                 imageAlt: true,
                 publishDate: true,
@@ -62,6 +64,7 @@ const getCachedBlog = unstable_cache(
                 },
             },
         });
+        return blog ? hydrateBlogBody(blog) : null;
     },
     ['blog-by-slug'], 
     {

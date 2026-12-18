@@ -1,3 +1,4 @@
+import { exposeBlogBody, hydrateBlogBodies, hydrateBlogBody, prepareBlogBody } from "@/server/blog-body";
 import { z } from "zod";
 import { createTRPCRouter, publicProcedure, protectedProcedure } from "@/server/api/trpc";
 import { TRPCError } from "@trpc/server";
@@ -153,11 +154,12 @@ export const blogRouter = createTRPCRouter({
             where: { name: { in: uniqueTags } },
           });
 
+          const body = await prepareBlogBody(input.content, { slug: input.slug });
           return prisma.blog.create({
             data: {
               title: input.title,
               slug: input.slug,
-              content: input.content,
+              ...body,
               metaDescription: input.metaDescription,
               imageUrl: input.thumbnail as string,
               imageAlt: input.imageAlt,
@@ -201,7 +203,7 @@ export const blogRouter = createTRPCRouter({
 
         revalidateTag("blog");
 
-        return { success: true, result };
+        return { success: true, result: exposeBlogBody(result, input.content) };
       } catch (err) {
         console.error(err);
         throw new TRPCError({
@@ -272,12 +274,17 @@ export const blogRouter = createTRPCRouter({
             }
           });
 
+          const location = await prisma.blog.findUniqueOrThrow({
+            where: { id: input.id },
+            select: { bodyVersion: true },
+          });
+          const body = await prepareBlogBody(input.content, location);
           return prisma.blog.update({
             where: { id: input.id },
             data: {
               title: input.title,
               slug: input.slug,
-              content: input.content,
+              ...body,
               metaDescription: input.metaDescription,
               imageUrl: input.thumbnail,
               imageAlt: input.imageAlt,
@@ -310,7 +317,7 @@ export const blogRouter = createTRPCRouter({
 
         revalidateTag("blog");
 
-        return { success: true, result };
+        return { success: true, result: exposeBlogBody(result, input.content) };
       } catch (err) {
         console.error(err);
         throw new TRPCError({
@@ -333,6 +340,7 @@ export const blogRouter = createTRPCRouter({
                     title: true,
                     slug: true,
                     content: true,
+                    bodyVersion: true,
                     imageUrl: true,
                     imageAlt: true,
                     publishDate: true,
@@ -362,7 +370,7 @@ export const blogRouter = createTRPCRouter({
                   throw new TRPCError({ code: "NOT_FOUND", message: "Blog not found" });
                 }
                 
-                return blog;
+                return hydrateBlogBody(blog);
               },
               CACHE_TTL.BLOG_DETAIL
             );
@@ -380,12 +388,13 @@ export const blogRouter = createTRPCRouter({
 
         getAllBlog: publicProcedure
         .input(z.object({
+          includeContent: z.boolean().optional().default(true),
           page: z.number().int().positive().optional().default(1), 
           limit: z.number().int().positive().optional().default(6)
         }))
         .query(async ({ ctx, input }) => {
           return getCachedData(
-            `blogs:all:${input.page}:${input.limit}`,
+            `blogs:all:${input.page}:${input.limit}:${input.includeContent ? "full" : "cards"}`,
             async () => {
               const skip = (input.page - 1) * input.limit;
               const [blogs, totalBlogs] = await Promise.all([
@@ -404,7 +413,9 @@ export const blogRouter = createTRPCRouter({
               const totalPages = Math.ceil(totalBlogs / input.limit);
           
               return {
-                blogs,
+                blogs: input.includeContent
+                  ? await hydrateBlogBodies(blogs)
+                  : blogs.map((blog) => exposeBlogBody(blog, "")),
                 total: totalBlogs,
                 totalPages,
                 currentPage: input.page,
@@ -417,13 +428,14 @@ export const blogRouter = createTRPCRouter({
 
     getBlogByTags: publicProcedure
       .input(z.object({
+        includeContent: z.boolean().optional().default(true),
         page: z.number().int().positive().optional().default(1),
         limit: z.number().int().positive().optional().default(10),
         tag: z.string(),
       }))
       .query(async ({ctx, input}) => {
         return getCachedData(
-          `blogs:tag:${input.tag}:${input.page}:${input.limit}`,
+          `blogs:tag:${input.tag}:${input.page}:${input.limit}:${input.includeContent ? "full" : "cards"}`,
           async () => {
             const skip = (input.page - 1) * input.limit;
             const [blogs, totalBlogs] = await Promise.all([
@@ -461,7 +473,9 @@ export const blogRouter = createTRPCRouter({
             ]);
 
             return {
-              blogs,
+              blogs: input.includeContent
+                ? await hydrateBlogBodies(blogs)
+                : blogs.map((blog) => exposeBlogBody(blog, "")),
               total: totalBlogs,
               totalPages: Math.ceil(totalBlogs / input.limit),
               currentPage: input.page

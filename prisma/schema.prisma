@@ -83,6 +83,7 @@ model Blog {
     slug             String     @unique
     metaDescription  String     @db.VarChar(160)
     content          String     @db.Text
+    bodyVersion      String?    @unique @db.Uuid
     imageUrl         String
     imageAlt         String?
     author           User       @relation("UserBlogs", fields: [authorId], references: [id])

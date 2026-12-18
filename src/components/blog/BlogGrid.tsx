@@ -46,6 +46,7 @@ export function BlogGrid({ initialTag }: { initialTag?: string }) {
   });
 
   const blogsQuery = api.blog.getAllBlog.useQuery({
+    includeContent: false,
     page: currentPage,
     limit: LIMIT
   }, {
@@ -53,6 +54,7 @@ export function BlogGrid({ initialTag }: { initialTag?: string }) {
   });
 
   const blogsByTagQuery = api.blog.getBlogByTags.useQuery({
+    includeContent: false,
     page: currentPage,
     limit: LIMIT,
     tag: activeFilter

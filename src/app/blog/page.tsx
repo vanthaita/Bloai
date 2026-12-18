@@ -54,7 +54,7 @@ export default async function BlogPage() {
             console.error("Failed to fetch crawler blog index:", error);
             return [];
         }),
-        api.blog.getAllBlog.prefetch({ page: 1, limit: 9 }),
+        api.blog.getAllBlog.prefetch({ includeContent: false, page: 1, limit: 9 }),
         api.blog.getAllTags.prefetch({ page: 1, limit: 13 }),
     ]);
 

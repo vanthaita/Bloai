@@ -93,7 +93,7 @@ export default async function TagPage({
 
   await Promise.all([
     api.blog.getAllTags.prefetch({ page: 1, limit: 13 }),
-    api.blog.getBlogByTags.prefetch({ page: 1, limit: 9, tag: tag.name }),
+    api.blog.getBlogByTags.prefetch({ includeContent: false, page: 1, limit: 9, tag: tag.name }),
   ]);
 
   return (
