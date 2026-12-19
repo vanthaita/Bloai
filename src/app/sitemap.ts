@@ -1,4 +1,5 @@
 export const revalidate = 3600;
+import directory from '@/lib/ai-directory/catalog.json';
 import { tools } from '@/lib/workbench/tools';
 import { publishedBriefs } from './doc-nhanh/briefs';
 import { MetadataRoute } from 'next';
@@ -99,6 +100,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     return [
         ...staticUrls,
+        { url: baseUrl + "/kho-prompt" },
+        { url: baseUrl + "/danh-ba-ai" },
+        ...directory.map(category => ({url: baseUrl + "/danh-ba-ai/" + category.slug})),
         ...["/cong-cu", "/cam-nang"].flatMap(path => [
             { url: baseUrl + path },
             ...tools.map(tool => ({ url: baseUrl + path + "/" + tool.slug })),

@@ -8,3 +8,5 @@ Bài viết tiếng Việt về AI, công nghệ và công việc hằng ngày.
 - [Danh mục công cụ JSON](https://www.bloai.blog/api/tools): 100 phép tính cho AI agent, GET công khai, ví dụ đầu vào và đơn vị kết quả.
 - [Đặc tả OpenAPI](https://www.bloai.blog/api/tools/openapi): tham số và kiểu trả về.
 - [Công cụ web](https://www.bloai.blog/cong-cu) và [cẩm nang thực hành](https://www.bloai.blog/cam-nang).
+- [Danh bạ 1.000 công cụ AI](https://www.bloai.blog/danh-ba-ai): tra cứu theo tác vụ, với mô tả và website sản phẩm.
+- [Kho prompt tạo ảnh](https://www.bloai.blog/kho-prompt): mẫu tiếng Việt dành cho ảnh bìa, sản phẩm, poster và storyboard.

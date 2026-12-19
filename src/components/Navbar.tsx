@@ -18,7 +18,12 @@ const NewsTicker = dynamic(
 
 const NAV_LINKS = [
   { name: "Trang chủ", path: "/" },
-  { name: "Danh Mục", path: "/tags" },
+  { name: "Đọc nhanh", path: "/doc-nhanh" },
+  { name: "Công cụ", path: "/cong-cu" },
+  { name: "Cẩm nang", path: "/cam-nang" },
+  { name: "Kho prompt", path: "/kho-prompt" },
+  { name: "Danh bạ AI", path: "/danh-ba-ai" },
+  { name: "Danh mục", path: "/tags" },
   { name: "Về chúng tôi", path: "/about" },
 ];
 
@@ -72,10 +77,10 @@ const Navbar = () => {
       </div>
 
       {/* Bottom Tier: Category Navigation (Desktop) */}
-      <div className="hidden md:block bg-white border-b border-black">
+      <div className="bg-white border-b border-black">
         <nav
-          className="max-w-7xl mx-auto px-4 md:px-8 flex items-center justify-center space-x-12 py-2.5"
-          aria-label="Category navigation"
+          className="max-w-7xl mx-auto px-4 md:px-8 flex items-center gap-5 lg:gap-8 lg:justify-center overflow-x-auto whitespace-nowrap py-2.5"
+          aria-label="Điều hướng chính"
         >
           {NAV_LINKS.map((item) => (
             <Link
@@ -83,7 +88,7 @@ const Navbar = () => {
               href={item.path}
               className={cn(
                 "text-[10px] md:text-[11px] font-bold uppercase tracking-[0.15em] text-black hover:underline underline-offset-[4px] decoration-1 transition-all",
-                pathname === item.path && "underline"
+                (pathname === item.path || pathname.startsWith(item.path + "/")) && "underline"
               )}
             >
               {item.name}
