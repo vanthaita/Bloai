@@ -1,20 +1,22 @@
+import { DirectoryItem, auditDate } from "@/components/directory/DirectoryItem";
 import Link from "next/link";
 import groups from "@/lib/ai-directory/catalog.json";
 import { getCanonicalSiteUrl } from "@/lib/seo-url";
 
-type Props = { searchParams: Promise<{ q?: string | string[] }> };
+type Props = { searchParams: Promise<{ q?: string | string[]; ok?: string }> };
 export async function generateMetadata({ searchParams }: Props) {
-  const { q } = await searchParams;
+  const { q, ok } = await searchParams;
   return {
     title: "Danh bạ 1.000 công cụ AI, website và SaaS",
     description:
       "Tra cứu công cụ AI theo nhu cầu tạo ảnh, làm video, viết, lập trình, học tập và tự động hóa doanh nghiệp.",
     alternates: { canonical: getCanonicalSiteUrl() + "/danh-ba-ai" },
-    ...(q ? { robots: { index: false, follow: true } } : {}),
+    ...(q || ok ? { robots: { index: false, follow: true } } : {}),
   };
 }
 export default async function Page({ searchParams }: Props) {
-  const raw = (await searchParams).q;
+  const {q: raw, ok} = await searchParams;
+  const checkedOnly = ok === '1';
   const q = typeof raw === "string" ? raw.trim().slice(0, 120) : "";
   const norm = (s: string) =>
     s
@@ -22,23 +24,21 @@ export default async function Page({ searchParams }: Props) {
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/[đĐ]/g, "d")
       .toLowerCase();
-  const matches = q
-    ? groups.flatMap((g) =>
-        g.items.filter((t) =>
-          norm([g.title, t.name, t.description].join(" ")).includes(norm(q)),
-        ),
-      )
-    : [];
+  const terms = norm(q).split(/\s+/).filter(Boolean);
+  const matches = groups.flatMap(g => g.items.filter(t => {
+    if (checkedOnly && t.status !== "ok") return false;
+    const haystack = norm([g.title,t.name,t.description].join(" "));
+    return terms.every(term => haystack.includes(term));
+  })).sort((a,b) => Number(b.status === "ok") - Number(a.status === "ok"));
   return (
     <main className="mx-auto max-w-3xl px-6 pb-20 pt-14">
       <h1 className="text-4xl font-bold tracking-tight">
         Danh bạ 1.000 công cụ AI
       </h1>
       <p className="my-4 leading-7">
-        Tìm website và dịch vụ AI theo công việc bạn muốn làm. Mỗi mục có mô tả
-        tiếng Anh từ bộ dữ liệu và liên kết đến website sản phẩm.
+        Tra công cụ theo tên hoặc công việc bằng tiếng Việt, có dấu hoặc không dấu. Liên kết được kiểm tra ngày {auditDate}.
       </p>
-      <form action="/danh-ba-ai" className="my-7 flex items-end gap-3">
+      <form action="/danh-ba-ai" className="my-7 flex flex-wrap items-end gap-3">
         <label className="grow text-sm font-semibold">
           Tìm theo tên, chủ đề hoặc từ khóa
           <input
@@ -49,21 +49,17 @@ export default async function Page({ searchParams }: Props) {
             className="mt-2 block w-full border-b border-slate-500 p-2"
           />
         </label>
+        <label className="basis-full text-sm"><input type="checkbox" name="ok" value="1" defaultChecked={checkedOnly} /> Chỉ hiện website phản hồi thành công</label>
         <button className="p-2 font-semibold underline">Tìm</button>
       </form>
-      {q && (
+      {(q || checkedOnly) && (
         <section>
           <h2 className="text-xl font-bold">
-            {matches.length} kết quả cho “{q}”
+            {matches.length} kết quả {q && <>cho “{q}”</>}
           </h2>
           <ul className="my-4 space-y-4">
             {matches.map((t) => (
-              <li key={t.url}>
-                <a className="font-bold underline" href={t.url} rel="external">
-                  {t.name}
-                </a>
-                <p lang="en">{t.description}</p>
-              </li>
+              <DirectoryItem key={t.url} tool={t} />
             ))}
           </ul>
           <Link href="/danh-ba-ai" className="underline">

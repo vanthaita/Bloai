@@ -1,3 +1,4 @@
+import { DirectoryItem, auditDate } from "@/components/directory/DirectoryItem";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import groups from "@/lib/ai-directory/catalog.json";
@@ -27,23 +28,10 @@ export default async function Page(props: Props) {
         ← Danh bạ AI
       </Link>
       <h1 className="mt-5 text-4xl font-bold">{g.title}</h1>
-      <p className="mt-3">{g.items.length} công cụ AI</p>
+      <p className="mt-3">{g.items.length} công cụ AI · Kiểm tra liên kết ngày {auditDate}.</p>
       <ul className="mt-8 space-y-6">
         {g.items.map((t) => (
-          <li key={t.url}>
-            <h2 className="text-lg font-semibold">
-              <a
-                className="underline underline-offset-4"
-                href={t.url}
-                rel="external"
-              >
-                {t.name}
-              </a>
-            </h2>
-            <p className="mt-1 leading-relaxed" lang="en">
-              {t.description}
-            </p>
-          </li>
+          <DirectoryItem key={t.url} tool={t} />
         ))}
       </ul>
       <Link className="mt-8 block underline" href="/danh-ba-ai">
