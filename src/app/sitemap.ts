@@ -1,4 +1,5 @@
 export const revalidate = 3600;
+import { tools } from '@/lib/workbench/tools';
 import { publishedBriefs } from './doc-nhanh/briefs';
 import { MetadataRoute } from 'next';
 import { db } from '@/server/db';
@@ -98,6 +99,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     return [
         ...staticUrls,
+        ...["/cong-cu", "/cam-nang"].flatMap(path => [
+            { url: baseUrl + path },
+            ...tools.map(tool => ({ url: baseUrl + path + "/" + tool.slug })),
+        ]),
         { url: baseUrl + '/doc-nhanh' },
         { url: baseUrl + '/doc-nhanh/tao-link-utm' },
         ...publishedBriefs().map(b => ({ url: baseUrl + '/doc-nhanh/' + b.slug })),

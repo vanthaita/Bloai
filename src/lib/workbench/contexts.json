@@ -1,0 +1,52 @@
+{
+  "Biên tập số": [
+    "Phiếu bàn giao cho ca biên tập",
+    "Lấy một bản đã xuất bản và một bản còn ở trạng thái nháp. Đánh dấu đâu là phần độc giả thực sự nhìn thấy, đâu là ghi chú cho người làm nội dung. Hai bản có thể cùng số chữ trong trình soạn thảo nhưng phần cần đọc hoặc phần cần duyệt lại khác nhau. Khi làm lịch chung, hãy ghi tên phiên bản bản thảo cạnh phép đo để ca biên tập sau có thể lặp lại.",
+    "Đem kết quả tới buổi xếp lịch và thử áp vào đúng một kỳ. Nếu nhóm làm xong sớm, hỏi phần tiết kiệm đến từ bài ngắn hơn hay từ việc tái sử dụng tài liệu. Nếu trễ, ghi lại bước phát sinh. Nhật ký một kỳ như vậy giúp lần ước tính tiếp theo bám sát nhịp làm việc của chính tòa soạn."
+  ],
+  "Đo lường website": [
+    "Đối chiếu trước khi viết báo cáo tăng trưởng",
+    "Xuất một bảng nhỏ cho phạm vi đang phân tích. Ghi ngay trên đầu bảng múi giờ, ngày bắt đầu, ngày kết thúc và bộ lọc đang bật. Kiểm tra xem ngày cuối đã có đủ dữ liệu chưa. Nếu lưu lại hai bản báo cáo cách nhau vài giờ, hãy đặt tên theo thời điểm xuất để người đọc sau có thể truy ra con số bạn thực sự sử dụng.",
+    "Khi con số đổi mạnh, mở riêng nhóm trang hoặc nguồn có đóng góp lớn. Một thay đổi ở thành phần truy cập có thể tạo ra chuyển động cho cả website dù hành vi từng nhóm gần như cũ. Trong ghi chú tuần, tách quan sát từ bảng số với giả thuyết giải thích, rồi chọn một URL cụ thể để kiểm tra giả thuyết ấy."
+  ],
+  "Hình ảnh và bố cục": [
+    "Đối chiếu trên sản phẩm thiết kế thật",
+    "Chọn một ảnh đúng loại mà đội thiết kế thường dùng và tạo bản sao. Ghi thông số nguồn trước khi xuất thử. Đặt bản thử đúng vị trí nó sẽ xuất hiện, như thẻ bài viết trên điện thoại hoặc một vùng trên trang in. Nếu chỉ xem ở mức phóng to mặc định của trình sửa ảnh, bạn dễ bỏ qua một lỗi chỉ xuất hiện khi ảnh bị co lại.",
+    "Khi bàn giao, gửi kèm kích thước cuối cùng và quy ước tên file. Người dựng trang có thể lấy nhầm bản gốc cho điện thoại hoặc dùng bản thu nhỏ cho in nếu chỉ nhìn tên ảnh. Một cặp file mẫu có chú thích rõ ràng giúp cả hai bên kiểm tra cùng một kết quả trước khi xử lý hàng loạt."
+  ],
+  "Âm thanh và video": [
+    "Kiểm chứng bằng một đoạn mẫu",
+    "Đánh dấu một đoạn có đủ chuyển động, lời nói hoặc thay đổi âm lượng đại diện cho chương trình. Xuất thử bằng đúng thiết lập của lần giao cuối rồi ghi lại số đo từ file thành phẩm. Khi dựng một đoạn quá tĩnh để thử nhưng đem ngoại suy sang chương trình nhiều chuyển cảnh, kết quả sẽ thiếu một phần bối cảnh quan trọng.",
+    "Lưu cấu hình xuất cùng đoạn mẫu và nghe hoặc xem bằng thiết bị khán giả sẽ dùng. Nếu cần sửa vì chữ nhỏ, lời khó nghe hay thời lượng vượt khung, chỉ đổi một thông số mỗi lượt. Nhờ vậy bạn có thể giải thích khác biệt giữa hai lần xuất và quay lại phiên bản trước khi cần."
+  ],
+  "Dữ liệu và lưu trữ": [
+    "Lấy mẫu từ dữ liệu thực tế",
+    "Chuẩn bị một thư mục mẫu có các file nhỏ, trung bình và lớn. Chọn cả một ngày hoạt động bình thường lẫn ngày tải tăng. Ghi kích thước bằng cùng công cụ đo, giữ nguyên hậu tố đơn vị và tách phần dữ liệu thô khỏi phần chỉ mục hoặc metadata nếu chúng được tính ở nơi khác. Đây là cách kiểm tra phạm vi trước khi dự trù cả kho.",
+    "Khi so dự toán với kết quả thật, ghi thêm chính sách lưu giữ và thời điểm hệ thống dọn dữ liệu. Một báo cáo lấy trước khi dọn có thể khác đáng kể báo cáo lấy sau đó. Với quyết định mua thêm dung lượng hoặc đổi cách xuất, thử lại trên một lô nhỏ để biết chênh lệch đến từ quy ước đơn vị hay đặc điểm dữ liệu."
+  ],
+  "Vận hành dịch vụ": [
+    "Đặt cửa sổ quan sát cho dịch vụ",
+    "Chọn một khoảng dịch vụ chạy tải ổn định và ghi cả thời điểm bắt đầu lẫn kết thúc. Trong khoảng đó, giữ nguyên cấu hình worker, bộ nhớ và cách ghi thống kê. Nếu có thay đổi phiên bản hoặc tác vụ nền lớn, đánh dấu thời điểm ấy. Một con số trung bình từ hai cấu hình khác nhau khó dùng để dự báo cho lần chạy sau.",
+    "Đối chiếu phép tính với một lượt thử ở tải nhỏ trước khi tăng quy mô. Ghi riêng thời gian chờ, thời gian xử lý và số thao tác hoàn thành nếu chúng có ý nghĩa trong quy trình. Khi có khác biệt, truy lại một yêu cầu từ đầu đến cuối thường cho thông tin tốt hơn việc tiếp tục điều chỉnh một chỉ số tổng."
+  ],
+  "AI ứng dụng": [
+    "Lập sổ thử nghiệm AI có thể làm lại",
+    "Chọn một bộ câu hỏi đại diện và lưu phiên bản đầu vào trước khi thử. Mỗi lượt chạy cần ít nhất tên cấu hình, ngày thực hiện và tiêu chí để xác định đầu ra hợp lệ. Nếu một trợ lý được phép gọi thêm công cụ, hãy ghi lại bước đó. Hai lượt có cùng câu hỏi nhưng dùng tài liệu hoặc công cụ khác nhau có thể tiêu tốn tài nguyên và trả kết quả rất khác.",
+    "Đọc một số đầu ra bên cạnh bảng thống kê. Nếu giảm thời gian hoặc chi phí mà trợ lý bỏ mất dữ kiện quan trọng, đội sản phẩm cần nhìn thấy sự đánh đổi đó. Chọn một ví dụ đạt và một ví dụ chưa đạt cho buổi rà soát; sau khi sửa cấu hình, chạy lại chính hai ví dụ rồi mới mở rộng mẫu."
+  ],
+  "Phát triển phần mềm": [
+    "Đặt số liệu vào đúng phiên bản phần mềm",
+    "Ghi mã phiên bản, môi trường chạy và bộ dữ liệu kèm theo kết quả. Dùng một thay đổi nhỏ, dễ hoàn tác để làm lượt thử đầu. Khi so hai lần phát hành, hãy kiểm tra phiên bản thư viện và cấu hình chạy đã đồng nhất ở những phần bạn không định khảo sát chưa. Như vậy thay đổi quan sát được mới có đầu mối để giải thích.",
+    "Trong buổi duyệt, đưa ra một trường hợp thực tế mà chỉ số tổng có thể bỏ sót. Có thể là thiết bị ít bộ nhớ, một bài test khó tái tạo hoặc một luồng người dùng hiếm. Kết quả tính là căn cứ để chọn việc kiểm tra tiếp theo; quyết định phát hành vẫn cần dựa vào hành vi của phiên bản trên các trường hợp quan trọng."
+  ],
+  "Học tập và workshop": [
+    "Chạy thử với một nhóm học viên",
+    "Dùng một nhóm nhỏ để đi qua trọn buổi học, gồm nhận tài liệu, mở thiết bị và chuyển từ nghe sang thực hành. Ghi lại những lúc cả nhóm phải chờ dù lịch trên giấy vẫn còn thời gian. Nếu lớp có người tham gia từ xa, hãy ghi điều kiện của họ riêng trước khi gộp thành một dự toán chung.",
+    "Sau buổi thử, so danh sách dự kiến với những gì học viên thực sự sử dụng. Một máy đang cập nhật hoặc một bộ bài tập cần hướng dẫn thêm đều có thể ảnh hưởng cả dãy bàn. Đưa các phát hiện cụ thể vào lời nhắn bàn giao cho người đứng lớp để họ biết cần điều chỉnh ở bước nào."
+  ],
+  "Kinh doanh nội dung": [
+    "Đối soát trước khi chốt con số",
+    "Chọn một kỳ đã kết thúc và lấy các khoản thu hoặc chi theo cùng quy ước ghi nhận. Ghi rõ tiền tệ, tình trạng hủy và những khoản chưa được đối tác xác nhận. Nếu có nhiều nhóm sản phẩm hoặc vị trí quảng cáo, lấy một nhóm nhỏ để đối chiếu thủ công. Việc này giúp tìm khoản bị gộp nhầm trước khi so hiệu quả của cả chiến dịch.",
+    "Đem con số tính được đối chiếu với mục tiêu của một quyết định cụ thể, chẳng hạn gia hạn một vị trí, sửa đơn giá hay phân bổ ngân sách giữa hai kỳ. Nếu quyết định đảo chiều chỉ vì một thay đổi nhỏ ở đầu vào, hãy ghi rõ khoảng dao động đó cho người phê duyệt và chờ dữ liệu đối soát trước khi cam kết."
+  ]
+}

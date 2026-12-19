@@ -44,6 +44,8 @@ const Footer = () => {
                 {[
                   { label: 'Trang chủ', href: '/' },
                   { label: 'Đọc nhanh', href: '/doc-nhanh' },
+                  { label: 'Công cụ', href: '/cong-cu' },
+                  { label: 'Cẩm nang thực hành', href: '/cam-nang' },
                   { label: 'Danh mục', href: '/tags' },
                   { label: 'Về chúng tôi', href: '/about' },
                   { label: 'Liên hệ', href: '/contact' },

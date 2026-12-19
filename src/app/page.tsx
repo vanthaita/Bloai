@@ -91,6 +91,10 @@ export default async function Home() {
                     </ul>
                 </div>
             </section>
+            <nav aria-label="Thư viện thực hành" className="mx-auto flex w-full max-w-7xl flex-wrap gap-x-6 gap-y-2 px-4 pt-4 font-semibold text-blue-800 sm:px-6 lg:px-8">
+                <Link href="/cong-cu">Công cụ miễn phí →</Link>
+                <Link href="/cam-nang">Cẩm nang thực hành →</Link>
+            </nav>
             <HydrateClient>
                 {/* Featured Posts */}
                 {featuredPosts.length > 0 && (

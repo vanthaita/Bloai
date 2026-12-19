@@ -1,0 +1,3502 @@
+[
+  {
+    "slug": "thoi-gian-doc-ban-thao",
+    "title": "Thời gian đọc bản thảo",
+    "group": "Biên tập số",
+    "a": {
+      "label": "Số từ",
+      "value": 960
+    },
+    "b": {
+      "label": "Từ đọc mỗi phút",
+      "value": 200
+    },
+    "op": "div",
+    "unit": "phút",
+    "scenario": "Bạn cần đặt một bài phân tích vào khung đọc buổi sáng của bản tin.",
+    "caution": "Đếm cùng một phiên bản văn bản và đo tốc độ với độc giả đọc tiếng Việt. Bảng biểu và công thức có thể khiến thời gian thực dài hơn.",
+    "editorial": {
+      "headline": "Một bài 960 từ có vừa khung đọc buổi sáng?",
+      "note": "Hãy chọn một đoạn có cả tên công cụ và chữ viết tắt. Bấm giờ từ lúc bắt đầu đến lúc bạn giải thích lại được nội dung. Sử dụng đúng kiểu văn bản ấy khi hiệu chỉnh tốc độ đọc cho số tiếp theo.",
+      "exercise": {
+        "a": 300,
+        "b": 150,
+        "expected": 2,
+        "detail": "Một lời giới thiệu 300 từ dành cho người đọc chậm có lọt vào khung hai phút không? Hãy thử bấm giờ khi đọc cả tên riêng. Nếu phải đọc lại một thuật ngữ, ghi thời gian phát sinh cạnh mốc hai phút."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "suc-chua-ban-tin-am-thanh",
+    "title": "Sức chứa bản tin âm thanh",
+    "group": "Biên tập số",
+    "a": {
+      "label": "Thời lượng nói (phút)",
+      "value": 6
+    },
+    "b": {
+      "label": "Số từ đọc mỗi phút",
+      "value": 135
+    },
+    "op": "mul",
+    "unit": "từ",
+    "scenario": "Biên tập viên phải rút bài viết cho vừa một bản tin phát thanh sáu phút.",
+    "caution": "Trừ phần nhạc mở đầu và khoảng nghỉ khỏi thời lượng dành cho lời đọc.",
+    "editorial": {
+      "headline": "Bản tin sáu phút chứa được bao nhiêu lời dẫn?",
+      "note": "Lời mở đầu thường được đọc chậm hơn danh sách tin. Thu thử hai đoạn và ghi số từ thật sự đọc trong một phút, kể cả những lần ngắt để người nghe kịp theo dõi.",
+      "exercise": {
+        "a": 4,
+        "b": 120,
+        "expected": 480,
+        "detail": "Kịch bản mới chỉ còn bốn phút lời nói sau phần nhạc. Với tốc độ đã đo là 120 từ mỗi phút, đối chiếu dung lượng với bản nháp. Thử cắt một đoạn lặp trước khi tăng tốc đọc."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-ky-cho-loat-bai",
+    "title": "Số kỳ cho loạt bài",
+    "group": "Biên tập số",
+    "a": {
+      "label": "Bài đã duyệt",
+      "value": 37
+    },
+    "b": {
+      "label": "Bài mỗi kỳ",
+      "value": 4
+    },
+    "op": "ceil",
+    "unit": "kỳ",
+    "scenario": "Ban nội dung đã duyệt một tập bản thảo và muốn chia chúng thành các kỳ có cùng sức chứa.",
+    "caution": "Kỳ cuối có thể thiếu bài. Không tính bản nháp đang chờ duyệt vào kho sẵn có.",
+    "editorial": {
+      "headline": "Chia 37 bài đã duyệt thành một mùa xuất bản",
+      "note": "Viết tên mỗi kỳ lên một thẻ và chuyển từng bài đã duyệt sang thẻ tương ứng. Kỳ cuối thiếu bài là một lựa chọn biên tập: kết mùa bằng số ngắn hoặc dành thời gian đặt thêm bài.",
+      "exercise": {
+        "a": 13,
+        "b": 6,
+        "expected": 3,
+        "detail": "Khi chỉ còn 13 bài và mỗi kỳ có sáu chỗ, hãy xếp tên bài thành từng hàng. Hai hàng đầu đầy, hàng cuối còn một bài. Quyết định nên mở số cuối ngắn hay đặt thêm năm bài."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "do-dai-doan-van-trung-binh",
+    "title": "Độ dài đoạn văn trung bình",
+    "group": "Biên tập số",
+    "a": {
+      "label": "Số từ trong bài",
+      "value": 1080
+    },
+    "b": {
+      "label": "Số đoạn văn",
+      "value": 18
+    },
+    "op": "div",
+    "unit": "từ/đoạn",
+    "scenario": "Bạn rà một bài hướng dẫn trên màn hình nhỏ để tìm dấu hiệu các đoạn quá dài.",
+    "caution": "Loại tiêu đề, chú thích và mã nguồn theo cùng một quy tắc trước khi đếm. Trung bình không cho biết đoạn dài nhất.",
+    "editorial": {
+      "headline": "Nhìn ra đoạn khó đọc từ một bản thảo dài",
+      "note": "Tách phần mở đầu, thân bài và phần hỏi đáp trước khi đếm. Nếu một đoạn dài chứa hai việc độc giả phải làm, thử tách theo thao tác rồi đọc trên điện thoại.",
+      "exercise": {
+        "a": 560,
+        "b": 7,
+        "expected": 80,
+        "detail": "Một bản thảo có bảy đoạn với tổng cộng 560 từ. Sau khi tìm trung bình, chọn đoạn dài nhất và đọc riêng câu đầu lẫn câu cuối. Nếu chúng giải thích hai ý độc lập, thử tách đoạn đó."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ty-le-rut-gon-ban-thao",
+    "title": "Tỷ lệ rút gọn bản thảo",
+    "group": "Biên tập số",
+    "a": {
+      "label": "Số từ đã cắt",
+      "value": 240
+    },
+    "b": {
+      "label": "Số từ ban đầu",
+      "value": 1200
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn phải báo cho tác giả phần dung lượng đã cắt trong vòng sửa cuối.",
+    "caution": "Dùng độ dài trước khi sửa làm mẫu số. Nếu có đoạn mới, số từ xóa và mức giảm ròng có thể khác nhau.",
+    "editorial": {
+      "headline": "Cắt bản thảo mà vẫn giữ lời hứa với độc giả",
+      "note": "Giữ lại một bản trước sửa. Đọc riêng tiêu đề và câu trả lời chính ở bản sau. Một tỷ lệ rút gọn đẹp sẽ ít giá trị nếu ví dụ giúp người đọc tự làm theo đã biến mất.",
+      "exercise": {
+        "a": 90,
+        "b": 600,
+        "expected": 15,
+        "detail": "Tác giả đồng ý cho cắt 90 từ trong bản 600 từ. Tính tỷ lệ trước rồi xem bản sau có đúng 510 từ khi hoàn toàn không thêm chữ mới. Đây là hai phép kiểm tra khác nhau."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "nang-luc-doc-soat-theo-ca",
+    "title": "Năng lực đọc soát theo ca",
+    "group": "Biên tập số",
+    "a": {
+      "label": "Phút đọc soát hữu dụng",
+      "value": 195
+    },
+    "b": {
+      "label": "Phút cần cho một bài",
+      "value": 26
+    },
+    "op": "floor",
+    "unit": "bài hoàn tất",
+    "scenario": "Người trực nội dung muốn biết một ca có thể duyệt trọn vẹn bao nhiêu bài.",
+    "caution": "Đo một bài bao gồm cả thời gian sửa liên kết. Phần thời gian dư chưa đủ cho một bài hoàn chỉnh.",
+    "editorial": {
+      "headline": "Một ca biên tập có thể duyệt trọn bao nhiêu bài?",
+      "note": "Lập danh sách những bước bắt buộc trước khi nhấn đăng, từ đọc đến thử liên kết. Nếu còn thời gian lẻ, dùng nó chuẩn bị tài liệu cho ca sau và bàn giao rõ trạng thái bài.",
+      "exercise": {
+        "a": 90,
+        "b": 26,
+        "expected": 3,
+        "detail": "Ca chiều chỉ còn 90 phút, mỗi bài mất 26 phút duyệt. Hãy ghi ba bài vào lịch và dùng 12 phút dư để chuẩn bị ca sau. Xếp đủ bốn bài sẽ tạo một cam kết khó đáp ứng."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "khoang-trong-lich-xuat-ban",
+    "title": "Khoảng trống lịch xuất bản",
+    "group": "Biên tập số",
+    "a": {
+      "label": "Suất đăng trong tháng",
+      "value": 22
+    },
+    "b": {
+      "label": "Bài đã xếp lịch",
+      "value": 16
+    },
+    "op": "sub",
+    "unit": "suất",
+    "scenario": "Bạn lập lịch blog tháng tới và muốn biết còn chỗ cho bài cộng tác viên hay không.",
+    "caution": "Chỉ đếm bài đã có suất cụ thể. Kết quả âm báo đã xếp vượt kế hoạch.",
+    "editorial": {
+      "headline": "Tìm chỗ trống thật trong lịch blog tháng tới",
+      "note": "Kẻ một hàng cho mỗi suất đăng. Đánh dấu các bài chỉ đang giữ chỗ bằng màu riêng, vì một tiêu đề trong lịch chưa chắc đã có người nhận viết hoặc ngày bàn giao.",
+      "exercise": {
+        "a": 8,
+        "b": 10,
+        "expected": -2,
+        "detail": "Một tuần chỉ có tám suất nhưng đã gắn mười bản thảo. Đọc dấu âm và chỉ ra hai bài cần dời. Nếu người bàn giao chỉ ghi “hai suất”, người nhận có thể hiểu sai chiều chênh."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-anh-cho-chuyen-de",
+    "title": "Số ảnh cho chuyên đề",
+    "group": "Biên tập số",
+    "a": {
+      "label": "Bài trong chuyên đề",
+      "value": 12
+    },
+    "b": {
+      "label": "Ảnh mỗi bài",
+      "value": 3
+    },
+    "op": "mul",
+    "unit": "ảnh",
+    "scenario": "Nhóm thiết kế nhận đơn làm ảnh minh họa cho một chuyên đề giáo dục.",
+    "caution": "Ảnh bìa dùng chung phải tách khỏi phần ảnh riêng của từng bài.",
+    "editorial": {
+      "headline": "Lên danh sách ảnh cho một chuyên đề công nghệ",
+      "note": "Đếm theo vị trí ảnh cần xuất hiện trong từng bài. Sau đó nhóm các vị trí có thể dùng lại cùng một hình để tách khối lượng chèn ảnh khỏi số tệp cần thiết kế mới.",
+      "exercise": {
+        "a": 5,
+        "b": 4,
+        "expected": 20,
+        "detail": "Chuyên đề có năm bài, mỗi bài cần bốn vị trí minh họa. Sau khi tính, đánh dấu hai vị trí dùng lại cùng ảnh. Số vị trí trên trang vẫn giữ nguyên dù số file cần thiết kế giảm."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "tien-do-dich-tai-lieu",
+    "title": "Tiến độ dịch tài liệu",
+    "group": "Biên tập số",
+    "a": {
+      "label": "Đoạn dịch đã duyệt",
+      "value": 84
+    },
+    "b": {
+      "label": "Tổng số đoạn",
+      "value": 140
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn muốn ghi tiến độ bản dịch theo các đoạn đã được người thứ hai duyệt.",
+    "caution": "Phần trăm theo đoạn sẽ khác phần trăm theo số từ nếu độ dài các đoạn chênh lệch.",
+    "editorial": {
+      "headline": "Đọc tiến độ dịch khi các đoạn dài ngắn khác nhau",
+      "note": "Chọn vài đoạn trong phần đã duyệt và phần còn lại. Nếu phần cuối là phụ lục nhiều bảng, hãy bổ sung một ghi chú về độ khó thay vì suy từ tỷ lệ đoạn sang ngày hoàn thành.",
+      "exercise": {
+        "a": 18,
+        "b": 24,
+        "expected": 75,
+        "detail": "Đã duyệt 18 trong 24 đoạn của chương hướng dẫn. Mở sáu đoạn còn lại trước khi dự báo giờ xong việc. Nếu chúng gồm bảng thông số, một phần tư số đoạn có thể chiếm hơn một phần tư công sức."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-ngay-dung-het-kho-bai",
+    "title": "Số ngày dùng hết kho bài",
+    "group": "Biên tập số",
+    "a": {
+      "label": "Bài sẵn sàng",
+      "value": 45
+    },
+    "b": {
+      "label": "Bài đăng mỗi ngày",
+      "value": 3
+    },
+    "op": "floor",
+    "unit": "ngày đủ bài",
+    "scenario": "Bạn dự tính duy trì chuyên mục trong thời gian nhóm nghỉ sản xuất.",
+    "caution": "Kết quả là số ngày đáp ứng đủ nhịp đăng. Đừng cộng bài cần cập nhật trước khi dùng.",
+    "editorial": {
+      "headline": "Kho bài đủ nuôi chuyên mục trong kỳ nghỉ bao lâu?",
+      "note": "Xếp bài lên lịch theo ngày và đánh dấu ngày có tin dễ lỗi thời. Một bài đánh giá phiên bản sắp đổi cần được rà lại trước khi tính là hàng dự trữ có thể dùng ngay.",
+      "exercise": {
+        "a": 10,
+        "b": 4,
+        "expected": 2,
+        "detail": "Có mười bài sẵn sàng và mỗi ngày cần bốn bài. Xếp hai ngày đủ trước, sau đó ghi riêng hai bài dư. Đừng hẹn ngày thứ ba chạy đủ nhịp nếu chưa có thêm hai bài."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ctr-ket-qua-tim-kiem",
+    "title": "CTR kết quả tìm kiếm",
+    "group": "Đo lường website",
+    "a": {
+      "label": "Lượt nhấp",
+      "value": 128
+    },
+    "b": {
+      "label": "Lượt hiển thị",
+      "value": 6400
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn so khả năng thu hút nhấp của một trang trong hai khoảng ngày.",
+    "caution": "Lấy cả hai số từ cùng truy vấn, thiết bị và bộ lọc. Đây là lượt nhấp trên lượt hiển thị.",
+    "editorial": {
+      "headline": "Đọc CTR của một trang khi truy vấn tìm kiếm thay đổi",
+      "note": "Xuất hai kỳ báo cáo với cùng bộ lọc. Tách truy vấn chứa tên thương hiệu khỏi truy vấn chung rồi nhìn lại từng nhóm trước khi quy thay đổi CTR cho tiêu đề vừa sửa.",
+      "exercise": {
+        "a": 15,
+        "b": 500,
+        "expected": 3,
+        "detail": "Trang A nhận 15 lượt nhấp trên 500 lần hiển thị. Đối chiếu với trang B có cùng số lượt nhấp nhưng gấp đôi lượt hiển thị. Hai trang có cùng số lượt nhấp nhưng CTR khác nhau."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ty-le-toi-buoc-thanh-toan",
+    "title": "Tỷ lệ tới bước thanh toán",
+    "group": "Đo lường website",
+    "a": {
+      "label": "Phiên tới thanh toán",
+      "value": 135
+    },
+    "b": {
+      "label": "Phiên xem giỏ hàng",
+      "value": 450
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Nhóm sản phẩm muốn biết bao nhiêu phiên có giỏ hàng đi tiếp tới bước trả tiền.",
+    "caution": "Phải theo cùng tập phiên và cùng thứ tự sự kiện. Không trộn số sự kiện với số phiên.",
+    "editorial": {
+      "headline": "Theo dấu bước chuyển từ giỏ hàng tới thanh toán",
+      "note": "Chọn một hành trình thử và ghi thời điểm mở giỏ, nhập địa chỉ rồi sang thanh toán. Khi nhìn báo cáo tổng, kiểm tra xem việc quay về giỏ có tạo thêm một mục đếm hay không.",
+      "exercise": {
+        "a": 36,
+        "b": 90,
+        "expected": 40,
+        "detail": "Trong 90 phiên mở giỏ, 36 phiên đi tiếp. Kiểm tra một phiên quay lại trang giỏ ba lần: tracking theo phiên chỉ nên thêm một phiên vào tập đang xét."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "trang-xem-trung-binh-moi-phien",
+    "title": "Trang xem trung bình mỗi phiên",
+    "group": "Đo lường website",
+    "a": {
+      "label": "Lượt xem trang",
+      "value": 3900
+    },
+    "b": {
+      "label": "Số phiên",
+      "value": 1500
+    },
+    "op": "div",
+    "unit": "trang/phiên",
+    "scenario": "Nhóm xuất bản muốn so độ sâu đọc của hai chuyên mục.",
+    "caution": "Một trang tải lại có thể tạo thêm lượt xem. Chỉ diễn giải trong phạm vi cách website ghi nhận.",
+    "editorial": {
+      "headline": "Một phiên đọc bao nhiêu trang mới kể đúng câu chuyện?",
+      "note": "Chia trang hướng dẫn dài và thư viện ảnh thành hai nhóm. Một phiên chỉ đọc một trang hướng dẫn vẫn có thể hoàn thành mục tiêu nên cần thêm bối cảnh trước khi đổi bố cục.",
+      "exercise": {
+        "a": 210,
+        "b": 100,
+        "expected": 2.1,
+        "detail": "Một nhóm có 210 lượt xem trong 100 phiên. Đừng viết một phiên cụ thể đã xem 2,1 trang. Hãy tìm phân bố số trang thực tế nếu muốn biết đa số phiên dừng ở đâu."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "khoang-cach-toi-muc-tieu-doc-gia",
+    "title": "Khoảng cách tới mục tiêu độc giả",
+    "group": "Đo lường website",
+    "a": {
+      "label": "Mục tiêu người mỗi ngày",
+      "value": 1000
+    },
+    "b": {
+      "label": "Mức hiện tại mỗi ngày",
+      "value": 640
+    },
+    "op": "sub",
+    "unit": "người/ngày",
+    "scenario": "Bạn cần biết còn thiếu bao nhiêu người mỗi ngày trước khi đạt mốc tăng trưởng.",
+    "caution": "Giữ nguyên định nghĩa độc giả và khoảng lấy trung bình. Kết quả âm nghĩa là mức hiện tại đã vượt mốc.",
+    "editorial": {
+      "headline": "Còn cách mốc một nghìn độc giả mỗi ngày bao xa?",
+      "note": "Đặt mức đang đạt cạnh lịch phân phối sắp tới. Viết rõ phần chênh bạn muốn thu hẹp bằng người quay lại và phần kỳ vọng từ bài mới để có cách kiểm tra sau một tuần.",
+      "exercise": {
+        "a": 1000,
+        "b": 1030,
+        "expected": -30,
+        "detail": "Nếu mức hiện tại đạt 1.030 người mỗi ngày, hãy giải thích tại sao khoảng cách là số âm. Để tuyên bố đã giữ mốc, kiểm tra thêm khoảng ngày quan sát theo mục tiêu đã cam kết."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "nguoi-dung-hoat-dong-binh-quan-ngay",
+    "title": "Người dùng hoạt động bình quân ngày",
+    "group": "Đo lường website",
+    "a": {
+      "label": "Tổng số người hoạt động cộng từng ngày",
+      "value": 22400
+    },
+    "b": {
+      "label": "Số ngày đủ dữ liệu",
+      "value": 28
+    },
+    "op": "div",
+    "unit": "người/ngày",
+    "scenario": "Bạn tổng kết bốn tuần và muốn tránh nhầm giữa DAU bình quân và người duy nhất cả tháng.",
+    "caution": "Cộng số người của từng ngày. Một người quay lại hai ngày được tính vào cả hai tổng ngày.",
+    "editorial": {
+      "headline": "Tính đúng bình quân người dùng hoạt động của bốn tuần",
+      "note": "Xuất bảng có một dòng cho mỗi ngày. Tìm ngày bị thiếu trước khi cộng. Một ô trống do chưa có báo cáo không thể tự động coi như ngày có đúng không người đọc.",
+      "exercise": {
+        "a": 21,
+        "b": 3,
+        "expected": 7,
+        "detail": "Ba ngày lần lượt có 5, 7 và 9 người hoạt động. Một người có thể xuất hiện ở cả ba ngày. Tự cộng ba hàng trước khi nhập để kiểm tra rằng kết quả là bình quân ngày."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ty-le-tim-kiem-khong-ra-ket-qua",
+    "title": "Tỷ lệ tìm kiếm không ra kết quả",
+    "group": "Đo lường website",
+    "a": {
+      "label": "Lượt tìm không có kết quả",
+      "value": 38
+    },
+    "b": {
+      "label": "Tổng lượt tìm nội bộ",
+      "value": 950
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn muốn quyết định có nên bổ sung từ đồng nghĩa cho ô tìm kiếm.",
+    "caution": "Gộp truy vấn thử nghiệm của nhóm nội bộ riêng và kiểm tra xem lượt nhập dở có bị tính không.",
+    "editorial": {
+      "headline": "Dùng lượt tìm kiếm rỗng để chọn việc sửa đầu tiên",
+      "note": "Lấy một nhóm truy vấn chưa có kết quả, đọc nguyên cụm từ người dùng nhập. Từ sai chính tả, tên sản phẩm cũ và chủ đề thật sự thiếu cần ba cách xử lý khác nhau.",
+      "exercise": {
+        "a": 9,
+        "b": 60,
+        "expected": 15,
+        "detail": "Có chín lượt tìm rỗng trong 60 lượt. Nếu tám trong chín lượt nhập cùng một tên viết tắt, ưu tiên thử sửa từ đồng nghĩa ấy rồi đo lại cùng truy vấn."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "luot-doc-tu-newsletter-moi-ky",
+    "title": "Lượt đọc từ newsletter mỗi kỳ",
+    "group": "Đo lường website",
+    "a": {
+      "label": "Phiên vào web từ bản tin",
+      "value": 480
+    },
+    "b": {
+      "label": "Số kỳ đã gửi",
+      "value": 8
+    },
+    "op": "div",
+    "unit": "phiên/kỳ",
+    "scenario": "Bạn cần ước lượng lượng truy cập mỗi lần phát hành email.",
+    "caution": "Phiên đọc trên web khác lượt mở email. Chọn các kỳ có quy mô danh sách tương đối gần nhau.",
+    "editorial": {
+      "headline": "Bản tin nào thực sự đưa độc giả về website?",
+      "note": "Gắn một tên chiến dịch có thể nhận ra cho từng kỳ, sau đó căn cùng khoảng quan sát sau giờ gửi. Một bản tin mới phát sáng nay chưa có thời gian tích lũy như bản cũ.",
+      "exercise": {
+        "a": 90,
+        "b": 3,
+        "expected": 30,
+        "detail": "Ba số bản tin lần lượt kéo 10, 20 và 60 phiên. Tính bình quân rồi mở lại nội dung số thứ ba. Kết quả không có nghĩa mỗi lần gửi đều đạt xấp xỉ mức giữa."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-phien-can-cho-muc-tieu-dang-ky",
+    "title": "Số phiên cần cho mục tiêu đăng ký",
+    "group": "Đo lường website",
+    "a": {
+      "label": "Đăng ký mục tiêu",
+      "value": 75
+    },
+    "b": {
+      "label": "Đăng ký dự kiến trên 100 phiên",
+      "value": 3
+    },
+    "op": "needpct",
+    "unit": "phiên",
+    "scenario": "Bạn lập kế hoạch cho một trang mời đăng ký nhận bản tin.",
+    "caution": "Tỷ lệ dự kiến là giả định. Hãy thử lại với mức thấp hơn trước khi chốt kế hoạch.",
+    "editorial": {
+      "headline": "Lập kế hoạch thu hút đủ phiên cho đợt mở đăng ký",
+      "note": "Ghi con số đăng ký mong muốn lên lịch và chọn tỷ lệ từ đợt có lời mời tương tự. Nếu chưa có lịch sử, trình bày vài giả định để người phụ trách thấy phần bất định.",
+      "exercise": {
+        "a": 10,
+        "b": 4,
+        "expected": 250,
+        "detail": "Trang đăng ký đặt mục tiêu mười người với giả định bốn đăng ký trên một trăm phiên. Thử 249 phiên rồi nhân tỷ lệ bằng tay. Mức kỳ vọng còn thấp hơn mục tiêu ban đầu."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": true
+    }
+  },
+  {
+    "slug": "chenh-lech-ty-le-theo-diem-phan-tram",
+    "title": "Chênh lệch tỷ lệ theo điểm phần trăm",
+    "group": "Đo lường website",
+    "a": {
+      "label": "Tỷ lệ kỳ mới (%)",
+      "value": 6
+    },
+    "b": {
+      "label": "Tỷ lệ kỳ gốc (%)",
+      "value": 4
+    },
+    "op": "sub",
+    "unit": "điểm phần trăm",
+    "scenario": "Bạn muốn viết câu so sánh hai tỷ lệ chuyển đổi mà không nhầm đơn vị.",
+    "caution": "Chênh lệch tuyệt đối có đơn vị điểm phần trăm. Mức tăng tương đối cần phép chia khác.",
+    "editorial": {
+      "headline": "Từ 4% lên 6% nên viết thế nào trong báo cáo?",
+      "note": "Hãy thử diễn đạt thay đổi bằng câu có thể đọc thành tiếng. Bổ sung tỷ lệ cũ và mới ngay cạnh kết luận để người xem phân biệt điểm phần trăm với phần trăm tăng tương đối.",
+      "exercise": {
+        "a": 3,
+        "b": 5,
+        "expected": -2,
+        "detail": "Tỷ lệ giảm từ 5% xuống 3%. Viết một câu có cả hai mốc và đơn vị điểm phần trăm. Nếu người đọc muốn biết mức giảm tương đối, cần chia phần giảm cho 5% ban đầu."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": true,
+      "percentB": true
+    }
+  },
+  {
+    "slug": "luot-xem-trung-binh-moi-bai-moi",
+    "title": "Lượt xem trung bình mỗi bài mới",
+    "group": "Đo lường website",
+    "a": {
+      "label": "Lượt xem của nhóm bài",
+      "value": 7200
+    },
+    "b": {
+      "label": "Số bài trong nhóm",
+      "value": 24
+    },
+    "op": "div",
+    "unit": "lượt xem/bài",
+    "scenario": "Bạn tổng kết một đợt ra mắt nội dung theo nhóm bài.",
+    "caution": "Cố định tuổi bài tại thời điểm đo. Một bài lan truyền có thể kéo trung bình lên cao.",
+    "editorial": {
+      "headline": "Một nhóm bài mới có đang phụ thuộc vào bài nổi bật?",
+      "note": "Lập bảng có tuổi bài và lượt đọc ở cùng ngày sau xuất bản. Tính thử lần nữa khi tách bài cao nhất để nhận ra mức trung bình đại diện tốt đến đâu.",
+      "exercise": {
+        "a": 140,
+        "b": 4,
+        "expected": 35,
+        "detail": "Bốn bài có lượt xem là 10, 10, 20 và 100. Sau khi tính bình quân, nhìn vào ba bài đầu để thấy vì sao một bài nổi bật làm con số đại diện bị kéo lên."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "chieu-cao-anh-ty-le-16-tren-9",
+    "title": "Chiều cao ảnh tỷ lệ 16 trên 9",
+    "group": "Hình ảnh và bố cục",
+    "a": {
+      "label": "Chiều rộng đầu ra (px)",
+      "value": 1280
+    },
+    "b": {
+      "label": "Số phần chiều cao trên 16 phần rộng",
+      "value": 9
+    },
+    "op": "ratio16",
+    "unit": "px",
+    "scenario": "Bạn bàn giao ảnh bìa ngang cho thẻ bài viết và cần chốt chiều cao.",
+    "caution": "Tỷ lệ truyền vào tính trên 16 phần chiều rộng. Kiểm tra cách hệ thống xử lý kết quả lẻ pixel.",
+    "editorial": {
+      "headline": "Chốt chiều cao ảnh bìa trước khi xuất cả thư viện",
+      "note": "Tạo một khung mẫu ở chiều rộng trang thật và đặt ảnh vào giữa. Kiểm tra khuôn mặt hoặc chữ trong vùng cắt trước khi nhân bản khung cho những thẻ còn lại.",
+      "exercise": {
+        "a": 640,
+        "b": 9,
+        "expected": 360,
+        "detail": "Thẻ nhỏ có chiều rộng 640 pixel và khung 16:9. Đặt hình 640 × 360 vào bản thiết kế rồi kiểm tra xem tiêu đề phủ lên vùng nào. Đổi kích thước không tự tạo khoảng trống cho chữ."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "dien-tich-anh-theo-megapixel",
+    "title": "Diện tích ảnh theo megapixel",
+    "group": "Hình ảnh và bố cục",
+    "a": {
+      "label": "Chiều rộng (px)",
+      "value": 4000
+    },
+    "b": {
+      "label": "Chiều cao (px)",
+      "value": 3000
+    },
+    "op": "mega",
+    "unit": "MP",
+    "scenario": "Bạn đối chiếu hai ảnh cùng cảnh trước khi chọn bản phù hợp để biên tập.",
+    "caution": "Số điểm ảnh không mô tả độ nét của ống kính hay mức nén.",
+    "editorial": {
+      "headline": "Đọc megapixel từ kích thước ảnh thay vì tên file",
+      "note": "Mở thông tin ảnh và lấy kích thước pixel thật. Hai ảnh cùng số megapixel vẫn có thể có tỷ lệ khung rất khác, nên đưa cả chiều rộng và chiều cao vào phiếu bàn giao.",
+      "exercise": {
+        "a": 1920,
+        "b": 1080,
+        "expected": 2.0736,
+        "detail": "Ảnh chụp màn hình Full HD có 1.920 cột và 1.080 hàng pixel. Nhân hai chiều trước khi quy về triệu. So với dung lượng tệp để thấy hai đại lượng đang đo các thuộc tính khác nhau."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "mat-do-pixel-theo-chieu-ngang",
+    "title": "Mật độ pixel theo chiều ngang",
+    "group": "Hình ảnh và bố cục",
+    "a": {
+      "label": "Chiều rộng ảnh (px)",
+      "value": 2400
+    },
+    "b": {
+      "label": "Chiều rộng bản in (inch)",
+      "value": 8
+    },
+    "op": "div",
+    "unit": "ppi",
+    "scenario": "Bạn kiểm tra ảnh có bao nhiêu điểm ảnh trên mỗi inch khi đặt vào khung in.",
+    "caution": "Đổi kích thước giấy sang inch trước. PPI ở đây mô tả ảnh tại kích thước đặt.",
+    "editorial": {
+      "headline": "Ảnh đưa vào trang in còn bao nhiêu pixel mỗi inch?",
+      "note": "Đo chiều rộng phần ảnh sau khi dàn trang, thay vì dùng chiều rộng nguyên tờ giấy. Nếu người thiết kế phóng ảnh thêm lần nữa, cập nhật phép tính cho lần xuất cuối.",
+      "exercise": {
+        "a": 1800,
+        "b": 6,
+        "expected": 300,
+        "detail": "Một ảnh rộng 1.800 pixel được đặt vào vùng rộng sáu inch. Nếu dàn trang tăng vùng ảnh lên chín inch mà không thay file, đo lại mật độ thay vì giữ thông số ban đầu."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ty-le-thu-nho-chieu-rong",
+    "title": "Tỷ lệ thu nhỏ chiều rộng",
+    "group": "Hình ảnh và bố cục",
+    "a": {
+      "label": "Chiều rộng mới (px)",
+      "value": 960
+    },
+    "b": {
+      "label": "Chiều rộng gốc (px)",
+      "value": 2400
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn xuất ảnh cho bài viết và muốn áp dụng cùng hệ số cho loạt ảnh.",
+    "caution": "Đây là tỷ lệ chiều dài. Kích thước tệp không giảm theo cùng tỷ lệ đó.",
+    "editorial": {
+      "headline": "Thu ảnh xuống 960 pixel giữ lại bao nhiêu chiều rộng?",
+      "note": "So một chi tiết nhỏ trước và sau khi xuất, chẳng hạn nét chữ trên biển hiệu. Khi bản dùng cho di động đạt kích thước mong muốn, kiểm tra thêm dung lượng bằng tệp thật.",
+      "exercise": {
+        "a": 480,
+        "b": 1200,
+        "expected": 40,
+        "detail": "Bản mobile rộng 480 pixel xuất từ ảnh 1.200 pixel. Hãy đọc kết quả là phần chiều rộng còn lại. Nếu muốn báo phần chiều rộng đã giảm, lấy toàn bộ trừ tỷ lệ vừa tính."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-hang-cua-thu-vien-anh",
+    "title": "Số hàng của thư viện ảnh",
+    "group": "Hình ảnh và bố cục",
+    "a": {
+      "label": "Số ảnh",
+      "value": 53
+    },
+    "b": {
+      "label": "Ảnh mỗi hàng",
+      "value": 6
+    },
+    "op": "ceil",
+    "unit": "hàng",
+    "scenario": "Bạn chia thư viện ảnh hội thảo thành lưới để ước lượng chiều cao trang.",
+    "caution": "Dùng số cột đúng với màn hình đang xét. Hàng cuối có thể chỉ có một ảnh.",
+    "editorial": {
+      "headline": "Dự tính số hàng khi thư viện ảnh đổi từ desktop sang mobile",
+      "note": "Đếm số cột ở hai kích thước màn hình thật. Giữ nguyên số ảnh rồi tính cho từng bố cục để nhóm nội dung biết tiêu đề kế tiếp sẽ bị đẩy xuống bao xa.",
+      "exercise": {
+        "a": 7,
+        "b": 3,
+        "expected": 3,
+        "detail": "Thư viện nhỏ có bảy ảnh và ba cột. Phác hai hàng đủ và một hàng chỉ có một ảnh. Nếu điện thoại chỉ hiện hai cột, hãy tính lại chiều cao của khu vực nội dung."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "chieu-rong-moi-cot-bo-cuc",
+    "title": "Chiều rộng mỗi cột bố cục",
+    "group": "Hình ảnh và bố cục",
+    "a": {
+      "label": "Chiều rộng sau khi trừ khe (px)",
+      "value": 1128
+    },
+    "b": {
+      "label": "Số cột đều",
+      "value": 12
+    },
+    "op": "div",
+    "unit": "px/cột",
+    "scenario": "Bạn chuyển bản thiết kế lưới sang kích thước cột thực tế.",
+    "caution": "Trừ tổng khe và đệm trước khi nhập. Chia toàn bộ chiều rộng sẽ khiến lưới tràn.",
+    "editorial": {
+      "headline": "Chia cột cho lưới thiết kế mà không cộng khe hai lần",
+      "note": "Vẽ sơ đồ đơn giản gồm ô và khe. Một hàng mười hai cột chỉ có mười một khe ở giữa nếu mép ngoài được tính là đệm. Ghi rõ quy ước trước khi chia.",
+      "exercise": {
+        "a": 900,
+        "b": 6,
+        "expected": 150,
+        "detail": "Một hàng còn 900 pixel sau khi bỏ khe và cần sáu cột đều. Đặt sáu ô kết quả vào hàng, sau đó cộng lại khe đúng một lần để kiểm tra tổng chiều rộng ngoài."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "dung-luong-anh-tiet-kiem",
+    "title": "Dung lượng ảnh tiết kiệm",
+    "group": "Hình ảnh và bố cục",
+    "a": {
+      "label": "Dung lượng trước nén (KB)",
+      "value": 870
+    },
+    "b": {
+      "label": "Dung lượng sau nén (KB)",
+      "value": 190
+    },
+    "op": "sub",
+    "unit": "KB",
+    "scenario": "Bạn so hai bản xuất của cùng một ảnh minh họa.",
+    "caution": "Dùng cùng đơn vị cho hai tệp. Hãy nhìn lại chữ nhỏ và vùng chuyển màu sau khi nén.",
+    "editorial": {
+      "headline": "Một lần nén ảnh tiết kiệm được bao nhiêu dữ liệu?",
+      "note": "Lấy dung lượng từ hai file xuất đúng cùng khung hình. Nếu thay cả kích thước lẫn chất lượng, kết quả chỉ mô tả tổng hiệu ứng của hai thay đổi.",
+      "exercise": {
+        "a": 320,
+        "b": 210,
+        "expected": 110,
+        "detail": "Hai file cùng khung hình lần lượt nặng 320 và 210 KB. Xác định bản nhẹ hơn tiết kiệm bao nhiêu trước khi so màu da hoặc chữ nhỏ ở hai ảnh."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "tong-dung-luong-gallery",
+    "title": "Tổng dung lượng gallery",
+    "group": "Hình ảnh và bố cục",
+    "a": {
+      "label": "Số ảnh tải",
+      "value": 24
+    },
+    "b": {
+      "label": "Dung lượng mỗi ảnh (KB)",
+      "value": 145
+    },
+    "op": "mul",
+    "unit": "KB",
+    "scenario": "Bạn muốn ước lượng dữ liệu ảnh mà một người mở thư viện có thể tải.",
+    "caution": "Nếu ảnh có nhiều kích thước, lấy dung lượng trung bình theo đúng biến thể được tải.",
+    "editorial": {
+      "headline": "Ước lượng tải ảnh của gallery trên kết nối di động",
+      "note": "Mở một gallery mẫu và xác định ảnh nào tải ngay, ảnh nào chỉ tải khi cuộn. Lập hai kịch bản cho người dừng ở đầu trang và người xem hết bộ sưu tập.",
+      "exercise": {
+        "a": 8,
+        "b": 125,
+        "expected": 1000,
+        "detail": "Một màn hình đầu tải tám ảnh, mỗi ảnh trung bình 125 KB. Nếu gallery có 40 ảnh nhưng chưa tải phần dưới, phép tính này chỉ mô tả phần xuất hiện ban đầu."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-to-in-tem",
+    "title": "Số tờ in tem",
+    "group": "Hình ảnh và bố cục",
+    "a": {
+      "label": "Số tem cần",
+      "value": 355
+    },
+    "b": {
+      "label": "Tem trên một tờ",
+      "value": 24
+    },
+    "op": "ceil",
+    "unit": "tờ",
+    "scenario": "Bạn chuẩn bị tem QR cho quầy trải nghiệm công nghệ.",
+    "caution": "Đếm ô dùng được sau khi trừ lề máy in. Tờ kiểm tra màu cần dự trù riêng.",
+    "editorial": {
+      "headline": "In tem QR cho sự kiện mà không thiếu tờ cuối",
+      "note": "Đặt đủ một tờ tem mẫu vào file in rồi đếm ô quét được sau khi cắt. Chừa một tờ thử để kiểm tra camera trước khi nhân số lượng lên cả lô.",
+      "exercise": {
+        "a": 49,
+        "b": 24,
+        "expected": 3,
+        "detail": "Một lô có 49 tem và mỗi tờ chứa 24 ô. Hai tờ đầu vừa đủ 48 tem, tờ còn lại chỉ cần một ô. Nếu có tem hỏng, ghi riêng lượng dự phòng."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "chieu-rong-vien-hai-ben",
+    "title": "Chiều rộng viền hai bên",
+    "group": "Hình ảnh và bố cục",
+    "a": {
+      "label": "Chiều rộng khung (px)",
+      "value": 1200
+    },
+    "b": {
+      "label": "Chiều rộng nội dung (px)",
+      "value": 960
+    },
+    "op": "halfsub",
+    "unit": "px/bên",
+    "scenario": "Bạn muốn đặt ảnh ở giữa khung và để hai mép có cùng độ rộng.",
+    "caution": "Kết quả âm nghĩa là nội dung rộng hơn khung. Phải quyết định cắt hoặc thu nhỏ.",
+    "editorial": {
+      "headline": "Căn ảnh giữa khung khi hai bên cần mép đều nhau",
+      "note": "Đặt tâm ảnh và tâm khung trùng nhau. Khi chia ra nửa pixel, thử ở độ phân giải xuất thực tế để quyết định mép nào nhận thêm một pixel.",
+      "exercise": {
+        "a": 800,
+        "b": 840,
+        "expected": -20,
+        "detail": "Nội dung rộng hơn khung 40 pixel. Khi căn giữa và giữ kích thước gốc, mỗi bên vượt 20 pixel. Hãy ghi đây là phần tràn trước khi đề xuất thêm viền."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "thoi-luong-tu-so-khung-hinh",
+    "title": "Thời lượng từ số khung hình",
+    "group": "Âm thanh và video",
+    "a": {
+      "label": "Số khung hình",
+      "value": 3600
+    },
+    "b": {
+      "label": "Khung hình mỗi giây",
+      "value": 30
+    },
+    "op": "div",
+    "unit": "giây",
+    "scenario": "Bạn kiểm tra độ dài của một đoạn phim có tốc độ khung hình cố định.",
+    "caution": "Với video tốc độ khung hình biến đổi, hãy dùng thông tin thời gian của từng khung.",
+    "editorial": {
+      "headline": "Từ khung hình sang thời lượng trong bản dựng cố định FPS",
+      "note": "Đọc tốc độ khung từ thông tin clip hoặc timeline. Nếu hai giá trị khác nhau, ghi rõ bạn đang tính thời gian của vật liệu gốc hay đoạn đã được diễn giải lại.",
+      "exercise": {
+        "a": 150,
+        "b": 25,
+        "expected": 6,
+        "detail": "Clip thử có đúng 150 khung ở 25 khung mỗi giây. Xem mốc bắt đầu tới mốc ngay sau khung cuối. Việc đánh số khung đầu là 0 không làm mất một khung hiển thị."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-khung-hinh-cho-hoat-canh",
+    "title": "Số khung hình cho hoạt cảnh",
+    "group": "Âm thanh và video",
+    "a": {
+      "label": "Thời lượng (giây)",
+      "value": 12
+    },
+    "b": {
+      "label": "Khung hình mỗi giây",
+      "value": 25
+    },
+    "op": "mul",
+    "unit": "khung",
+    "scenario": "Bạn giao họa sĩ số khung cần thiết cho một đoạn hoạt hình ngắn.",
+    "caution": "Tính độ dài khoảng thời gian. Khi đánh số từ 0, chỉ số khung cuối thấp hơn tổng số khung một đơn vị.",
+    "editorial": {
+      "headline": "Storyboard mười hai giây cần chuẩn bị bao nhiêu khung?",
+      "note": "Đánh dấu mốc đầu và cuối trên trục thời gian trước khi giao việc. Các khung được giữ lặp trong hoạt hình vẫn chiếm thời lượng dù không phải là hình vẽ mới.",
+      "exercise": {
+        "a": 8,
+        "b": 24,
+        "expected": 192,
+        "detail": "Một cảnh hoạt hình tám giây chạy 24 khung mỗi giây. Nếu mỗi hình vẽ giữ hai khung, số khung trình chiếu vẫn giữ nguyên còn số hình vẽ riêng có thể giảm."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "thoi-gian-xem-o-toc-do-khac",
+    "title": "Thời gian xem ở tốc độ khác",
+    "group": "Âm thanh và video",
+    "a": {
+      "label": "Thời lượng gốc (phút)",
+      "value": 48
+    },
+    "b": {
+      "label": "Hệ số phát",
+      "value": 1.5
+    },
+    "op": "div",
+    "unit": "phút",
+    "scenario": "Bạn dành một buổi để xem lại bản ghi workshop và muốn biết khi nào kết thúc.",
+    "caution": "Phép tính giả định phát liên tục, chưa cộng thời gian dừng ghi chú.",
+    "editorial": {
+      "headline": "Xếp lịch xem lại workshop ở tốc độ nhanh hơn",
+      "note": "Chia lịch thành thời gian phát hình và thời gian tự thực hành. Khi tới phần minh họa khó, bạn có thể quay về tốc độ thường và tính riêng phần đó.",
+      "exercise": {
+        "a": 30,
+        "b": 1.25,
+        "expected": 24,
+        "detail": "Đoạn giảng dài 30 phút được phát ở 1,25 lần. Nếu người học dừng thêm năm phút làm bài, hãy cộng năm phút sau phép chia để tính lịch dành cho cả hoạt động."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "tong-bitrate-sang-dung-luong-video",
+    "title": "Tổng bitrate sang dung lượng video",
+    "group": "Âm thanh và video",
+    "a": {
+      "label": "Tổng bitrate (Mbps)",
+      "value": 8
+    },
+    "b": {
+      "label": "Thời lượng (giây)",
+      "value": 180
+    },
+    "op": "bytes8",
+    "unit": "MB",
+    "scenario": "Bạn cân nhắc bản xuất video có vừa giới hạn tải lên hay không.",
+    "caution": "Dùng tổng bitrate trung bình của âm thanh và hình ảnh. Kích thước container có thể làm tệp thực lớn hơn.",
+    "editorial": {
+      "headline": "Ước lượng tệp video từ bitrate trước khi gửi khách",
+      "note": "Xem bitrate đang ghi cho riêng luồng hình hay cho cả tệp. Đối chiếu phép tính với một đoạn xuất ngắn cùng cấu hình trước khi dự báo kích thước phim dài.",
+      "exercise": {
+        "a": 4,
+        "b": 120,
+        "expected": 60,
+        "detail": "Một clip hai phút có tổng bitrate trung bình bốn Mbps. Đổi hai phút thành giây trước khi nhập. Nếu file xuất lệch nhẹ, kiểm tra phần đóng gói và cách đo bitrate thực tế."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "dung-luong-am-thanh-pcm-moi-giay",
+    "title": "Dung lượng âm thanh PCM mỗi giây",
+    "group": "Âm thanh và video",
+    "a": {
+      "label": "Tần số lấy mẫu (Hz)",
+      "value": 48000
+    },
+    "b": {
+      "label": "Số byte mỗi khung mẫu",
+      "value": 4
+    },
+    "op": "mul",
+    "unit": "byte/giây",
+    "scenario": "Bạn dự trù lưu trữ bản thu PCM chưa nén.",
+    "caution": "Byte mỗi khung mẫu phải bao gồm tất cả kênh. Ví dụ stereo 16 bit đóng gói dùng bốn byte cho mỗi khung.",
+    "editorial": {
+      "headline": "Một giây âm thanh PCM cần bao nhiêu byte?",
+      "note": "Ghi ba mục vào phiếu kỹ thuật gồm tần số, số kênh và số byte lưu mỗi mẫu trên một kênh. Tạo một giây âm thanh làm đối chứng, chú ý phần đầu tệp.",
+      "exercise": {
+        "a": 44100,
+        "b": 2,
+        "expected": 88200,
+        "detail": "Mẫu mono 16 bit đóng gói có hai byte mỗi khung mẫu. Đếm lượng byte của một giây âm thanh thô rồi so với file có header. Hai số không bắt buộc trùng hoàn toàn."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-mau-trong-doan-ghi-am",
+    "title": "Số mẫu trong đoạn ghi âm",
+    "group": "Âm thanh và video",
+    "a": {
+      "label": "Thời lượng (giây)",
+      "value": 15
+    },
+    "b": {
+      "label": "Tần số lấy mẫu (Hz)",
+      "value": 44100
+    },
+    "op": "mul",
+    "unit": "mẫu/kênh",
+    "scenario": "Bạn căn một đoạn ghi âm với tín hiệu đồng bộ trong phần mềm dựng.",
+    "caution": "Đây là số mẫu của từng kênh. Âm thanh nhiều kênh có số giá trị mẫu tổng cộng lớn hơn.",
+    "editorial": {
+      "headline": "Đếm số mẫu để đặt mốc đồng bộ âm thanh",
+      "note": "Đặt một dấu mốc trên timeline tại thời điểm đã biết. Ghi rõ số mẫu theo kênh khi trao đổi giữa người dựng và người xử lý âm thanh để tránh nhân đôi kết quả stereo.",
+      "exercise": {
+        "a": 2,
+        "b": 48000,
+        "expected": 96000,
+        "detail": "Một đoạn hai giây ở 48 kHz có số mẫu đã tính trên mỗi kênh. Khi trao đổi với người xử lý stereo, ghi nguyên cụm “trên mỗi kênh” để tránh diễn giải sai độ dài."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "thoi-gian-dung-tho",
+    "title": "Thời gian dựng thô",
+    "group": "Âm thanh và video",
+    "a": {
+      "label": "Phút video thành phẩm",
+      "value": 18
+    },
+    "b": {
+      "label": "Phút dựng cho mỗi phút phim",
+      "value": 12
+    },
+    "op": "mul",
+    "unit": "phút dựng",
+    "scenario": "Bạn phân thời gian biên tập cho loạt phỏng vấn công nghệ.",
+    "caution": "Đo hệ số từ dự án có mức chỉnh sửa tương tự. Khâu duyệt và xuất file có thể nằm ngoài dự toán.",
+    "editorial": {
+      "headline": "Từ độ dài video đến số giờ phải ngồi dựng",
+      "note": "Nhật ký công việc của một video trước giúp ước lượng tốt hơn cảm giác. Tách thao tác chọn cảnh, ráp thô và sửa theo phản hồi để biết phần nào tăng khi khách đổi yêu cầu.",
+      "exercise": {
+        "a": 5,
+        "b": 18,
+        "expected": 90,
+        "detail": "Video năm phút có định mức dựng 18 phút công cho mỗi phút thành phẩm. Kiểm tra lại lịch nếu khách yêu cầu thêm một vòng feedback sau khi bản dựng thô hoàn thành."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "toc-do-doc-phu-de",
+    "title": "Tốc độ đọc phụ đề",
+    "group": "Âm thanh và video",
+    "a": {
+      "label": "Số ký tự hiển thị",
+      "value": 54
+    },
+    "b": {
+      "label": "Thời gian hiện (giây)",
+      "value": 3
+    },
+    "op": "div",
+    "unit": "ký tự/giây",
+    "scenario": "Bạn so độ dày chữ của hai thẻ phụ đề liên tiếp.",
+    "caution": "Chốt cách đếm dấu cách và ký tự trước khi so. Công cụ không đánh giá khả năng đọc của từng khán giả.",
+    "editorial": {
+      "headline": "Đọc số ký tự mỗi giây khi sửa phụ đề",
+      "note": "Chọn một thẻ phụ đề dày và xem nó trên đúng loại màn hình khán giả dùng. Nếu sửa bằng cách kéo dài thẻ, nghe lại xem lời thoại có còn khớp với thời điểm hiện chữ.",
+      "exercise": {
+        "a": 42,
+        "b": 3,
+        "expected": 14,
+        "detail": "Một thẻ 42 ký tự hiện ba giây. Nếu thẻ tiếp theo chồng lên đúng giây cuối, cần kiểm tra thời điểm thay thẻ trong bản xuất thật trước khi khẳng định người xem có đủ ba giây."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "khoang-cach-moc-chuong",
+    "title": "Khoảng cách mốc chương",
+    "group": "Âm thanh và video",
+    "a": {
+      "label": "Thời lượng cần chia (phút)",
+      "value": 72
+    },
+    "b": {
+      "label": "Số đoạn bằng nhau",
+      "value": 9
+    },
+    "op": "div",
+    "unit": "phút/đoạn",
+    "scenario": "Bạn tạo mốc nháp cho một bản ghi dài trước khi chỉnh theo nội dung.",
+    "caution": "Mốc chia đều chỉ giúp đặt điểm bắt đầu rà soát. Ranh giới chủ đề thực có thể lệch.",
+    "editorial": {
+      "headline": "Phác mốc chương cho bản ghi dài trước khi biên tập",
+      "note": "Đặt các điểm chia đều làm dấu nhắc để nghe lại. Dời từng điểm tới câu mở chủ đề gần đó rồi đặt tên chương theo nội dung thực tế.",
+      "exercise": {
+        "a": 45,
+        "b": 6,
+        "expected": 7.5,
+        "detail": "Chia bản ghi 45 phút thành sáu vùng nghe thử. Mốc bảy phút rưỡi nằm ở phút 7 giây 30, không phải 7 phút 50 giây. Dời điểm cắt đến đoạn chuyển ý gần đó."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-doan-video-tu-footage",
+    "title": "Số đoạn video từ footage",
+    "group": "Âm thanh và video",
+    "a": {
+      "label": "Thời lượng khả dụng (giây)",
+      "value": 325
+    },
+    "b": {
+      "label": "Thời lượng cần mỗi đoạn (giây)",
+      "value": 45
+    },
+    "op": "floor",
+    "unit": "đoạn trọn",
+    "scenario": "Bạn chia kho cảnh quay thành các clip ngắn không chồng lấn.",
+    "caution": "Loại phần lỗi trước khi nhập. Thời lượng vừa đủ chưa chắc chứa trọn một câu chuyện.",
+    "editorial": {
+      "headline": "Kho footage đủ làm mấy clip ngắn trọn vẹn?",
+      "note": "Đánh dấu vùng không dùng được như đoạn lấy nét và tiếng động lỗi. Nếu cần mỗi clip có phần đầu lẫn phần kết, hãy thử cắt một đoạn mẫu trước khi chốt số lượng.",
+      "exercise": {
+        "a": 98,
+        "b": 30,
+        "expected": 3,
+        "detail": "Còn 98 giây footage dùng được và mỗi clip cần 30 giây. Tám giây còn thừa nên được ghi trong danh sách cảnh bổ sung, thay vì tính thành một clip đã hoàn tất."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "doi-mib-sang-byte-theo-lo",
+    "title": "Đổi MiB sang byte theo lô",
+    "group": "Dữ liệu và lưu trữ",
+    "a": {
+      "label": "Dung lượng mỗi tệp (MiB)",
+      "value": 2.5
+    },
+    "b": {
+      "label": "Số tệp",
+      "value": 12
+    },
+    "op": "mib",
+    "unit": "byte",
+    "scenario": "Bạn cần nhập số byte vào trường giới hạn tổng tải lên.",
+    "caution": "Một MiB có 1.048.576 byte. Trường ghi MB thập phân dùng quy ước khác.",
+    "editorial": {
+      "headline": "Tính giới hạn byte cho một lô tệp ghi bằng MiB",
+      "note": "Đọc đúng ký hiệu trên tài liệu của nơi nhận. Viết MiB và MB ra hai cột khác nhau trong bảng giao nhận để người gửi không vô tình thay hệ số.",
+      "exercise": {
+        "a": 1,
+        "b": 2,
+        "expected": 2097152,
+        "detail": "Hai file, mỗi file đúng một MiB, cần tổng cộng bao nhiêu byte? Đối chiếu với trường nhập giới hạn của dịch vụ và kiểm tra nhãn của nó ghi byte, MB hay MiB."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": true,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-phan-tai-tep",
+    "title": "Số phần tải tệp",
+    "group": "Dữ liệu và lưu trữ",
+    "a": {
+      "label": "Kích thước tệp (MiB)",
+      "value": 101
+    },
+    "b": {
+      "label": "Kích thước một phần (MiB)",
+      "value": 8
+    },
+    "op": "ceil",
+    "unit": "phần",
+    "scenario": "Bạn chia tệp dữ liệu lớn thành các phần để chuyển qua một dịch vụ.",
+    "caution": "Phần cuối có thể ngắn. Kiểm tra thêm giới hạn kích thước phần do dịch vụ quy định.",
+    "editorial": {
+      "headline": "Chia một tệp lớn thành nhiều phần tải lên",
+      "note": "Đánh số từng phần từ đầu tới cuối và ghi kích thước phần cuối. Đối chiếu tổng kích thước các phần với tệp nguồn trước khi xem là bàn giao đủ.",
+      "exercise": {
+        "a": 17,
+        "b": 8,
+        "expected": 3,
+        "detail": "File 17 MiB được chia thành phần tối đa tám MiB. Viết ra ba kích thước 8, 8 và 1 rồi cộng lại. Nếu chương trình tạo cả ba phần dài tám MiB, cần kiểm tra phần đệm."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "chi-phi-luu-tru-theo-thang",
+    "title": "Chi phí lưu trữ theo tháng",
+    "group": "Dữ liệu và lưu trữ",
+    "a": {
+      "label": "Dung lượng trung bình (GB)",
+      "value": 160
+    },
+    "b": {
+      "label": "Đơn giá mỗi GB tháng (đồng)",
+      "value": 450
+    },
+    "op": "mul",
+    "unit": "đồng/tháng",
+    "scenario": "Bạn so hai phương án lưu kho ảnh cho một dự án.",
+    "caution": "Dùng đơn giá thật của dịch vụ và tách lưu lượng tải ra, thuế hoặc phí yêu cầu khỏi phép nhân.",
+    "editorial": {
+      "headline": "Ước tính riêng tiền lưu kho cho một thư viện ảnh",
+      "note": "Lấy dung lượng trung bình theo đúng kỳ tính giá. Cất bảng đơn giá và ngày áp dụng cạnh dự toán để lần tổng kết sau biết mức chênh đến từ giá hay từ dữ liệu.",
+      "exercise": {
+        "a": 80,
+        "b": 500,
+        "expected": 40000,
+        "detail": "Giả sử lưu trung bình 80 GB suốt kỳ với giá minh họa 500 đồng mỗi GB tháng. Đọc con số thu được như một dòng trong dự toán và bổ sung các khoản ngoài lưu trữ ở dòng riêng."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-ngay-con-cho-ghi-log",
+    "title": "Số ngày còn chỗ ghi log",
+    "group": "Dữ liệu và lưu trữ",
+    "a": {
+      "label": "Dung lượng còn trống (GB)",
+      "value": 72
+    },
+    "b": {
+      "label": "Log tăng mỗi ngày (GB)",
+      "value": 4.5
+    },
+    "op": "floor",
+    "unit": "ngày trọn",
+    "scenario": "Bạn kiểm tra ổ log có đủ chỗ trước khi thay chính sách lưu trữ.",
+    "caution": "Lấy mức tăng ròng sau khi xoay vòng. Một ngày sự cố có thể tạo log nhiều bất thường.",
+    "editorial": {
+      "headline": "Ổ đĩa log còn chịu được bao nhiêu ngày tăng trưởng?",
+      "note": "Đo dung lượng trống vào cùng một giờ trong nhiều ngày. Một thay đổi lịch xóa log có thể làm mức tăng ròng đổi hướng ngay cả khi lượng truy cập không đổi.",
+      "exercise": {
+        "a": 11,
+        "b": 2.5,
+        "expected": 4,
+        "detail": "Ổ còn 11 GB và dung lượng log ròng tăng 2,5 GB mỗi ngày. Sau bốn ngày chỉ còn khoảng một GB theo giả định này. Hãy đánh dấu ngày phải can thiệp trước khi chạm giới hạn."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "kich-thuoc-trung-binh-ban-ghi",
+    "title": "Kích thước trung bình bản ghi",
+    "group": "Dữ liệu và lưu trữ",
+    "a": {
+      "label": "Dung lượng dữ liệu (byte)",
+      "value": 1200000
+    },
+    "b": {
+      "label": "Số bản ghi",
+      "value": 5000
+    },
+    "op": "div",
+    "unit": "byte/bản ghi",
+    "scenario": "Bạn dự trù kích thước một tập bản ghi xuất ra từ cơ sở dữ liệu.",
+    "caution": "Chốt việc có tính tiêu đề và chỉ mục hay không. Kích thước vật lý trên đĩa có thể khác.",
+    "editorial": {
+      "headline": "Một bản ghi chiếm bao nhiêu byte trong lần xuất thật?",
+      "note": "Xuất thử một nhóm có cả ghi chú dài lẫn dòng trống. Nếu bảng có cột nội dung lớn, tách nhóm đó ra để kết quả trung bình không che khuất phần đuôi phân bố.",
+      "exercise": {
+        "a": 900,
+        "b": 3,
+        "expected": 300,
+        "detail": "Ba bản ghi có dung lượng 100, 200 và 600 byte. Tổng là 900 byte. Sau khi lấy bình quân, giữ lại giá trị lớn nhất để không dùng nhầm số trung bình làm giới hạn từng dòng."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "he-so-nen-tep",
+    "title": "Hệ số nén tệp",
+    "group": "Dữ liệu và lưu trữ",
+    "a": {
+      "label": "Kích thước gốc (MB)",
+      "value": 240
+    },
+    "b": {
+      "label": "Kích thước nén (MB)",
+      "value": 60
+    },
+    "op": "div",
+    "unit": "lần",
+    "scenario": "Bạn cân nhắc chi phí giải nén khi chuyển kho dữ liệu.",
+    "caution": "Tỷ số gốc chia nén khác phần trăm dung lượng giảm. Dùng cùng tập dữ liệu cho hai bản.",
+    "editorial": {
+      "headline": "Giải thích hệ số nén cho người nhận kho dữ liệu",
+      "note": "Gửi kèm hai kích thước gốc và nén khi ghi hệ số. Nếu người nhận cần giải nén trên ổ gần đầy, kích thước sau giải nén mới là mốc dùng để chuẩn bị chỗ trống.",
+      "exercise": {
+        "a": 180,
+        "b": 45,
+        "expected": 4,
+        "detail": "Kho 180 MB còn 45 MB sau nén. Có thể kiểm tra hệ số bằng cách nhân dung lượng nén với kết quả. Nếu nói phần trăm giảm, phải dùng một cách biểu diễn khác."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-ban-sao-luu-vua-o",
+    "title": "Số bản sao lưu vừa ổ",
+    "group": "Dữ liệu và lưu trữ",
+    "a": {
+      "label": "Dung lượng dành cho backup (GB)",
+      "value": 950
+    },
+    "b": {
+      "label": "Dung lượng một bản đầy đủ (GB)",
+      "value": 180
+    },
+    "op": "floor",
+    "unit": "bản",
+    "scenario": "Bạn muốn giữ các bản sao đầy đủ trên ổ riêng.",
+    "caution": "Giả định các bản độc lập, gần bằng nhau. Sao lưu gia tăng và khử trùng lặp cần mô hình khác.",
+    "editorial": {
+      "headline": "Ổ sao lưu giữ được mấy bản đầy đủ?",
+      "note": "Thử đặt lịch sao lưu lên trục ngày. Nếu hệ thống cần tạo bản mới trước khi bỏ bản cũ, phải dành chỗ cho thời điểm hai bản cùng tồn tại.",
+      "exercise": {
+        "a": 450,
+        "b": 200,
+        "expected": 2,
+        "detail": "Một phân vùng dành 450 GB cho các bản đầy đủ 200 GB. Sau hai bản còn 50 GB. Kiểm tra chiến lược xoay vòng nếu hệ thống cần chỗ để tạo bản mới trước khi xóa bản cũ."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "thoi-gian-truyen-tep-ly-tuong",
+    "title": "Thời gian truyền tệp lý tưởng",
+    "group": "Dữ liệu và lưu trữ",
+    "a": {
+      "label": "Kích thước tệp (MB)",
+      "value": 750
+    },
+    "b": {
+      "label": "Thông lượng (Mbps)",
+      "value": 50
+    },
+    "op": "transfer",
+    "unit": "giây",
+    "scenario": "Bạn dự tính lịch bàn giao video qua đường truyền có tốc độ đã đo.",
+    "caution": "Dùng MB thập phân và Mbps. Phần chờ, truyền lại và dao động mạng có thể kéo dài thời gian.",
+    "editorial": {
+      "headline": "Một tệp video mất bao lâu để truyền qua mạng?",
+      "note": "Đo thử thông lượng theo đúng chiều tải đi hoặc tải về. Nếu dùng tốc độ danh nghĩa của đường truyền, đánh dấu đây là kịch bản lý tưởng và dự trù thời gian chờ.",
+      "exercise": {
+        "a": 125,
+        "b": 100,
+        "expected": 10,
+        "detail": "Thử một file 125 MB qua đường truyền 100 Mbps. Hãy đổi tổng lượng dữ liệu sang 1.000 megabit rồi mới chia. Mốc mười giây là phép đối chứng lý tưởng."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "dung-luong-csv-du-kien",
+    "title": "Dung lượng CSV dự kiến",
+    "group": "Dữ liệu và lưu trữ",
+    "a": {
+      "label": "Số dòng dữ liệu",
+      "value": 15000
+    },
+    "b": {
+      "label": "Byte trung bình mỗi dòng",
+      "value": 96
+    },
+    "op": "mul",
+    "unit": "byte",
+    "scenario": "Bạn ước tính kích thước xuất dữ liệu để chọn phương án gửi file.",
+    "caution": "Lấy mẫu đã mã hóa và tính cả dấu xuống dòng. Cộng dòng tiêu đề riêng nếu mẫu chưa tính.",
+    "editorial": {
+      "headline": "Ước lượng dung lượng CSV trước lần xuất toàn bộ",
+      "note": "Lấy mẫu bằng đúng bộ xuất CSV sẽ dùng khi bàn giao. Dấu ngoặc kép, ký tự có dấu và xuống dòng đều có thể làm kích thước byte khác số ký tự nhìn thấy.",
+      "exercise": {
+        "a": 100,
+        "b": 80,
+        "expected": 8000,
+        "detail": "Một lần xuất mẫu có 100 dòng nội dung, mỗi dòng trung bình 80 byte tính cả xuống dòng. Đếm thêm số byte ở tiêu đề nếu phần mềm xuất luôn dòng tên cột."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ty-le-dong-thieu-du-lieu",
+    "title": "Tỷ lệ dòng thiếu dữ liệu",
+    "group": "Dữ liệu và lưu trữ",
+    "a": {
+      "label": "Dòng thiếu trường bắt buộc",
+      "value": 37
+    },
+    "b": {
+      "label": "Tổng dòng đã kiểm",
+      "value": 1250
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn rà dữ liệu khách hàng trước khi nhập lên hệ thống mới.",
+    "caution": "Một dòng thiếu ba trường vẫn chỉ đếm một dòng lỗi cho chỉ số này.",
+    "editorial": {
+      "headline": "Bao nhiêu dòng dữ liệu đang thiếu trường bắt buộc?",
+      "note": "Lập danh sách trường thật sự cần để nhập hệ thống. Đếm theo dòng và giữ một bảng riêng theo tên trường để biết nên sửa biểu mẫu hay sửa một nguồn dữ liệu cụ thể.",
+      "exercise": {
+        "a": 4,
+        "b": 50,
+        "expected": 8,
+        "detail": "Bốn trong 50 dòng thiếu ít nhất một trường cần thiết. Một dòng thiếu cả email và mã đơn vẫn chỉ được tính một lần trong bốn dòng, dù nó có hai lỗi phải sửa."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "thong-luong-yeu-cau-trung-binh",
+    "title": "Thông lượng yêu cầu trung bình",
+    "group": "Vận hành dịch vụ",
+    "a": {
+      "label": "Yêu cầu hoàn tất",
+      "value": 18000
+    },
+    "b": {
+      "label": "Thời gian đo (giây)",
+      "value": 300
+    },
+    "op": "div",
+    "unit": "yêu cầu/giây",
+    "scenario": "Bạn đọc kết quả chạy thử dịch vụ và muốn so các lần đo cùng tải.",
+    "caution": "Đếm yêu cầu hoàn tất trong cửa sổ đo. Trung bình không cho thấy các đỉnh tải ngắn.",
+    "editorial": {
+      "headline": "Đọc thông lượng từ một lần thử dịch vụ",
+      "note": "Cắt bỏ phần khởi động khỏi cửa sổ đo nếu mục tiêu là trạng thái ổn định. Ghi riêng số đang xử lý khi cửa sổ kết thúc để giải thích chênh lệch giữa gửi và hoàn tất.",
+      "exercise": {
+        "a": 600,
+        "b": 20,
+        "expected": 30,
+        "detail": "Dịch vụ kết thúc 600 yêu cầu trong 20 giây. Ghi lại số đang chờ đầu và cuối kỳ để biết tốc độ hoàn tất có theo kịp tốc độ nhận vào hay không."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ty-le-loi-theo-yeu-cau",
+    "title": "Tỷ lệ lỗi theo yêu cầu",
+    "group": "Vận hành dịch vụ",
+    "a": {
+      "label": "Yêu cầu thất bại",
+      "value": 18
+    },
+    "b": {
+      "label": "Tổng yêu cầu",
+      "value": 2400
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn tổng kết một đợt kiểm tra dịch vụ nội bộ.",
+    "caution": "Ghi rõ tiêu chí lỗi và cách tính lần thử lại. Tách yêu cầu người dùng khỏi yêu cầu nền nếu cần.",
+    "editorial": {
+      "headline": "Tỷ lệ lỗi nào phản ánh đúng yêu cầu của người dùng?",
+      "note": "Lấy ví dụ một thao tác được thử lại hai lần rồi thành công. Chốt xem báo cáo đo yêu cầu kỹ thuật hay thao tác người dùng trước khi gắn nhãn thất bại.",
+      "exercise": {
+        "a": 3,
+        "b": 120,
+        "expected": 2.5,
+        "detail": "Một loạt 120 yêu cầu có ba phản hồi thuộc nhóm lỗi đang theo dõi. Kiểm tra log của ba yêu cầu trước khi gọi đây là ba người dùng gặp sự cố."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "thoi-gian-xu-ly-hang-cho",
+    "title": "Thời gian xử lý hàng chờ",
+    "group": "Vận hành dịch vụ",
+    "a": {
+      "label": "Tác vụ đang chờ",
+      "value": 360
+    },
+    "b": {
+      "label": "Tốc độ hoàn tất mỗi phút",
+      "value": 24
+    },
+    "op": "div",
+    "unit": "phút",
+    "scenario": "Bạn cần dự báo khi nào xử lý xong hàng chờ hiện có.",
+    "caution": "Giả định không có việc mới tới và tốc độ duy trì ổn định suốt khoảng chờ.",
+    "editorial": {
+      "headline": "Khi nào hàng chờ hiện tại được xử lý xong?",
+      "note": "Chụp số lượng việc chờ tại một thời điểm rồi ghi tốc độ thoát trong vài phút sau đó. Nếu luồng mới vẫn đến, dự báo từ lượng ban đầu chỉ là một kịch bản đối chứng.",
+      "exercise": {
+        "a": 75,
+        "b": 15,
+        "expected": 5,
+        "detail": "Hàng chờ có 75 việc và hệ thống đang xử lý 15 việc mỗi phút. Nếu sau hai phút lại có 30 việc mới, phép tính đầu vẫn đúng cho kịch bản không bổ sung việc."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-trang-api-can-doc",
+    "title": "Số trang API cần đọc",
+    "group": "Vận hành dịch vụ",
+    "a": {
+      "label": "Bản ghi cần đọc",
+      "value": 235
+    },
+    "b": {
+      "label": "Bản ghi tối đa mỗi trang",
+      "value": 50
+    },
+    "op": "ceil",
+    "unit": "trang",
+    "scenario": "Bạn viết tác vụ lấy danh sách sự kiện theo trang.",
+    "caution": "Nếu máy chủ phân trang bằng con trỏ, dùng tín hiệu kết thúc của API khi chạy thực tế.",
+    "editorial": {
+      "headline": "Chuẩn bị cho lần đọc danh sách API nhiều trang",
+      "note": "Dự kiến số trang để phân bổ thời gian nhưng luôn đọc trường báo còn dữ liệu trong phản hồi thật. Tập dữ liệu thay đổi giữa hai lần gọi có thể ảnh hưởng trang cuối.",
+      "exercise": {
+        "a": 101,
+        "b": 25,
+        "expected": 5,
+        "detail": "Có 101 bản ghi và mỗi trang trả tối đa 25. Bốn trang trọn mới đủ 100 bản ghi. Kiểm tra phản hồi cuối thay vì tự kết thúc khi bốn trang đầu đều đầy."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-lo-xu-ly-nen",
+    "title": "Số lô xử lý nền",
+    "group": "Vận hành dịch vụ",
+    "a": {
+      "label": "Tổng phần tử",
+      "value": 710
+    },
+    "b": {
+      "label": "Phần tử mỗi lô",
+      "value": 64
+    },
+    "op": "ceil",
+    "unit": "lô",
+    "scenario": "Bạn chia tập ảnh thành các lô tạo thumbnail.",
+    "caution": "Lô cuối có thể không đầy. Chỉ đưa mỗi phần tử vào một lô khi đối chiếu tổng số.",
+    "editorial": {
+      "headline": "Chia tác vụ tạo thumbnail thành các lô vừa sức",
+      "note": "Lấy một lô đầu làm mẫu và ghi bộ nhớ cao nhất khi ảnh lớn xuất hiện. Nếu tăng số phần tử, theo dõi cả thời gian giải phóng tài nguyên sau mỗi lô.",
+      "exercise": {
+        "a": 129,
+        "b": 64,
+        "expected": 3,
+        "detail": "129 ảnh chia thành ba lô có kích thước 64, 64 và 1. Khi chạy lại lô cuối, đối chiếu mã ảnh để không tạo thêm thumbnail cho ảnh đã hoàn tất."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "muc-su-dung-han-ngach-api",
+    "title": "Mức sử dụng hạn ngạch API",
+    "group": "Vận hành dịch vụ",
+    "a": {
+      "label": "Lượt đã dùng",
+      "value": 3800
+    },
+    "b": {
+      "label": "Hạn ngạch cùng kỳ",
+      "value": 5000
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn xem một quy trình đồng bộ đã dùng bao nhiêu ngân sách yêu cầu.",
+    "caution": "Giữ cùng chu kỳ đặt lại và cùng khóa hoặc dự án. Hạn ngạch theo phút cần theo dõi riêng.",
+    "editorial": {
+      "headline": "Đọc hạn ngạch API trước khi chạy đồng bộ lần nữa",
+      "note": "Ghi lại giờ đặt lại bộ đếm và dự án mà khóa đang sử dụng. Một quy trình nhỏ chạy chung khóa với dịch vụ khác có thể tiêu thụ hạn ngạch ngoài dự kiến.",
+      "exercise": {
+        "a": 750,
+        "b": 1000,
+        "expected": 75,
+        "detail": "Tác vụ đã dùng 750 lượt trong hạn ngạch 1.000 lượt. Còn 250 lượt theo bộ đếm này. Hãy kiểm tra xem dịch vụ còn áp thêm ngưỡng ngắn hạn cho cùng khóa hay không."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-worker-theo-toc-do-yeu-cau",
+    "title": "Số worker theo tốc độ yêu cầu",
+    "group": "Vận hành dịch vụ",
+    "a": {
+      "label": "Tác vụ tới mỗi phút",
+      "value": 95
+    },
+    "b": {
+      "label": "Tác vụ một worker xử lý mỗi phút",
+      "value": 24
+    },
+    "op": "ceil",
+    "unit": "worker",
+    "scenario": "Bạn cần ước lượng số tiến trình để theo kịp luồng tác vụ.",
+    "caution": "Giả định worker độc lập và có cùng năng lực. Khi sát công suất, vẫn cần đo thời gian chờ thực tế.",
+    "editorial": {
+      "headline": "Cần mấy worker để theo kịp dòng tác vụ?",
+      "note": "Đo một worker với dữ liệu đại diện. Khi nhiều worker cùng ghi một kho lưu trữ, lặp lại phép đo để xem giả định năng lực cộng tuyến tính còn phù hợp không.",
+      "exercise": {
+        "a": 51,
+        "b": 25,
+        "expected": 3,
+        "detail": "Hai worker xử lý được 50 việc mỗi phút ở mức đo giả định. Khi luồng đến là 51, cần thêm năng lực để theo kịp. Thử tải thật với ba worker và đo lại điểm nghẽn chung."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "thoi-gian-tich-luy-trong-buoc-cho",
+    "title": "Thời gian tích lũy trong bước chờ",
+    "group": "Vận hành dịch vụ",
+    "a": {
+      "label": "Số vòng tuần tự",
+      "value": 125
+    },
+    "b": {
+      "label": "Thời gian chờ mỗi vòng (ms)",
+      "value": 80
+    },
+    "op": "mul",
+    "unit": "ms",
+    "scenario": "Bạn đọc một luồng công việc có bước chờ giữa các thao tác.",
+    "caution": "Chỉ tính số lần chờ thực sự xảy ra. Các thao tác song song có thể chồng lấp thời gian.",
+    "editorial": {
+      "headline": "Vòng lặp tuần tự đang tốn bao lâu chỉ để chờ?",
+      "note": "Đếm chính xác những nhánh có lệnh chờ. Nếu lần cuối kết thúc luôn, số khoảng chờ có thể ít hơn số thao tác một lần.",
+      "exercise": {
+        "a": 9,
+        "b": 200,
+        "expected": 1800,
+        "detail": "Có mười thao tác nhưng chỉ chờ giữa hai thao tác liên tiếp. Đầu vào đúng là chín lần chờ. Viết kết quả ra cả mili giây và giây để dễ đối chiếu với trace."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-yeu-cau-giam-nho-cache",
+    "title": "Số yêu cầu giảm nhờ cache",
+    "group": "Vận hành dịch vụ",
+    "a": {
+      "label": "Tổng lượt đọc",
+      "value": 8000
+    },
+    "b": {
+      "label": "Tỷ lệ đọc trúng cache (%)",
+      "value": 75
+    },
+    "op": "portion",
+    "unit": "lượt",
+    "scenario": "Bạn ước lượng số lượt đọc mà bộ nhớ đệm phục vụ trong một kỳ.",
+    "caution": "Một lần cache hit chỉ tương đương một lượt đọc gốc tránh được khi thiết kế thật có quan hệ đó.",
+    "editorial": {
+      "headline": "Đổi tỷ lệ cache hit thành lượt đọc được phục vụ",
+      "note": "Chọn một loại truy vấn và theo dõi cả bộ đếm hit lẫn số lần đọc nguồn. Việc một yêu cầu cần nhiều đối tượng khiến quan hệ giữa hai bộ đếm phức tạp hơn.",
+      "exercise": {
+        "a": 400,
+        "b": 80,
+        "expected": 320,
+        "detail": "Trong 400 lượt đọc, cache hit 80%. Nếu ứng dụng vẫn đọc metadata từ nguồn cho mỗi lượt hit, hãy ghi riêng số lượt đọc metadata thay vì tuyên bố tránh được toàn bộ truy vấn."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": true
+    }
+  },
+  {
+    "slug": "thoi-gian-dung-theo-ty-le",
+    "title": "Thời gian dừng theo tỷ lệ",
+    "group": "Vận hành dịch vụ",
+    "a": {
+      "label": "Thời gian quan sát (phút)",
+      "value": 43200
+    },
+    "b": {
+      "label": "Tỷ lệ dừng (%)",
+      "value": 0.1
+    },
+    "op": "portion",
+    "unit": "phút",
+    "scenario": "Bạn đổi một tỷ lệ gián đoạn thành thời lượng để dễ trao đổi trong nhóm.",
+    "caution": "Thời gian quan sát phải theo đúng cửa sổ báo cáo và quy tắc tính khoảng bảo trì.",
+    "editorial": {
+      "headline": "Đổi tỷ lệ gián đoạn thành phút trong kỳ quan sát",
+      "note": "Vẽ dòng thời gian từ đầu tới cuối kỳ. Gộp các khoảng sự cố trùng nhau trước khi cộng để tránh tính cùng một phút dừng hai lần.",
+      "exercise": {
+        "a": 1440,
+        "b": 0.5,
+        "expected": 7.2,
+        "detail": "Một ngày đủ 1.440 phút có mức dừng 0,5%. Đổi phần thập phân của phút sang giây nếu phải so với log chi tiết: 0,2 phút tương ứng 12 giây."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": true
+    }
+  },
+  {
+    "slug": "ngan-sach-token-cho-dau-vao",
+    "title": "Ngân sách token cho đầu vào",
+    "group": "AI ứng dụng",
+    "a": {
+      "label": "Giới hạn ngữ cảnh (token)",
+      "value": 32000
+    },
+    "b": {
+      "label": "Token dành cho đầu ra",
+      "value": 4000
+    },
+    "op": "sub",
+    "unit": "token",
+    "scenario": "Bạn muốn biết còn bao nhiêu chỗ cho nội dung gửi vào mô hình.",
+    "caution": "Trừ tiếp chỉ dẫn hệ thống, lịch sử và mô tả tool nếu chúng chưa được tính. Dùng giới hạn của mô hình đang chạy.",
+    "editorial": {
+      "headline": "Chừa chỗ cho câu trả lời trong cửa sổ ngữ cảnh AI",
+      "note": "Tách tài liệu, chỉ dẫn, mô tả công cụ và lịch sử thành các phần rõ ràng. Đo token bằng công cụ phù hợp với mô hình trước khi thêm tài liệu cuối cùng.",
+      "exercise": {
+        "a": 16000,
+        "b": 2000,
+        "expected": 14000,
+        "detail": "Giới hạn giả định 16.000 token và dành 2.000 cho đầu ra. Nếu hệ thống và lịch sử chiếm thêm 3.000 token, hãy tính phần tài liệu thực còn lại sau khi trừ cả hai khoản."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "chi-phi-token-dau-vao",
+    "title": "Chi phí token đầu vào",
+    "group": "AI ứng dụng",
+    "a": {
+      "label": "Số token đầu vào",
+      "value": 240000
+    },
+    "b": {
+      "label": "Đơn giá cho một triệu token",
+      "value": 2.5
+    },
+    "op": "permillion",
+    "unit": "đơn vị tiền",
+    "scenario": "Bạn so phần chi phí đọc tài liệu giữa hai cách chia yêu cầu.",
+    "caution": "Nhập cùng loại tiền với báo giá. Phần đầu ra và token có ưu đãi cache cần tính riêng.",
+    "editorial": {
+      "headline": "Ước tính chi phí đọc tài liệu theo token đầu vào",
+      "note": "Dùng bộ đếm token trên chính tài liệu và cấu hình thực tế. Lưu tên mô hình cùng bảng giá để sau này so được chi phí khi prompt đổi độ dài.",
+      "exercise": {
+        "a": 100000,
+        "b": 3,
+        "expected": 0.3,
+        "detail": "Một lần thử gửi tổng cộng một trăm nghìn token, với giá minh họa ba đơn vị tiền mỗi triệu. Mức phí phần đầu vào chỉ bằng một phần mười đơn giá triệu token."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "chi-phi-token-dau-ra",
+    "title": "Chi phí token đầu ra",
+    "group": "AI ứng dụng",
+    "a": {
+      "label": "Token sinh ra",
+      "value": 48000
+    },
+    "b": {
+      "label": "Đơn giá đầu ra trên triệu token",
+      "value": 10
+    },
+    "op": "permillion",
+    "unit": "đơn vị tiền",
+    "scenario": "Bạn thử rút ngắn câu trả lời của trợ lý để kiểm soát chi phí sinh văn bản.",
+    "caution": "Dùng số token được tính phí theo dịch vụ. Đừng thay token bằng số từ tiếng Việt.",
+    "editorial": {
+      "headline": "Rút ngắn câu trả lời tiết kiệm bao nhiêu chi phí sinh?",
+      "note": "Lấy số token đầu ra từ báo cáo sử dụng của các lượt thử cùng mục tiêu. So cả chất lượng và chi phí để tránh chọn bản ngắn đến mức thiếu bước người đọc cần.",
+      "exercise": {
+        "a": 25000,
+        "b": 8,
+        "expected": 0.2,
+        "detail": "So một lượt sinh 25.000 token với giá giả định tám đơn vị tiền mỗi triệu. Nếu phản hồi gồm nhiều loại token tính phí khác nhau, lấy báo cáo nhà cung cấp để tách phần chênh."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-luot-chay-tu-ngan-sach-token",
+    "title": "Số lượt chạy từ ngân sách token",
+    "group": "AI ứng dụng",
+    "a": {
+      "label": "Ngân sách token",
+      "value": 900000
+    },
+    "b": {
+      "label": "Token dự kiến mỗi lượt",
+      "value": 3500
+    },
+    "op": "floor",
+    "unit": "lượt trọn",
+    "scenario": "Bạn cần lên kế hoạch số lần thử một mẫu trợ lý đọc tài liệu.",
+    "caution": "Dùng tổng token bạn muốn khống chế. Dự phòng các phản hồi dài và các lần thử lại.",
+    "editorial": {
+      "headline": "Một ngân sách token chạy được bao nhiêu lượt thử?",
+      "note": "Gom một số câu hỏi ngắn và dài vào mẫu thử. Nếu lượt dài chiếm phần lớn ngân sách, hãy lập hai nhóm riêng thay vì lấy một con số giữa cho mọi loại yêu cầu.",
+      "exercise": {
+        "a": 10000,
+        "b": 3000,
+        "expected": 3,
+        "detail": "Quỹ 10.000 token với 3.000 mỗi lượt đủ ba lượt trọn. 1.000 token còn lại có thể dùng cho một tác vụ ngắn hơn, nhưng không nên ghi thành lượt thứ tư ở cùng cấu hình."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ty-le-tra-loi-co-dan-chung",
+    "title": "Tỷ lệ trả lời có dẫn chứng",
+    "group": "AI ứng dụng",
+    "a": {
+      "label": "Câu trả lời đạt tiêu chí",
+      "value": 42
+    },
+    "b": {
+      "label": "Câu trả lời đã chấm",
+      "value": 60
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn chấm một trợ lý hỏi đáp bằng bộ câu hỏi có nguồn.",
+    "caution": "Định nghĩa rõ dẫn chứng phải tồn tại và hỗ trợ kết luận. Tách trường hợp đúng ý nhưng dẫn sai.",
+    "editorial": {
+      "headline": "Chấm xem trợ lý có dẫn chứng thật sự hỗ trợ kết luận",
+      "note": "Chọn trước tiêu chí đạt: mở được nguồn, tìm được đoạn liên quan và đối chiếu được nội dung. Hai người chấm thử cùng một mẫu để phát hiện tiêu chí còn mơ hồ.",
+      "exercise": {
+        "a": 6,
+        "b": 8,
+        "expected": 75,
+        "detail": "Tám câu trả lời có sáu câu trích nguồn hỗ trợ kết luận. Trong hai câu còn lại, tách lỗi đường dẫn không tồn tại khỏi lỗi nguồn thật nhưng nói về nội dung khác."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "do-chinh-xac-phan-loai-mau",
+    "title": "Độ chính xác phân loại mẫu",
+    "group": "AI ứng dụng",
+    "a": {
+      "label": "Mẫu phân loại đúng",
+      "value": 186
+    },
+    "b": {
+      "label": "Tổng mẫu có nhãn",
+      "value": 200
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn so hai mô hình phân loại phiếu hỗ trợ trên một bộ thử cố định.",
+    "caution": "Giữ tập thử tách khỏi dữ liệu chỉnh mô hình. Xem riêng nhóm nhãn hiếm trước khi triển khai.",
+    "editorial": {
+      "headline": "Đọc độ chính xác của bộ phân loại phiếu hỗ trợ",
+      "note": "Giữ lại bảng các trường hợp bị gán nhầm. Nếu nhóm hỗ trợ hiếm luôn bị bỏ sót, số đúng toàn tập cao vẫn chưa đủ để tự động chuyển phiếu.",
+      "exercise": {
+        "a": 19,
+        "b": 20,
+        "expected": 95,
+        "detail": "Mô hình đúng 19 trong 20 mẫu. Nếu mẫu sai duy nhất là nhãn hiếm, hãy chấm riêng nhãn đó trước khi mở rộng thử nghiệm ra luồng yêu cầu thật."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "do-bao-phu-truy-xuat",
+    "title": "Độ bao phủ truy xuất",
+    "group": "AI ứng dụng",
+    "a": {
+      "label": "Truy vấn tìm thấy tài liệu đúng",
+      "value": 72
+    },
+    "b": {
+      "label": "Truy vấn đã kiểm",
+      "value": 90
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn thử bộ tìm kiếm cho trợ lý nội bộ ở một số kết quả trả về cố định.",
+    "caution": "Chốt số kết quả xét cho mỗi truy vấn và định nghĩa tài liệu đúng trước khi chạy hai cấu hình.",
+    "editorial": {
+      "headline": "Đánh giá truy xuất tài liệu bằng truy vấn có đáp án",
+      "note": "Chuẩn bị các truy vấn mà người đánh giá biết ít nhất một tài liệu đúng. Ghi vị trí tài liệu tìm thấy để tách lỗi thiếu tài liệu khỏi lỗi xếp hạng thấp.",
+      "exercise": {
+        "a": 7,
+        "b": 10,
+        "expected": 70,
+        "detail": "Với mười truy vấn và bảy truy vấn tìm thấy tài liệu đúng trong ba kết quả đầu, ghi rõ mức cắt là ba. Khi đổi lên năm, chạy lại bộ truy vấn rồi mới so sánh."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "thoi-gian-sinh-dau-ra",
+    "title": "Thời gian sinh đầu ra",
+    "group": "AI ứng dụng",
+    "a": {
+      "label": "Token đầu ra dự kiến",
+      "value": 900
+    },
+    "b": {
+      "label": "Tốc độ sinh (token mỗi giây)",
+      "value": 45
+    },
+    "op": "div",
+    "unit": "giây",
+    "scenario": "Bạn ước tính phần thời gian sinh câu trả lời sau khi mô hình bắt đầu xuất token.",
+    "caution": "Thời gian đến token đầu tiên, hàng chờ và truyền mạng nằm ngoài phép chia.",
+    "editorial": {
+      "headline": "Chờ bao lâu cho phần sinh câu trả lời của mô hình?",
+      "note": "Bấm mốc khi token đầu tiên hiện ra và khi câu trả lời kết thúc. Tách khoảng này khỏi thời gian người dùng nhìn màn hình trống sau khi nhấn gửi.",
+      "exercise": {
+        "a": 300,
+        "b": 50,
+        "expected": 6,
+        "detail": "Phản hồi dài 300 token, tốc độ sinh đo được 50 token mỗi giây. Nếu phải đợi hai giây trước token đầu tiên, thời gian người dùng chờ đủ câu trả lời xấp xỉ tám giây."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-luot-gan-nhan-thu-cong",
+    "title": "Số lượt gắn nhãn thủ công",
+    "group": "AI ứng dụng",
+    "a": {
+      "label": "Mẫu dữ liệu",
+      "value": 420
+    },
+    "b": {
+      "label": "Lượt đánh giá mỗi mẫu",
+      "value": 3
+    },
+    "op": "mul",
+    "unit": "lượt chấm",
+    "scenario": "Bạn mời nhiều người đánh giá cùng một nhóm phản hồi AI.",
+    "caution": "Chi phí xử lý bất đồng giữa người chấm cần một phần riêng trong kế hoạch.",
+    "editorial": {
+      "headline": "Lập kế hoạch nhân lực cho bộ dữ liệu gắn nhãn",
+      "note": "Xác định rõ mỗi lượt chấm thuộc về một người độc lập hay cùng người chấm lại. Bảng phân công nên cho thấy mẫu nào chưa nhận đủ số lượt đánh giá.",
+      "exercise": {
+        "a": 12,
+        "b": 3,
+        "expected": 36,
+        "detail": "Có mười hai mẫu, mỗi mẫu cần ba người chấm. Sau khi tính số lượt, lập ma trận người và mẫu để chắc rằng một người không vô tình chấm cùng mẫu hai lần."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ty-le-chuyen-nguoi-ho-tro",
+    "title": "Tỷ lệ chuyển người hỗ trợ",
+    "group": "AI ứng dụng",
+    "a": {
+      "label": "Phiên được chuyển người",
+      "value": 27
+    },
+    "b": {
+      "label": "Phiên trợ lý đã xử lý",
+      "value": 300
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn xem trợ lý hội thoại cần bàn giao bao nhiêu phiên cho nhân viên.",
+    "caution": "Mỗi phiên chỉ tính một lần dù có nhiều tin nhắn yêu cầu hỗ trợ.",
+    "editorial": {
+      "headline": "Bao nhiêu cuộc trò chuyện phải bàn giao cho người thật?",
+      "note": "Ghi lại lý do bàn giao, chẳng hạn ngoài phạm vi hoặc khách muốn gặp nhân viên. Tỷ lệ chung chỉ có ích khi nhóm biết loại tình huống nào cần sửa trước.",
+      "exercise": {
+        "a": 8,
+        "b": 80,
+        "expected": 10,
+        "detail": "Trong tám mươi phiên, tám phiên đã chuyển người xử lý. Nếu một phiên gọi nhân viên ba lần thì vẫn là một phiên bàn giao. Lý do bàn giao mới cho biết cần sửa bước nào."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "tong-thoi-gian-chay-bo-test-tuan-tu",
+    "title": "Tổng thời gian chạy bộ test tuần tự",
+    "group": "Phát triển phần mềm",
+    "a": {
+      "label": "Số ca thử",
+      "value": 240
+    },
+    "b": {
+      "label": "Giây trung bình mỗi ca",
+      "value": 1.5
+    },
+    "op": "mul",
+    "unit": "giây",
+    "scenario": "Bạn dự tính thời lượng một lượt kiểm tra trước khi đặt lịch chạy đêm.",
+    "caution": "Ghi riêng thời gian khởi động và dọn dữ liệu. Kết quả không mô phỏng chạy song song.",
+    "editorial": {
+      "headline": "Dự trù thời gian chạy kiểm thử trước giờ phát hành",
+      "note": "Dùng kết quả của một bộ test chạy tuần tự làm đường cơ sở. Nếu chuyển sang chạy song song, giữ số liệu ban đầu để đo chi phí khởi động và phần còn tuần tự.",
+      "exercise": {
+        "a": 50,
+        "b": 2.4,
+        "expected": 120,
+        "detail": "Năm mươi test tuần tự mất trung bình 2,4 giây mỗi test. Ghi hai phút chạy test cạnh thời gian dựng môi trường để người duyệt hiểu tổng thời gian pipeline có thể dài hơn."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ty-le-test-dat",
+    "title": "Tỷ lệ test đạt",
+    "group": "Phát triển phần mềm",
+    "a": {
+      "label": "Ca thử đạt",
+      "value": 232
+    },
+    "b": {
+      "label": "Ca thử đã chạy",
+      "value": 240
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn tổng hợp kết quả của một nhánh phát triển trước buổi rà soát.",
+    "caution": "Định nghĩa cách tính ca bị bỏ qua. Tỷ lệ cao không thay cho việc kiểm tra lỗi nghiêm trọng.",
+    "editorial": {
+      "headline": "Giải thích tỷ lệ test đạt trong bản báo cáo phát hành",
+      "note": "Lấy danh sách ca lỗi thật bên cạnh số tổng. Một lỗi ở đường đăng nhập có thể quan trọng hơn nhiều ca thành công trong những chức năng ít sử dụng.",
+      "exercise": {
+        "a": 45,
+        "b": 50,
+        "expected": 90,
+        "detail": "Có 45 test đạt trên 50 test đã chạy. Nếu năm test bị bỏ qua nằm ngoài 50 test ấy, nêu riêng số bỏ qua khi gửi báo cáo để tránh nhầm thành năm test thất bại."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "muc-tang-toc-sau-toi-uu",
+    "title": "Mức tăng tốc sau tối ưu",
+    "group": "Phát triển phần mềm",
+    "a": {
+      "label": "Thời gian trước (ms)",
+      "value": 840
+    },
+    "b": {
+      "label": "Thời gian sau (ms)",
+      "value": 350
+    },
+    "op": "div",
+    "unit": "lần",
+    "scenario": "Bạn muốn so hai phiên bản cùng xử lý một đầu vào.",
+    "caution": "Giữ máy, dữ liệu và điều kiện làm nóng tương đương. Tăng tốc theo lần khác mức giảm phần trăm.",
+    "editorial": {
+      "headline": "Đo mức tăng tốc của một thay đổi mã nguồn",
+      "note": "Chạy phiên bản cũ và mới trên cùng một bộ đầu vào nhiều lần. Ghi rõ cách chọn giá trị đại diện để một lần máy bận không quyết định cả báo cáo.",
+      "exercise": {
+        "a": 600,
+        "b": 200,
+        "expected": 3,
+        "detail": "Cùng một dữ liệu chạy mất 600 ms ở phiên bản cũ và 200 ms ở bản mới. Đọc kết quả là tốc độ theo bội số; phần thời gian tiết kiệm của một lượt là 400 ms."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "dung-luong-bundle-cat-duoc",
+    "title": "Dung lượng bundle cắt được",
+    "group": "Phát triển phần mềm",
+    "a": {
+      "label": "Bundle cũ (KB)",
+      "value": 620
+    },
+    "b": {
+      "label": "Bundle mới (KB)",
+      "value": 455
+    },
+    "op": "sub",
+    "unit": "KB",
+    "scenario": "Bạn đánh giá thay đổi khi tách mã khỏi trang đầu.",
+    "caution": "So cùng kiểu nén và cùng tuyến điều hướng. Kích thước truyền khác kích thước sau giải nén.",
+    "editorial": {
+      "headline": "Đo phần JavaScript cắt được khỏi lần tải trang đầu",
+      "note": "Chụp danh sách file tải ở cùng trang trước và sau thay đổi. Nếu một file chỉ bị dời sang thời điểm sau, ghi cả tác động khi người dùng thực hiện thao tác tiếp theo.",
+      "exercise": {
+        "a": 350,
+        "b": 275,
+        "expected": 75,
+        "detail": "Bundle đầu tải từ 350 KB xuống 275 KB. Hãy kiểm tra một đường điều hướng sau khi vào trang để xem phần cắt bỏ có được tải bù ngay khi người dùng bấm nút đầu tiên hay không."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ty-le-dong-ma-duoc-chay-thu",
+    "title": "Tỷ lệ dòng mã được chạy thử",
+    "group": "Phát triển phần mềm",
+    "a": {
+      "label": "Dòng thực thi đã được phủ",
+      "value": 760
+    },
+    "b": {
+      "label": "Dòng thực thi được đo",
+      "value": 950
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn đọc báo cáo coverage của một thư viện nhỏ.",
+    "caution": "Dùng hai số từ cùng báo cáo. Một dòng được chạy qua chưa chứng minh mọi nhánh đều đúng.",
+    "editorial": {
+      "headline": "Coverage theo dòng nói gì về bộ kiểm thử?",
+      "note": "Đọc các dòng chưa được chạy trước khi đặt mục tiêu phần trăm. Một nhánh xử lý lỗi ngắn có thể cần ưu tiên dù nó chiếm ít dòng.",
+      "exercise": {
+        "a": 8,
+        "b": 10,
+        "expected": 80,
+        "detail": "Tám trong mười dòng thực thi được chạy trong ca thử. Đọc hai dòng còn lại và chọn một đầu vào có thể chạm tới chúng trước khi viết thêm một test lặp lại đường cũ."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "cong-suat-duyet-pull-request",
+    "title": "Công suất duyệt pull request",
+    "group": "Phát triển phần mềm",
+    "a": {
+      "label": "Phút dành cho review",
+      "value": 160
+    },
+    "b": {
+      "label": "Phút trung bình mỗi PR",
+      "value": 35
+    },
+    "op": "floor",
+    "unit": "PR trọn",
+    "scenario": "Bạn bố trí phiên duyệt mã cho đội phát triển.",
+    "caution": "Chọn mẫu PR có kích thước tương tự. PR có sửa kiến trúc có thể cần nhiều vòng.",
+    "editorial": {
+      "headline": "Xếp phiên duyệt mã mà không đánh giá PR chỉ bằng số lượng",
+      "note": "Chọn vài PR gần đây có phạm vi tương tự và tách thời gian chờ tác giả trả lời. Ghi rõ số lượng dự kiến cùng những PR cần người có chuyên môn riêng.",
+      "exercise": {
+        "a": 60,
+        "b": 22,
+        "expected": 2,
+        "detail": "Một giờ duyệt mã có thể chứa hai PR 22 phút và còn 16 phút. Để thời gian dư cho phản hồi hoặc chuẩn bị PR kế tiếp thay vì hứa sẽ duyệt đủ ba PR."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "toc-do-dong-loi",
+    "title": "Tốc độ đóng lỗi",
+    "group": "Phát triển phần mềm",
+    "a": {
+      "label": "Lỗi đã đóng",
+      "value": 42
+    },
+    "b": {
+      "label": "Ngày làm việc đã qua",
+      "value": 7
+    },
+    "op": "div",
+    "unit": "lỗi/ngày",
+    "scenario": "Bạn muốn so nhịp xử lý hai đợt bảo trì.",
+    "caution": "Giữ cách tính lỗi mở lại thống nhất. Độ khó từng lỗi ảnh hưởng cách diễn giải.",
+    "editorial": {
+      "headline": "Tính tốc độ đóng lỗi cho một đợt bảo trì",
+      "note": "Xác định ngày nào thực sự có người xử lý. Nếu nhóm thay đổi cách đánh dấu hoàn tất giữa kỳ, rà lại định nghĩa trước khi so hai tuần với nhau.",
+      "exercise": {
+        "a": 15,
+        "b": 5,
+        "expected": 3,
+        "detail": "Đóng 15 lỗi trong năm ngày làm việc. Đặt con số theo ngày bên cạnh danh sách lỗi mở lại; nhịp đóng nhanh có thể không phản ánh mức giảm của phần việc tồn."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "luong-viec-ton-cuoi-ky",
+    "title": "Lượng việc tồn cuối kỳ",
+    "group": "Phát triển phần mềm",
+    "a": {
+      "label": "Tổng việc phải xử lý",
+      "value": 120
+    },
+    "b": {
+      "label": "Việc hoàn tất trong kỳ",
+      "value": 48
+    },
+    "op": "sub",
+    "unit": "việc",
+    "scenario": "Bạn tổng kết bảng công việc gồm tồn đầu kỳ và việc mới phát sinh.",
+    "caution": "Gộp việc mới vào số đầu tiên trước. Các mục hủy hoặc chuyển nhóm phải được đối soát riêng.",
+    "editorial": {
+      "headline": "Đếm phần việc tồn sau một kỳ phát triển",
+      "note": "Lấy ảnh chụp bảng việc ở đầu kỳ, thêm các mục mới và đối chiếu danh sách hoàn thành. Một mục chia thành hai thẻ cần được ghi chú để tránh hiểu là việc mới xuất hiện.",
+      "exercise": {
+        "a": 17,
+        "b": 12,
+        "expected": 5,
+        "detail": "Nhóm có 11 việc đầu kỳ và thêm sáu việc mới, nên nhập 17 ở ô đầu. Sau khi đóng 12 việc, đối chiếu năm việc còn lại với bảng đang theo dõi."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ty-le-rollout-theo-so-thiet-bi",
+    "title": "Tỷ lệ rollout theo số thiết bị",
+    "group": "Phát triển phần mềm",
+    "a": {
+      "label": "Thiết bị ở phiên bản mới",
+      "value": 1250
+    },
+    "b": {
+      "label": "Thiết bị đủ điều kiện",
+      "value": 5000
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn cập nhật một ứng dụng theo đợt và muốn theo dõi độ phủ.",
+    "caution": "Chỉ đếm thiết bị đủ điều kiện trong cùng khoảng đo. Một người có thể sở hữu nhiều máy.",
+    "editorial": {
+      "headline": "Đợt rollout đã đến bao nhiêu thiết bị đủ điều kiện?",
+      "note": "Khóa danh sách thiết bị đủ điều kiện theo phiên bản hệ điều hành và thị trường. Xem lại nhóm chưa nâng cấp để tìm lỗi phân phối trước khi mở rộng.",
+      "exercise": {
+        "a": 80,
+        "b": 200,
+        "expected": 40,
+        "detail": "Có 80 thiết bị lên bản mới trong 200 thiết bị đủ điều kiện. Đừng dùng toàn bộ số lượt tải ứng dụng làm mẫu số nếu trong đó có thiết bị quá cũ để nhận bản này."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-moi-truong-thu-song-song",
+    "title": "Số môi trường thử song song",
+    "group": "Phát triển phần mềm",
+    "a": {
+      "label": "Bộ nhớ dành cho test (GiB)",
+      "value": 28
+    },
+    "b": {
+      "label": "GiB mỗi môi trường",
+      "value": 6
+    },
+    "op": "floor",
+    "unit": "môi trường",
+    "scenario": "Bạn muốn chạy các phiên bản ứng dụng biệt lập trên cùng máy thử.",
+    "caution": "Trừ bộ nhớ hệ điều hành và các dịch vụ dùng chung trước khi chia.",
+    "editorial": {
+      "headline": "Bao nhiêu môi trường test có thể chạy cùng máy?",
+      "note": "Chạy thử một môi trường ở tải đại diện và đo cả mức đỉnh. Nếu mỗi môi trường đều khởi động đồng thời, phần bộ nhớ trong lúc khởi động cũng cần kiểm tra.",
+      "exercise": {
+        "a": 15,
+        "b": 4,
+        "expected": 3,
+        "detail": "Dành riêng 15 GiB cho test, mỗi môi trường cần bốn GiB. Ba môi trường dùng 12 GiB. Phần còn lại khó đủ để mở thêm một môi trường cùng cấu hình."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-nhom-thuc-hanh",
+    "title": "Số nhóm thực hành",
+    "group": "Học tập và workshop",
+    "a": {
+      "label": "Người tham dự",
+      "value": 47
+    },
+    "b": {
+      "label": "Người tối đa mỗi nhóm",
+      "value": 5
+    },
+    "op": "ceil",
+    "unit": "nhóm",
+    "scenario": "Bạn chia lớp học AI thành nhóm dùng chung một bộ bài tập.",
+    "caution": "Một nhóm cuối ít người có thể được cân lại. Số chỗ là ràng buộc, không quyết định cách ghép người.",
+    "editorial": {
+      "headline": "Chia lớp workshop thành nhóm vừa số chỗ thực hành",
+      "note": "Ghi số máy thật sự hoạt động và số người có thể quan sát một màn hình. Sau khi tính số nhóm, thử phân lại để nhóm cuối không phải thực hành một mình.",
+      "exercise": {
+        "a": 22,
+        "b": 4,
+        "expected": 6,
+        "detail": "Lớp có 22 người, mỗi nhóm tối đa bốn. Sau khi tìm số nhóm, thử chia thành bốn nhóm bốn và hai nhóm ba để giảm chênh lệch giữa các nhóm."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "thoi-luong-moi-phan-trinh-bay",
+    "title": "Thời lượng mỗi phần trình bày",
+    "group": "Học tập và workshop",
+    "a": {
+      "label": "Phút còn cho trình bày",
+      "value": 54
+    },
+    "b": {
+      "label": "Số nhóm",
+      "value": 9
+    },
+    "op": "div",
+    "unit": "phút/nhóm",
+    "scenario": "Bạn tổ chức buổi báo cáo sản phẩm và cần chia thời gian công bằng.",
+    "caution": "Trừ chuyển sân khấu và hỏi đáp trước khi nhập thời lượng phân bổ.",
+    "editorial": {
+      "headline": "Chia thời gian trình bày cho một buổi demo sản phẩm",
+      "note": "Khóa giờ kết thúc trước rồi trừ phần khai mạc và đổi máy chiếu. Giao cùng một mốc cảnh báo cho các nhóm để lịch chung dễ vận hành.",
+      "exercise": {
+        "a": 35,
+        "b": 5,
+        "expected": 7,
+        "detail": "Buổi demo còn 35 phút sau các phần chung, có năm nhóm. Nếu cần một phút đổi máy sau bốn lượt đầu, hãy trừ bốn phút ấy khỏi quỹ trước khi tính lại."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-may-hoc-con-thieu",
+    "title": "Số máy học còn thiếu",
+    "group": "Học tập và workshop",
+    "a": {
+      "label": "Người cần máy",
+      "value": 36
+    },
+    "b": {
+      "label": "Máy dùng được",
+      "value": 29
+    },
+    "op": "sub",
+    "unit": "máy",
+    "scenario": "Bạn kiểm tra phòng thực hành trước buổi hướng dẫn phần mềm.",
+    "caution": "Chỉ đếm máy đã thử đăng nhập và mở ứng dụng. Số âm thể hiện còn máy dư.",
+    "editorial": {
+      "headline": "Phòng thực hành cần mượn thêm bao nhiêu máy?",
+      "note": "Kiểm tra từng máy bằng tác vụ học viên sẽ làm, kể cả quyền mở phần mềm. Một chỗ ngồi có màn hình nhưng thiếu tài khoản chưa phải là một máy dùng được.",
+      "exercise": {
+        "a": 18,
+        "b": 20,
+        "expected": -2,
+        "detail": "Một lớp có 18 người cần máy và 20 máy đã kiểm tra. Kết quả âm cho biết còn hai máy dư. Có thể để chúng làm máy thay thế khi xảy ra lỗi đăng nhập."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ty-le-tham-du-workshop",
+    "title": "Tỷ lệ tham dự workshop",
+    "group": "Học tập và workshop",
+    "a": {
+      "label": "Người đến thực tế",
+      "value": 78
+    },
+    "b": {
+      "label": "Người đăng ký",
+      "value": 120
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn đối chiếu danh sách đăng ký với số người có mặt ở sự kiện.",
+    "caution": "Lọc khách vãng lai riêng nếu muốn tính tỷ lệ theo người đã đăng ký.",
+    "editorial": {
+      "headline": "Đọc tỷ lệ tham dự sau khi đóng cổng check-in",
+      "note": "Đối chiếu mã đăng ký của người đến với danh sách mời. Giữ khách đến thay người khác và khách tự do ở cột riêng nếu chúng ảnh hưởng cách tính.",
+      "exercise": {
+        "a": 18,
+        "b": 24,
+        "expected": 75,
+        "detail": "Có 24 người đăng ký và 18 người trong danh sách đến dự. Ba khách vãng lai vẫn cần chỗ ngồi nhưng không làm tăng số người đăng ký đã đến trong phép tính này."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-buoi-hoc-cho-giao-trinh",
+    "title": "Số buổi học cho giáo trình",
+    "group": "Học tập và workshop",
+    "a": {
+      "label": "Bài thực hành",
+      "value": 32
+    },
+    "b": {
+      "label": "Bài tối đa mỗi buổi",
+      "value": 3
+    },
+    "op": "ceil",
+    "unit": "buổi",
+    "scenario": "Bạn xếp lịch lớp tối mà mỗi buổi chỉ đủ xử lý vài bài tập.",
+    "caution": "Các bài dài có thể chiếm hơn một suất. Hãy đo buổi đầu trước khi khóa lịch.",
+    "editorial": {
+      "headline": "Xếp giáo trình thực hành vào số buổi có thật",
+      "note": "Chọn một buổi đại diện và chạy thử đầy đủ từ mở máy đến nộp bài. Nếu hai bài dùng chung phần chuẩn bị, có thể ghép cùng buổi để bớt thời gian lặp lại.",
+      "exercise": {
+        "a": 10,
+        "b": 3,
+        "expected": 4,
+        "detail": "Mười bài thực hành, mỗi buổi tối đa ba bài. Buổi cuối cần ít nhất một bài. Thử dời bài khó sang buổi có ít bài hơn trước khi gửi lịch cho học viên."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "thoi-gian-sua-bai-ca-nhan",
+    "title": "Thời gian sửa bài cá nhân",
+    "group": "Học tập và workshop",
+    "a": {
+      "label": "Bài cần chấm",
+      "value": 58
+    },
+    "b": {
+      "label": "Phút mỗi bài",
+      "value": 7
+    },
+    "op": "mul",
+    "unit": "phút",
+    "scenario": "Bạn phân bổ thời gian phản hồi cho học viên sau một buổi lập trình.",
+    "caution": "Lấy mẫu bài ngắn và dài để chọn mức trung bình phù hợp.",
+    "editorial": {
+      "headline": "Ước tính khối lượng sửa bài cá nhân sau lớp học",
+      "note": "Chấm thử vài bài theo đúng biểu mẫu phản hồi sẽ gửi. Tách thời gian đọc, chạy lại và viết nhận xét để biết phần nào lên lịch được trước.",
+      "exercise": {
+        "a": 16,
+        "b": 12,
+        "expected": 192,
+        "detail": "Mười sáu bài nộp, mỗi bài mất khoảng 12 phút để chạy và nhận xét. Sau khi tính tổng, chia thời gian thành vài phiên chấm để có khoảng nghỉ giữa các nhóm bài."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "diem-bai-kiem-tra-theo-thang-100",
+    "title": "Điểm bài kiểm tra theo thang 100",
+    "group": "Học tập và workshop",
+    "a": {
+      "label": "Điểm đạt",
+      "value": 37
+    },
+    "b": {
+      "label": "Điểm tối đa",
+      "value": 45
+    },
+    "op": "pct",
+    "unit": "điểm trên 100",
+    "scenario": "Bạn muốn quy đổi điểm thô của một bài kiểm tra sang cùng thang so sánh.",
+    "caution": "Dùng cho quy đổi tuyến tính. Quy chế có trọng số phần hoặc điểm thưởng cần tính riêng.",
+    "editorial": {
+      "headline": "Quy đổi điểm bài thực hành lên cùng thang 100",
+      "note": "Ghi điểm tối đa trước khi cộng bài làm. Nếu có phần được miễn, phải quyết định theo quy chế liệu phần đó còn nằm trong điểm tối đa của học viên hay không.",
+      "exercise": {
+        "a": 18,
+        "b": 24,
+        "expected": 75,
+        "detail": "Học viên đạt 18 trên 24 điểm. Nếu một phần có trọng số gấp đôi, hãy tính điểm thô có trọng số theo quy định trước khi dùng công cụ quy đổi."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-the-on-moi-ngay",
+    "title": "Số thẻ ôn mỗi ngày",
+    "group": "Học tập và workshop",
+    "a": {
+      "label": "Thẻ cần ôn",
+      "value": 185
+    },
+    "b": {
+      "label": "Ngày còn lại",
+      "value": 12
+    },
+    "op": "ceil",
+    "unit": "thẻ/ngày",
+    "scenario": "Bạn đặt mục tiêu ôn hết một bộ thuật ngữ công nghệ trước buổi thi.",
+    "caution": "Đây là chỉ tiêu làm tròn lên nếu chia đều. Những ngày cuối có thể có ít thẻ hơn.",
+    "editorial": {
+      "headline": "Chia bộ thẻ thuật ngữ thành mục tiêu ôn mỗi ngày",
+      "note": "Đếm số ngày có thể học thật thay vì mọi ngày trên lịch. Tách thẻ mới khỏi thẻ cần làm lại để lượng ôn lại không lấn hết thời gian học mới.",
+      "exercise": {
+        "a": 25,
+        "b": 6,
+        "expected": 5,
+        "detail": "Hai mươi lăm thẻ và sáu ngày ôn. Chỉ tiêu năm thẻ mỗi ngày có thể hoàn thành sớm nếu giữ đúng tốc độ. Dành ngày còn lại để xem lại những thẻ trả lời sai."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "muc-su-dung-cho-ngoi",
+    "title": "Mức sử dụng chỗ ngồi",
+    "group": "Học tập và workshop",
+    "a": {
+      "label": "Ghế đã dùng",
+      "value": 76
+    },
+    "b": {
+      "label": "Ghế khả dụng",
+      "value": 96
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn đánh giá cách bố trí phòng sau hội thảo công nghệ.",
+    "caution": "Không tính ghế bị khóa hoặc dành cho thiết bị vào số khả dụng.",
+    "editorial": {
+      "headline": "Ghế trống sau sự kiện có phản ánh nhu cầu thực?",
+      "note": "Ghi số ghế có thể ngồi ở thời điểm đông nhất. Một hàng bị che màn hình hoặc dùng để đặt máy quay không nên được coi như chỗ sẵn sàng cho học viên.",
+      "exercise": {
+        "a": 18,
+        "b": 30,
+        "expected": 60,
+        "detail": "Phòng có 32 ghế nhưng hai ghế dùng để đặt thiết bị. Khi có 18 ghế có người ngồi, lấy 30 ghế khả dụng làm mẫu số nếu đang đánh giá phần chỗ học viên có thể dùng."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "so-bo-tai-lieu-in",
+    "title": "Số bộ tài liệu in",
+    "group": "Học tập và workshop",
+    "a": {
+      "label": "Người cần tài liệu",
+      "value": 84
+    },
+    "b": {
+      "label": "Bản in mỗi người",
+      "value": 2
+    },
+    "op": "mul",
+    "unit": "bản in",
+    "scenario": "Bạn chuẩn bị một workshop gồm bản bài tập và bản ghi chú riêng.",
+    "caution": "Đây là số bản theo phân bổ đã nhập. Tài liệu mẫu cho giảng viên cần cộng riêng.",
+    "editorial": {
+      "headline": "Dự trù bộ bản in cho lớp thực hành công nghệ",
+      "note": "Mở một bộ tài liệu hoàn chỉnh và đếm số bản mỗi học viên cần nhận. Phân biệt bản tài liệu với số tờ giấy khi hai mặt hoặc nhiều trang nằm trong một bản.",
+      "exercise": {
+        "a": 12,
+        "b": 3,
+        "expected": 36,
+        "detail": "Mười hai học viên đều nhận ba tài liệu khác nhau. Nếu mỗi tài liệu gồm hai tờ, cần tách số bản và số tờ ở đơn đặt in để nhà in bàn giao đúng."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "doanh-thu-quang-cao-tren-nghin-luot-xem",
+    "title": "Doanh thu quảng cáo trên nghìn lượt xem",
+    "group": "Kinh doanh nội dung",
+    "a": {
+      "label": "Doanh thu ghi nhận (đồng)",
+      "value": 360000
+    },
+    "b": {
+      "label": "Lượt xem trang",
+      "value": 24000
+    },
+    "op": "permille",
+    "unit": "đồng/1000 lượt xem",
+    "scenario": "Bạn đối chiếu hiệu quả kiếm tiền của hai nhóm bài theo lượt xem trang.",
+    "caution": "Dùng cùng kỳ đối soát và loại doanh thu. Không trộn lượt hiển thị quảng cáo với lượt xem trang.",
+    "editorial": {
+      "headline": "So doanh thu quảng cáo theo nghìn lượt xem trang",
+      "note": "Đặt doanh thu của đúng nhóm trang cạnh số lượt xem cùng kỳ. Kiểm tra phạm vi thiết bị và quốc gia trước khi kết luận một chuyên mục hiệu quả hơn.",
+      "exercise": {
+        "a": 12000,
+        "b": 600,
+        "expected": 20000,
+        "detail": "Doanh thu ví dụ là 12.000 đồng từ 600 lượt xem trang. Quy về một nghìn lượt để so với kỳ trước. Kết quả chuẩn hóa có thể lớn hơn doanh thu thật của mẫu nhỏ."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "gia-moi-luot-nhap-trung-binh",
+    "title": "Giá mỗi lượt nhấp trung bình",
+    "group": "Kinh doanh nội dung",
+    "a": {
+      "label": "Chi phí chiến dịch (đồng)",
+      "value": 840000
+    },
+    "b": {
+      "label": "Lượt nhấp",
+      "value": 420
+    },
+    "op": "div",
+    "unit": "đồng/lượt nhấp",
+    "scenario": "Bạn so chi phí thu hút một lượt nhấp của hai mẫu quảng bá.",
+    "caution": "Đảm bảo hai báo cáo dùng cùng phạm vi chi phí và cùng định nghĩa lượt nhấp.",
+    "editorial": {
+      "headline": "Đọc chi phí mỗi lượt nhấp từ số liệu chiến dịch",
+      "note": "Cộng chi phí và lượt nhấp của phạm vi muốn so rồi mới chia. Trung bình cộng CPC của từng nhóm dễ làm nhóm có vài lượt nhấp nặng ký ngang nhóm lớn.",
+      "exercise": {
+        "a": 75000,
+        "b": 50,
+        "expected": 1500,
+        "detail": "Một mẫu quảng bá tiêu 75.000 đồng và nhận 50 lượt nhấp. Nếu một người nhấp hai lần, hai lượt đó vẫn thuộc chỉ số chi phí trên lượt nhấp của báo cáo này."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "chi-phi-moi-luot-dang-ky",
+    "title": "Chi phí mỗi lượt đăng ký",
+    "group": "Kinh doanh nội dung",
+    "a": {
+      "label": "Chi phí phân bổ (đồng)",
+      "value": 1800000
+    },
+    "b": {
+      "label": "Đăng ký hợp lệ",
+      "value": 90
+    },
+    "op": "div",
+    "unit": "đồng/đăng ký",
+    "scenario": "Bạn tổng kết chiến dịch mời đăng ký bản tin chuyên môn.",
+    "caution": "Kiểm tra đăng ký trùng và quy tắc phân bổ trước khi so nhiều kênh.",
+    "editorial": {
+      "headline": "Mỗi đăng ký bản tin hợp lệ đang tốn bao nhiêu?",
+      "note": "Kiểm tra các lượt đăng ký đã xác nhận và loại bản ghi thử. Ghi rõ phần chi phí phân bổ có chứa chi phí thiết kế nội dung hay chỉ có tiền mua hiển thị.",
+      "exercise": {
+        "a": 300000,
+        "b": 15,
+        "expected": 20000,
+        "detail": "Chiến dịch chi 300.000 đồng và có 15 đăng ký hợp lệ. Nếu hai bản ghi sau đó bị xác nhận là trùng, hãy thay mẫu số và chú thích thời điểm dữ liệu được làm sạch."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ngan-sach-con-cho-chien-dich",
+    "title": "Ngân sách còn cho chiến dịch",
+    "group": "Kinh doanh nội dung",
+    "a": {
+      "label": "Ngân sách đã duyệt (đồng)",
+      "value": 5000000
+    },
+    "b": {
+      "label": "Chi phí đã ghi (đồng)",
+      "value": 3650000
+    },
+    "op": "sub",
+    "unit": "đồng",
+    "scenario": "Bạn xem còn bao nhiêu tiền trước khi đặt thêm vị trí tài trợ.",
+    "caution": "Các khoản đã cam kết nhưng chưa ghi nhận cần đối chiếu trước khi quyết định chi.",
+    "editorial": {
+      "headline": "Tính phần ngân sách còn có thể bố trí cho chiến dịch",
+      "note": "Đặt chi phí đã ghi nhận và cam kết chưa xuất hóa đơn ở hai cột. Phần chênh do công cụ trả ra là điểm đối chiếu với sổ kế hoạch nội bộ.",
+      "exercise": {
+        "a": 900000,
+        "b": 950000,
+        "expected": -50000,
+        "detail": "Khoản đã ghi cao hơn ngân sách được duyệt 50.000 đồng. Kết quả âm cần được đối soát trước khi đặt thêm quảng bá, nhất là khi còn khoản chưa xuất hóa đơn."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": false,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "gia-tai-tro-phan-bo-moi-ky",
+    "title": "Giá tài trợ phân bổ mỗi kỳ",
+    "group": "Kinh doanh nội dung",
+    "a": {
+      "label": "Giá gói tài trợ (đồng)",
+      "value": 6000000
+    },
+    "b": {
+      "label": "Số kỳ tài trợ",
+      "value": 8
+    },
+    "op": "div",
+    "unit": "đồng/kỳ",
+    "scenario": "Bạn cần phân bổ một gói tài trợ có các vị trí giống nhau cho nhiều số bản tin.",
+    "caution": "Nếu các số có quyền lợi khác nhau, cách chia đều chỉ là một giả định kế toán nội bộ.",
+    "editorial": {
+      "headline": "Chia một gói tài trợ bản tin thành giá trị từng kỳ",
+      "note": "Ghi các quyền lợi như vị trí đầu trang, thời lượng và số lần xuất hiện. Chỉ chia đều sau khi xác định các kỳ được coi có giá trị tương đương.",
+      "exercise": {
+        "a": 1200000,
+        "b": 4,
+        "expected": 300000,
+        "detail": "Gói một triệu hai trăm nghìn đồng chia cho bốn số bản tin. Nếu một số được thêm vị trí đầu thư, ghi rõ cách phân bổ đều chỉ để so sánh sơ bộ."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "luot-hien-thi-du-kien-theo-cpm",
+    "title": "Lượt hiển thị dự kiến theo CPM",
+    "group": "Kinh doanh nội dung",
+    "a": {
+      "label": "Ngân sách (đồng)",
+      "value": 2400000
+    },
+    "b": {
+      "label": "Giá nghìn lượt (đồng)",
+      "value": 60000
+    },
+    "op": "imps",
+    "unit": "lượt hiển thị",
+    "scenario": "Bạn đối chiếu đề xuất mua quảng cáo tính theo nghìn lần hiển thị.",
+    "caution": "Giả định một mức CPM cố định. Điều kiện đấu giá và chi phí ngoài phương tiện làm kết quả thay đổi.",
+    "editorial": {
+      "headline": "Dự toán lượt hiển thị khi báo giá theo CPM",
+      "note": "Đọc đơn vị trên báo giá và ghi rõ loại tiền. Số lượt hiển thị là số lần xuất hiện, vì vậy cùng một độc giả có thể góp nhiều lần vào dự toán.",
+      "exercise": {
+        "a": 600000,
+        "b": 30000,
+        "expected": 20000,
+        "detail": "Ngân sách 600.000 đồng và CPM giả định 30.000 đồng. Đổi kết quả sang số lần hiển thị, rồi tách riêng câu hỏi có bao nhiêu người khác nhau nhìn thấy quảng cáo."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "gia-tri-don-trung-binh",
+    "title": "Giá trị đơn trung bình",
+    "group": "Kinh doanh nội dung",
+    "a": {
+      "label": "Doanh thu đơn hợp lệ (đồng)",
+      "value": 12600000
+    },
+    "b": {
+      "label": "Số đơn hợp lệ",
+      "value": 84
+    },
+    "op": "div",
+    "unit": "đồng/đơn",
+    "scenario": "Bạn muốn đọc báo cáo cửa hàng tài liệu số theo cùng một quy tắc.",
+    "caution": "Cả doanh thu và đơn phải xử lý hoàn tiền theo cùng cách.",
+    "editorial": {
+      "headline": "Tính giá trị đơn trung bình cho cửa hàng tài liệu số",
+      "note": "Chọn cùng một nhóm đơn cho doanh thu và số lượng. Đơn bị hủy có thể còn trong bảng giao dịch nhưng đã không còn trong doanh thu ghi nhận.",
+      "exercise": {
+        "a": 2100000,
+        "b": 14,
+        "expected": 150000,
+        "detail": "Mười bốn đơn hợp lệ tạo 2.100.000 đồng doanh thu. Nếu có một đơn hoàn tiền một phần, kiểm tra lại quy ước doanh thu trước khi so với kỳ khác."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": true,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "san-luong-hoa-chi-phi-co-dinh",
+    "title": "Sản lượng hòa chi phí cố định",
+    "group": "Kinh doanh nội dung",
+    "a": {
+      "label": "Chi phí cố định (đồng)",
+      "value": 3500000
+    },
+    "b": {
+      "label": "Phần đóng góp dương mỗi bản (đồng)",
+      "value": 85000
+    },
+    "op": "ceil",
+    "unit": "bản",
+    "scenario": "Bạn đánh giá một ấn phẩm số với giá và chi phí biến đổi cố định.",
+    "caution": "Nhập phần còn lại sau chi phí biến đổi mỗi bản. Phép tính giả định mọi bản đều có cùng phần đóng góp.",
+    "editorial": {
+      "headline": "Một ấn phẩm số cần bán bao nhiêu bản để bù chi phí?",
+      "note": "Lấy giá bán trừ chi phí biến đổi cho một bản trước khi nhập. Nếu phần còn lại không dương, việc tăng số bản theo mô hình này không bù được khoản cố định.",
+      "exercise": {
+        "a": 1050000,
+        "b": 80000,
+        "expected": 14,
+        "detail": "Mười ba bản chỉ tạo 1.040.000 đồng phần đóng góp nên còn thiếu 10.000 đồng. Thử thêm bản thứ mười bốn để kiểm tra vì sao cần làm tròn lên tại điểm hòa chi phí."
+      }
+    },
+    "constraints": {
+      "integerA": false,
+      "integerB": false,
+      "positiveB": true,
+      "subset": false,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ty-le-dung-ma-uu-dai",
+    "title": "Tỷ lệ dùng mã ưu đãi",
+    "group": "Kinh doanh nội dung",
+    "a": {
+      "label": "Đơn dùng mã",
+      "value": 56
+    },
+    "b": {
+      "label": "Đơn đủ điều kiện",
+      "value": 280
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn đánh giá mức dùng mã ở cửa hàng khóa học trực tuyến.",
+    "caution": "Loại đơn không đủ điều kiện để mẫu số phản ánh đúng cơ hội dùng mã.",
+    "editorial": {
+      "headline": "Đọc tỷ lệ dùng mã trong nhóm đơn đủ điều kiện",
+      "note": "Lấy một đơn không áp được mã theo quy định để thử bộ lọc. Nếu đơn ấy vẫn xuất hiện ở mẫu số, con số sẽ đánh giá thấp mức sử dụng trong nhóm mục tiêu.",
+      "exercise": {
+        "a": 12,
+        "b": 60,
+        "expected": 20,
+        "detail": "Có mười hai đơn dùng mã trong sáu mươi đơn đủ điều kiện. Nếu toàn cửa hàng có một trăm đơn, tách rõ tỷ lệ trong nhóm hợp lệ và tỷ lệ trên tất cả đơn khi thảo luận."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  },
+  {
+    "slug": "ty-le-lap-day-vi-tri-tai-tro",
+    "title": "Tỷ lệ lấp đầy vị trí tài trợ",
+    "group": "Kinh doanh nội dung",
+    "a": {
+      "label": "Vị trí đã bán",
+      "value": 17
+    },
+    "b": {
+      "label": "Vị trí có thể bán",
+      "value": 24
+    },
+    "op": "pct",
+    "unit": "%",
+    "scenario": "Bạn lập kế hoạch bán quảng cáo cho số bản tin tháng tới.",
+    "caution": "Đếm vị trí cùng kỳ phát hành. Tách các vị trí dành cho thông báo nội bộ.",
+    "editorial": {
+      "headline": "Còn bao nhiêu vị trí tài trợ chưa lấp trong lịch bản tin?",
+      "note": "Vẽ các vị trí có thể bán theo từng kỳ và gắn trạng thái hợp đồng. Tách chỗ đang thương lượng khỏi chỗ đã bán để không tính trùng một quyền lợi.",
+      "exercise": {
+        "a": 8,
+        "b": 12,
+        "expected": 66.66666666666667,
+        "detail": "Mười hai vị trí có thể bán trong tháng và tám vị trí đã chốt. Ghi thêm bốn vị trí còn trống để đội biên tập dễ lập kế hoạch mà không phải suy ngược từ phần trăm."
+      }
+    },
+    "constraints": {
+      "integerA": true,
+      "integerB": true,
+      "positiveB": true,
+      "subset": true,
+      "percentA": false,
+      "percentB": false
+    }
+  }
+]

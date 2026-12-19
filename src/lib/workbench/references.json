@@ -1,0 +1,82 @@
+{
+  "ctr-ket-qua-tim-kiem": {
+    "url": "https://support.google.com/webmasters/answer/7042828",
+    "label": "Google Search Console – lượt hiển thị và lượt nhấp"
+  },
+  "chieu-cao-anh-ty-le-16-tren-9": {
+    "url": "https://helpx.adobe.com/photoshop/using/image-size-resolution.html",
+    "label": "Adobe – kích thước và độ phân giải ảnh"
+  },
+  "dien-tich-anh-theo-megapixel": {
+    "url": "https://helpx.adobe.com/photoshop/using/image-size-resolution.html",
+    "label": "Adobe – kích thước và độ phân giải ảnh"
+  },
+  "mat-do-pixel-theo-chieu-ngang": {
+    "url": "https://helpx.adobe.com/photoshop/using/image-size-resolution.html",
+    "label": "Adobe – kích thước và độ phân giải ảnh"
+  },
+  "ty-le-thu-nho-chieu-rong": {
+    "url": "https://helpx.adobe.com/photoshop/using/image-size-resolution.html",
+    "label": "Adobe – kích thước và độ phân giải ảnh"
+  },
+  "dung-luong-am-thanh-pcm-moi-giay": {
+    "url": "https://manual.audacityteam.org/man/sample_rates.html",
+    "label": "Audacity – tần số lấy mẫu"
+  },
+  "so-mau-trong-doan-ghi-am": {
+    "url": "https://manual.audacityteam.org/man/sample_rates.html",
+    "label": "Audacity – tần số lấy mẫu"
+  },
+  "doi-mib-sang-byte-theo-lo": {
+    "url": "https://physics.nist.gov/cuu/Units/binary.html",
+    "label": "NIST – tiền tố nhị phân"
+  },
+  "thoi-gian-truyen-tep-ly-tuong": {
+    "url": "https://physics.nist.gov/cuu/Units/binary.html",
+    "label": "NIST – đơn vị dữ liệu"
+  },
+  "thong-luong-yeu-cau-trung-binh": {
+    "url": "https://opentelemetry.io/docs/concepts/signals/metrics/",
+    "label": "OpenTelemetry – đo lường và tổng hợp chỉ số"
+  },
+  "ty-le-loi-theo-yeu-cau": {
+    "url": "https://opentelemetry.io/docs/concepts/signals/metrics/",
+    "label": "OpenTelemetry – đo lường và tổng hợp chỉ số"
+  },
+  "ngan-sach-token-cho-dau-vao": {
+    "url": "https://ai.google.dev/gemini-api/docs/tokens",
+    "label": "Google AI – cách đếm token"
+  },
+  "chi-phi-token-dau-vao": {
+    "url": "https://ai.google.dev/gemini-api/docs/tokens",
+    "label": "Google AI – cách đếm token"
+  },
+  "chi-phi-token-dau-ra": {
+    "url": "https://ai.google.dev/gemini-api/docs/tokens",
+    "label": "Google AI – cách đếm token"
+  },
+  "so-luot-chay-tu-ngan-sach-token": {
+    "url": "https://ai.google.dev/gemini-api/docs/tokens",
+    "label": "Google AI – cách đếm token"
+  },
+  "ty-le-dong-ma-duoc-chay-thu": {
+    "url": "https://coverage.readthedocs.io/en/latest/",
+    "label": "Coverage.py – đo độ phủ mã Python"
+  },
+  "so-nhom-thuc-hanh": {
+    "url": "https://support.google.com/docs/answer/3093443",
+    "label": "Google Sheets – hàm ROUNDUP"
+  },
+  "so-buoi-hoc-cho-giao-trinh": {
+    "url": "https://support.google.com/docs/answer/3093443",
+    "label": "Google Sheets – hàm ROUNDUP"
+  },
+  "so-the-on-moi-ngay": {
+    "url": "https://support.google.com/docs/answer/3093443",
+    "label": "Google Sheets – hàm ROUNDUP"
+  },
+  "doanh-thu-quang-cao-tren-nghin-luot-xem": {
+    "url": "https://support.google.com/adsense/answer/112030",
+    "label": "Google AdSense – Page RPM"
+  }
+}

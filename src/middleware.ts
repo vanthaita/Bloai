@@ -67,6 +67,7 @@ export default auth(async function middleware(req) {
   const isLoggedIn = !!req.auth;
   const isApiAuthRoute = nextUrl.pathname.startsWith(API_AUTH_PREFIX);
   const isPublicRoute = PUBLIC_ROUTES.includes(nextUrl.pathname) ||
+                        ['/cong-cu', '/cam-nang'].some(path => nextUrl.pathname === path || nextUrl.pathname.startsWith(path + '/')) ||
                         nextUrl.pathname === '/llms.txt' ||
                         nextUrl.pathname === '/doc-nhanh' ||
                         nextUrl.pathname.startsWith('/doc-nhanh/') || 
