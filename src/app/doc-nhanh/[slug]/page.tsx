@@ -20,7 +20,7 @@ export default async function Page(props: Props) {
   return <main className="mx-auto max-w-2xl px-6 py-12"><Link href="/doc-nhanh">← Đọc nhanh</Link><article>
     <p className="mt-8">{b.category}</p><h1 className="my-4 text-4xl font-bold">{b.title}</h1>
     {b.paragraphs.map(p => <p key={p} className="my-5 text-lg leading-relaxed">{p}</p>)}
-    {campaignBriefs.some(guide => guide.slug === b.slug) && <Link className="font-bold underline" href="/doc-nhanh/tao-link-utm">Tạo link UTM cho chiến dịch của bạn →</Link>}
+    {campaignBriefs.some(guide => guide.slug === b.slug) && <div className="space-y-4"><p>Nguồn kỹ thuật: <a className="underline" href="https://support.google.com/analytics/answer/10917952?hl=vi">Google Analytics – tham số chiến dịch UTM</a></p><Link className="font-bold underline" href="/doc-nhanh/tao-link-utm">Tạo link UTM cho chiến dịch của bạn →</Link></div>}
   </article><aside className="mt-10 border-t pt-5"><Link className="underline" href="/contact">Liên hệ tài trợ chuyên mục Đọc nhanh</Link></aside></main>;
 }
 

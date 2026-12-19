@@ -1,32 +1,32 @@
 export const campaignBriefs = [
   {
-    slug: "dat-ten-utm-ban-tin", category: "Marketing thực hành",
-    title: "Đặt tên UTM thế nào để so hai số bản tin?",
-    summary: "Dùng một quy ước cho nguồn và kênh, đổi đúng nhãn cần so giữa hai lần gửi.",
+    slug: "dat-ten-utm-ban-tin", category: "AI cho biên tập viên",
+    title: "Dùng AI rà nhãn UTM trước khi gửi bản tin",
+    summary: "Thử cho trợ lý AI bắt một lỗi viết hoa trong hai đường dẫn cùng nguồn.",
     paragraphs: [
-      "Giả sử thứ Sáu nào bạn cũng gửi một email giới thiệu bài mới. Tuần đầu bạn ghi nguồn là newsletter, tuần sau lại ghi ban-tin. Khi lọc theo nguồn tuần đầu, bạn có thể bỏ sót tuần sau dù cả hai đều đến từ cùng một danh sách.",
-      "Thử đặt utm_source=ban-tin-bloai và utm_medium=email cho cả hai lần gửi. Dùng utm_campaign=doc-nhanh-12-04 cho số ngày 4/12 rồi đổi phần ngày thành 12-11 cho số ngày 11/12. Lưu mẫu vào lịch biên tập để người gửi tuần sau có thể dùng lại.",
-      "Khi đọc kết quả, đối chiếu số thư gửi thành công và thời gian kể từ lúc gửi. Bản tin có nhiều người vào web hơn có thể đơn giản là đã đến được nhiều hộp thư hơn."
+      "Hai số bản tin cùng đến từ một danh sách email. Một đường dẫn ghi utm_source=ban-tin-bloai, đường dẫn kia ghi utm_source=Ban-Tin-Bloai. GA4 phân biệt chữ hoa và chữ thường trong giá trị UTM, nên hai cách viết này tạo ra hai giá trị nguồn khác nhau.",
+      "Hãy thử giao cho trợ lý AI một quy ước cùng hai đường dẫn nháp. Dùng lời nhắc “Nguồn chuẩn là ban-tin-bloai, kênh chuẩn là email. Chép nguyên giá trị utm_source và utm_medium từ mỗi URL vào bảng. Khoanh chỗ sai quy ước. Nếu thiếu tham số, ghi thiếu.”",
+      "Đáp án để tự chấm là đường dẫn thứ hai sai cách viết nguồn. Sau khi sửa, mở lại bản nháp và đọc trực tiếp giá trị sau utm_source=. Giữ tên chiến dịch riêng cho từng số nếu bạn muốn so hai lần gửi."
     ],
   },
   {
-    slug: "hai-nut-trong-mot-email", category: "Thử nghiệm nội dung",
-    title: "Nút đầu thư hay cuối thư đưa người đọc vào bài?",
-    summary: "Dùng utm_content để phân biệt hai nút cùng dẫn tới một bài viết.",
+    slug: "hai-nut-trong-mot-email", category: "AI và phân tích dữ liệu",
+    title: "Nhờ AI so hai nút trong email mà không nhầm lượt nhấp với người đọc",
+    summary: "Một bài tập với hai nhãn utm_content và bảng đếm đơn giản để kiểm tra kết luận của AI.",
     paragraphs: [
-      "Trong email có ảnh bìa ở đầu và nút “Đọc tiếp” ở cuối. Cả hai mở cùng một bài. Nếu hai liên kết giống hệt nhau, nhìn vào URL đến sẽ khó biết độc giả đã chọn vị trí nào.",
-      "Tạo liên kết cho ảnh với utm_content=anh-dau-thu. Giữ nguyên địa chỉ, nguồn, kênh và tên chiến dịch khi tạo liên kết thứ hai, chỉ đổi utm_content thành nut-cuoi-thu. Gửi một bản nháp cho chính bạn rồi mở từng nút để kiểm tra nhãn còn xuất hiện đúng sau chuyển hướng.",
-      "Nếu ảnh đầu thư đưa nhiều người vào bài hơn, hãy thử đổi vị trí trong số tiếp theo. Một lần gửi chưa phân biệt được tác động của hình ảnh, lời mời đọc và vị trí xuất hiện."
+      "Ảnh đầu thư và nút cuối thư cùng dẫn tới một bài. Trong hai URL, giữ cùng nguồn, kênh và chiến dịch. Đặt utm_content=anh-dau-thu cho ảnh và utm_content=nut-cuoi-thu cho nút. Google hướng dẫn dùng utm_content để phân biệt các liên kết trong cùng một email.",
+      "Đưa cho trợ lý AI ví dụ giả định này từ báo cáo nhấp của nền tảng gửi thư: ảnh có 12 lượt nhấp, nút có 8. Hỏi “Mỗi vị trí chiếm bao nhiêu phần trăm tổng lượt nhấp vào hai liên kết? Có bao nhiêu người khác nhau đã nhấp?”",
+      "Bạn có thể tự kiểm tra: tổng là 20 lượt, ảnh chiếm 60%, nút chiếm 40%. Số người khác nhau vẫn chưa biết vì một người có thể nhấp nhiều lần. Khi làm với email thật, hãy đọc tên chỉ số trong báo cáo trước khi đưa số liệu cho AI."
     ],
   },
   {
-    slug: "kiem-tra-link-qr-truoc-khi-in", category: "Mẹo cho sự kiện",
-    title: "Kiểm tra link QR trước khi in một trăm tờ giới thiệu",
-    summary: "Thử đường dẫn, vị trí đặt mã và trang đích bằng một bản in mẫu.",
+    slug: "kiem-tra-link-qr-truoc-khi-in", category: "AI cho người làm sự kiện",
+    title: "Dùng AI soát đường dẫn QR trước khi gửi file đi in",
+    summary: "Đối chiếu nhãn nguồn với vị trí đặt mã, rồi quét bản in thử để kiểm tra đích đến.",
     paragraphs: [
-      "Bạn đặt mã QR ở quầy tiếp tân và trên tờ chương trình. Cả hai dẫn đến lịch hội thảo. Trước khi tạo hai mã, hãy tạo hai URL với cùng tên chiến dịch, chọn utm_medium=qr và dùng hai giá trị nguồn quay-tiep-tan, to-chuong-trinh.",
-      "Tạo mã QR từ từng URL bằng công cụ in ấn của bạn. In một bản đúng kích thước cuối, quét bằng camera điện thoại rồi kiểm tra ngày hội thảo, tên miền và nhãn nguồn trong địa chỉ vừa mở. Nếu trang yêu cầu đăng nhập, thử cả trình duyệt chưa đăng nhập.",
-      "Khi tổng kết, ghi số người vào trang cạnh số tờ đã phát hoặc số ngày trưng bày. Số lượt mở từ quầy và từ tờ rơi chỉ có ý nghĩa khi bạn biết hai vị trí đã có bao nhiêu cơ hội tiếp cận người xem."
+      "Một hội thảo có hai mã QR cùng mở trang lịch trình. Bạn quy ước mã ở quầy có utm_source=quay-tiep-tan, mã trên tờ chương trình có utm_source=to-chuong-trinh. Khi gửi file in, chỉ cần dán nhầm một URL là nhãn nguồn có thể kể sai câu chuyện.",
+      "Lập bảng hai cột gồm vị trí in và URL thực tế từ file thiết kế. Gửi bảng cùng quy ước cho trợ lý AI với yêu cầu “Trích nguyên tên miền và utm_source ở từng dòng. So với vị trí in, đánh dấu dòng lệch và ghi giá trị mong đợi.” Thử cố ý đảo hai URL trong bản nháp. Với ví dụ này, đáp án đúng phải chỉ ra cả hai dòng.",
+      "Sau khi sửa, in thử ở kích thước thật. Quét từng mã trên giấy bằng điện thoại, mở liên kết và đối chiếu trang lịch trình cùng nhãn nguồn. Bước quét kiểm tra được một lỗi mà việc đọc bảng không phát hiện được: URL trong bảng đúng nhưng hình mã QR cũ vẫn nằm trên bản in."
     ],
   },
 ];
