@@ -1,3 +1,4 @@
+import {GuideEntry} from "@/components/workbench/GuideEntry";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { findTool, tools, articleTitle } from "@/lib/workbench/tools";
@@ -32,7 +33,7 @@ export default async function Page({ params }: Props) {
     ),
   );
   return (
-    <main className="mx-auto max-w-3xl px-5 pb-16 pt-28">
+    <main className="mx-auto max-w-3xl px-5 pb-16 pt-28"><GuideEntry slug={t.slug} />
       <Link className="text-blue-800" href="/cam-nang">
         ← Cẩm nang thực hành
       </Link>

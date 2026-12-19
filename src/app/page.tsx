@@ -1,3 +1,4 @@
+import { featuredLinks, featuredTools, featuredGuides } from "@/lib/workbench/featured";
 import Link from 'next/link';
 import { publishedBriefs } from './doc-nhanh/briefs';
 import { BlogGrid } from "@/components/blog/BlogGrid";
@@ -91,9 +92,17 @@ export default async function Home() {
                     </ul>
                 </div>
             </section>
-            <nav aria-label="Thư viện thực hành" className="mx-auto flex w-full max-w-7xl flex-wrap gap-x-6 gap-y-2 px-4 pt-4 font-semibold text-blue-800 sm:px-6 lg:px-8">
-                <Link href="/cong-cu">Công cụ miễn phí →</Link>
-                <Link href="/cam-nang">Cẩm nang thực hành →</Link>
+            <nav aria-label="Thư viện thực hành" className="mx-auto w-full max-w-7xl space-y-6 px-4 pt-6 sm:px-6 lg:px-8">
+                {[
+                    { title: "Công cụ nổi bật", links: featuredLinks(featuredTools), path: "/cong-cu", all: "Tất cả công cụ" },
+                    { title: "Cẩm nang nổi bật", links: featuredLinks(featuredGuides, true), path: "/cam-nang", all: "Tất cả cẩm nang" },
+                ].map(group => <section key={group.path}>
+                    <h2 className="text-xl font-bold">{group.title}</h2>
+                    <ul className="my-2 space-y-1">{group.links.map(link => <li key={link.href}>
+                        <Link className="inline-block py-1 text-blue-800 underline-offset-4 hover:underline" href={link.href}>{link.title}</Link>
+                    </li>)}</ul>
+                    <Link className="text-sm underline underline-offset-4" href={group.path}>{group.all}</Link>
+                </section>)}
             </nav>
             <HydrateClient>
                 {/* Featured Posts */}
