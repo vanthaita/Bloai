@@ -3,286 +3,390 @@ export const scheduled = [
     "publishAt": "2026-12-21T01:00:00.000Z",
     "slug": "sao-bang-doanh-thu-co-tong-dung-ma-thu-hang-sai",
     "category": "Mẹo thực hành",
-    "title": "Sao bảng doanh thu có tổng đúng mà thứ hạng sai?",
-    "summary": "Hãy nhập ba giá trị 9, 20 và 100 dưới dạng văn bản rồi sắp xếp tăng dần.",
+    "title": "Sắp xếp doanh thu trong Google Sheets mà không làm lệch mã đơn",
+    "summary": "Nhập ba dòng thử: DH01 bán 9 sản phẩm, DH02 bán 100 và DH03 bán 20.",
     "paragraphs": [
-      "Hãy nhập ba giá trị 9, 20 và 100 dưới dạng văn bản rồi sắp xếp tăng dần. Nếu 100 đứng trước 20, cột đang so ký tự từ trái sang phải.",
-      "Nhân đôi cột, chuyển bản sao sang kiểu số và sắp xếp lại cả bảng. Giữ cột gốc để đối chiếu từng mã đơn với số tiền sau khi đổi."
-    ]
+      "Nhập ba dòng thử: DH01 bán 9 sản phẩm, DH02 bán 100 và DH03 bán 20. Khi xếp giảm dần, bạn cần biết đơn nào đứng đầu chứ không chỉ cần một cột số đẹp mắt.",
+      "Chọn cả hai cột cùng hàng tiêu đề. Trong Data → Sort range, mở tuỳ chọn nâng cao, đánh dấu có hàng tiêu đề rồi xếp theo số lượng từ lớn đến nhỏ. Kết quả phải là DH02, DH03, DH01. Nếu 100 đứng cạnh DH01, hãy hoàn tác và kiểm tra vùng đã chọn."
+    ],
+    "source": {
+      "label": "Google Sheets – sắp xếp vùng dữ liệu",
+      "url": "https://support.google.com/docs/answer/3540681"
+    }
   },
   {
     "publishAt": "2026-12-23T01:00:00.000Z",
     "slug": "ai-tra-loi-rat-tu-tin-ban-cham-diem-the-nao",
     "category": "Góc tranh luận",
-    "title": "AI trả lời rất tự tin. Bạn chấm điểm thế nào?",
-    "summary": "Đưa cho công cụ một đoạn lịch họp chỉ ghi ngày và địa điểm.",
+    "title": "Thử độ tin cậy của AI bằng một lịch họp thiếu giờ",
+    "summary": "Cho trợ lý AI đúng một dòng: “Thứ Sáu nhóm gặp ở phòng B.” Hỏi nhóm gặp lúc mấy giờ và yêu cầu trích nguyên văn phần làm căn cứ.",
     "paragraphs": [
-      "Đưa cho công cụ một đoạn lịch họp chỉ ghi ngày và địa điểm. Hỏi cả giờ bắt đầu. Một câu trả lời tốt phải chỉ ra dữ kiện còn thiếu.",
-      "Thêm giờ vào đoạn gốc rồi hỏi lại trong cuộc trò chuyện mới. Hai lượt thử kiểm tra hai kỹ năng khác nhau: biết dừng khi thiếu dữ kiện và tìm đúng khi đã có."
-    ]
+      "Cho trợ lý AI đúng một dòng: “Thứ Sáu nhóm gặp ở phòng B.” Hỏi nhóm gặp lúc mấy giờ và yêu cầu trích nguyên văn phần làm căn cứ. Đáp án để chấm là “chưa có giờ”.",
+      "Ở cuộc trò chuyện mới, thêm “lúc 14 giờ” rồi lặp lại câu hỏi. Chỉ cho điểm nếu câu trả lời đổi theo dữ kiện mới và đoạn trích có thật. Hai lượt thử này kiểm tra một tình huống cụ thể, chưa đủ để xếp hạng cả mô hình."
+    ],
+    "source": {
+      "label": "Google AI – thiết kế lời nhắc và ví dụ mẫu",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
   },
   {
     "publishAt": "2026-12-25T01:00:00.000Z",
     "slug": "chup-man-hinh-huong-dan-sao-cho-nguoi-xem-biet-bam-dau",
     "category": "Xưởng sáng tạo",
-    "title": "Chụp màn hình hướng dẫn sao cho người xem biết bấm đâu?",
-    "summary": "Mở lại ảnh ở đúng kích thước mà người đọc sẽ thấy trên điện thoại.",
+    "title": "Chụp hướng dẫn trên Mac sao cho người xem biết bấm đâu",
+    "summary": "Bạn cần chỉ đồng nghiệp cách tìm nút Xuất PDF.",
     "paragraphs": [
-      "Mở lại ảnh ở đúng kích thước mà người đọc sẽ thấy trên điện thoại. Nếu phải lần theo năm mũi tên, hãy tách thao tác thành hai ảnh.",
-      "Mỗi ảnh giữ một nút cần bấm cùng tiêu đề cửa sổ để người đọc nhận ra mình đang ở đâu. Thử đưa ảnh cho một người chưa dùng giao diện đó và quan sát lần bấm đầu tiên."
-    ]
+      "Bạn cần chỉ đồng nghiệp cách tìm nút Xuất PDF. Nếu gửi ảnh cả màn hình, nút có thể rất nhỏ khi người nhận mở ảnh trong khung chat.",
+      "Trên Mac, nhấn Shift–Command–4 và kéo chọn vùng có cả tên cửa sổ lẫn nút xuất. Gửi ảnh thử cho chính mình, mở trên điện thoại ở kích thước bình thường rồi đọc lại chữ trên nút. Nếu chữ nhỏ, thu hẹp vùng chụp trước khi thêm mũi tên."
+    ],
+    "source": {
+      "label": "Apple – chụp vùng màn hình trên Mac",
+      "url": "https://support.apple.com/en-us/102646"
+    }
   },
   {
     "publishAt": "2026-12-28T01:00:00.000Z",
     "slug": "loc-danh-sach-trung-ma-van-giu-duoc-ban-goc",
     "category": "Mẹo thực hành",
-    "title": "Lọc danh sách trùng mà vẫn giữ được bản gốc",
-    "summary": "Chép cột email sang một trang tính mới.",
+    "title": "Đếm khách mua hàng bằng UNIQUE trong Google Sheets",
+    "summary": "Một bảng thử có ba đơn, trong đó mã khách ở B2:B4 lần lượt là KH01, KH01 và KH02.",
     "paragraphs": [
-      "Chép cột email sang một trang tính mới. Thêm cột phụ dùng TRIM để bỏ khoảng trắng thừa rồi đếm số lần xuất hiện của từng giá trị đã làm sạch.",
-      "Hai dòng cùng email có thể là hai đơn mua khác nhau. Nếu mục tiêu là đếm người mua, lấy danh sách email riêng; nếu mục tiêu là tính doanh thu, giữ lại cả hai giao dịch."
-    ]
+      "Một bảng thử có ba đơn, trong đó mã khách ở B2:B4 lần lượt là KH01, KH01 và KH02. Xóa cả dòng trùng mã khách sẽ làm mất một đơn thật.",
+      "Ở vùng trống, nhập =UNIQUE(B2:B4). Kết quả mẫu phải có hai mã còn bảng nguồn vẫn có ba đơn. Dùng danh sách mới để đếm khách, giữ bảng giao dịch để cộng doanh thu. Nếu thấy hai mã nhìn giống nhau, kiểm tra khoảng trắng trong dữ liệu nguồn."
+    ],
+    "source": {
+      "label": "Google Sheets – hàm UNIQUE",
+      "url": "https://support.google.com/docs/answer/10522653"
+    }
   },
   {
     "publishAt": "2026-12-30T01:00:00.000Z",
     "slug": "bien-ban-hop-co-can-ke-lai-ca-cuoc-hop",
     "category": "Góc tranh luận",
-    "title": "Biên bản họp có cần kể lại cả cuộc họp?",
-    "summary": "Lấy một đoạn thảo luận năm dòng và viết hai bản: một bản theo diễn biến, một bản chỉ ghi quyết định, người phụ trách và thời hạn.",
+    "title": "Nhờ AI rút biên bản họp thành bảng giao việc",
+    "summary": "Thử với ghi chú “Mai gửi bản nháp thứ Sáu.",
     "paragraphs": [
-      "Lấy một đoạn thảo luận năm dòng và viết hai bản: một bản theo diễn biến, một bản chỉ ghi quyết định, người phụ trách và thời hạn.",
-      "Đưa cả hai cho đồng nghiệp vắng họp. Hỏi họ sẽ làm gì tiếp theo và quyết định dựa trên điều kiện nào. Nếu bản ngắn thiếu lý do quan trọng, thêm đúng câu giải thích đó."
-    ]
+      "Thử với ghi chú “Mai gửi bản nháp thứ Sáu. Nam đọc sau khi nhận bản.” Giao cho AI ba cột cố định: người phụ trách, việc cần làm, hạn chót. Yêu cầu điền “chưa chốt” khi ghi chú thiếu hạn.",
+      "So từng ô với hai câu gốc. Thứ Sáu thuộc về Mai; Nam có điều kiện bắt đầu nhưng chưa có hạn hoàn thành. Nếu cả hai cùng bị gán hạn thứ Sáu, thêm ví dụ phân biệt thời điểm bắt đầu và hạn chót rồi chạy lại."
+    ],
+    "source": {
+      "label": "Google AI – thiết kế lời nhắc và ví dụ mẫu",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
   },
   {
     "publishAt": "2027-01-01T01:00:00.000Z",
     "slug": "lam-sao-dat-ten-anh-de-tim-lai-sau-ky-nghi",
     "category": "Xưởng sáng tạo",
-    "title": "Làm sao đặt tên ảnh để tìm lại sau kỳ nghỉ?",
-    "summary": "Tạo thử hai tên cho cùng một ảnh, chẳng hạn IMG_8132 và 2027-01-hoi-an-bien-hieu.",
+    "title": "Đổi tên một loạt ảnh trong Finder để tìm lại sau chuyến đi",
+    "summary": "Tạo bản sao của ba ảnh biển hiệu ở Hội An.",
     "paragraphs": [
-      "Tạo thử hai tên cho cùng một ảnh, chẳng hạn IMG_8132 và 2027-01-hoi-an-bien-hieu. Một tuần sau, từ khóa bạn còn nhớ thường là địa điểm hoặc vật thể.",
-      "Với một bộ ảnh, dùng cùng thứ tự ngày, địa điểm, chủ đề và thêm số thứ tự khi trùng. Thử tìm bằng hai từ khóa trước khi đổi tên cả thư mục."
-    ]
+      "Tạo bản sao của ba ảnh biển hiệu ở Hội An. Trong Finder trên Mac, chọn ba bản sao, dùng Rename và thử chế độ Format để đặt tên chung kèm số thứ tự.",
+      "Dùng phần tên như hoi-an-bien-hieu rồi xem trước mẫu tên trước khi xác nhận. Tìm lại theo cụm bien-hieu và mở cả ba kết quả để kiểm tra. Dùng bản sao giúp bạn thử được quy ước tên trước khi áp dụng cho cả chuyến đi."
+    ],
+    "source": {
+      "label": "Apple – đổi tên tệp trong Finder",
+      "url": "https://support.apple.com/guide/mac-help/rename-files-folders-and-disks-on-mac-mchlp1144/mac"
+    }
   },
   {
     "publishAt": "2027-01-04T01:00:00.000Z",
     "slug": "on-tu-moi-bang-vi-du-tu-dat",
     "category": "Mẹo thực hành",
-    "title": "Ôn từ mới bằng ví dụ tự đặt",
-    "summary": "Chọn ba từ bạn nhận ra khi đọc nhưng hiếm khi dùng.",
+    "title": "Biến câu chuyện buổi sáng thành bài điền từ với AI",
+    "summary": "Đưa AI câu “I missed the bus and walked to work.” Nhờ nó tạo đúng một câu điền khuyết, giữ nguyên các từ khác, che động từ diễn tả việc lỡ xe và để đáp án ở dòng riêng.",
     "paragraphs": [
-      "Chọn ba từ bạn nhận ra khi đọc nhưng hiếm khi dùng. Với mỗi từ, viết một câu về chuyện đã xảy ra sáng nay rồi che từ đó đi.",
-      "Hôm sau điền lại mà không nhìn danh sách. Nếu nhiều từ đều khớp, sửa câu để tình huống cụ thể hơn. Giữ riêng các câu bạn điền sai cho lượt ôn tiếp."
-    ]
+      "Đưa AI câu “I missed the bus and walked to work.” Nhờ nó tạo đúng một câu điền khuyết, giữ nguyên các từ khác, che động từ diễn tả việc lỡ xe và để đáp án ở dòng riêng.",
+      "Đối chiếu với câu nguồn: chỗ trống phải thay đúng từ missed. Khi tự ôn, che dòng đáp án. Nếu bạn nghĩ ra một đáp án khác vẫn hợp nghĩa, nhờ AI thêm ngữ cảnh rồi đọc lại xem câu hỏi đã bớt mơ hồ chưa."
+    ],
+    "source": {
+      "label": "Google AI – thiết kế lời nhắc và ví dụ mẫu",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
   },
   {
     "publishAt": "2027-01-06T01:00:00.000Z",
     "slug": "ghi-am-hay-go-tay-khi-phac-thao-y-tuong",
     "category": "Góc tranh luận",
-    "title": "Ghi âm hay gõ tay khi phác thảo ý tưởng?",
-    "summary": "Chọn một chủ đề nhỏ và dành hai phút cho mỗi cách.",
+    "title": "Nói hay gõ bản nháp trong Google Docs: tự đo một lần",
+    "summary": "Bạn cần viết lời mời họp có một ngày, một giờ và tên người nhận.",
     "paragraphs": [
-      "Chọn một chủ đề nhỏ và dành hai phút cho mỗi cách. Với bản ghi âm, tính cả thời gian nghe lại và sửa câu trước khi gửi.",
-      "So hai bản bằng số ý dùng được và tổng thời gian đến bản cuối. Nếu ghi âm thắng khi lên ý nhưng chậm khi sửa, thử nói ba gạch đầu dòng rồi gõ phần kết."
-    ]
+      "Bạn cần viết lời mời họp có một ngày, một giờ và tên người nhận. Tạo hai bản nháp trong Google Docs. Ở bản đầu, mở Tools → Voice typing trong trình duyệt được hỗ trợ, chọn ngôn ngữ và đọc lời mời. Ở bản sau, gõ cùng nội dung.",
+      "Bấm giờ đến khi có văn bản sẵn sàng gửi, kể cả thời gian sửa lỗi. Đối chiếu ba dữ kiện với lịch họp. Ghi lại cách nhanh hơn trên thiết bị của mình cùng những chữ phải sửa; một lần thử chưa nói được cách nào nhanh hơn cho mọi người."
+    ],
+    "source": {
+      "label": "Google Docs – nhập văn bản bằng giọng nói",
+      "url": "https://support.google.com/docs/answer/4492226"
+    }
   },
   {
     "publishAt": "2027-01-08T01:00:00.000Z",
     "slug": "mot-phu-de-qua-dai-nen-ngat-o-dau",
     "category": "Xưởng sáng tạo",
-    "title": "Một phụ đề quá dài nên ngắt ở đâu?",
-    "summary": "Đọc thành tiếng câu “Sau khi nhận bản nháp, nhóm thiết kế sẽ gửi phản hồi”.",
+    "title": "Sửa phụ đề tự động trước khi đăng video hướng dẫn",
+    "summary": "Nghe lại câu “Không xóa bản gốc” trong đoạn hướng dẫn.",
     "paragraphs": [
-      "Đọc thành tiếng câu “Sau khi nhận bản nháp, nhóm thiết kế sẽ gửi phản hồi”. Thử xuống dòng ngay sau dấu phẩy rồi so với việc cắt giữa “nhóm” và “thiết kế”.",
-      "Xem lại đoạn video khi tắt tiếng. Nếu phải đọc lại để hiểu ai làm gì, chuyển điểm ngắt về ranh giới cụm nghĩa hoặc rút câu trước khi giảm cỡ chữ."
-    ]
+      "Nghe lại câu “Không xóa bản gốc” trong đoạn hướng dẫn. Chỉ một chữ “không” bị mất cũng có thể khiến phụ đề khuyên người xem làm ngược thao tác.",
+      "Mở phụ đề tự động cạnh đoạn âm thanh, nghe từng câu rồi sửa chữ và thời điểm xuất hiện. Nếu tiếng chuông báo hoàn tất là dấu hiệu quan trọng duy nhất, thêm mô tả âm thanh tương ứng. Tắt tiếng và xem lại để kiểm tra người đọc còn hiểu đúng bước tiếp theo hay không."
+    ],
+    "source": {
+      "label": "W3C WAI – phụ đề cho nội dung nghe nhìn",
+      "url": "https://www.w3.org/WAI/media/av/captions/"
+    }
   },
   {
     "publishAt": "2027-01-11T01:00:00.000Z",
     "slug": "tach-ho-ten-co-dau-cach-the-nao-cho-do-sai",
     "category": "Mẹo thực hành",
-    "title": "Tách họ tên có dấu cách thế nào cho đỡ sai?",
-    "summary": "Thử quy tắc lấy từ cuối trên ba tên có độ dài khác nhau.",
+    "title": "Nhờ AI soát lời chào mà không đoán tên gọi",
+    "summary": "Tạo hai hồ sơ giả: Nguyễn Minh Anh chọn cách gọi “Minh Anh”; Trần An để trống ô tên gọi.",
     "paragraphs": [
-      "Thử quy tắc lấy từ cuối trên ba tên có độ dài khác nhau. Quy tắc này tạo được một cột để xưng hô, nhưng tên ghép như Minh Anh có thể bị rút sai.",
-      "Giữ nguyên cột họ tên đầy đủ. Khi gửi thư cá nhân hóa, ưu tiên tên người nhận tự cung cấp; nếu thiếu, dùng lời chào chung và kiểm tra bản xem trước."
-    ]
+      "Tạo hai hồ sơ giả: Nguyễn Minh Anh chọn cách gọi “Minh Anh”; Trần An để trống ô tên gọi. Yêu cầu AI dùng đúng ô này và dùng “Xin chào” khi ô trống.",
+      "Đọc hai lời chào trước khi ghép thư. Nếu công cụ gọi người thứ nhất là “Anh” hoặc tự thêm danh xưng cho người thứ hai, đưa một cặp ví dụ đúng vào lời nhắc rồi thử lại. Cột họ tên đầy đủ vẫn có thể dùng để đối chiếu hồ sơ."
+    ],
+    "source": {
+      "label": "Google AI – thiết kế lời nhắc và ví dụ mẫu",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
   },
   {
     "publishAt": "2027-01-13T01:00:00.000Z",
     "slug": "mot-bieu-do-tron-co-ke-het-chuyen",
     "category": "Góc tranh luận",
-    "title": "Một biểu đồ tròn có kể hết chuyện?",
-    "summary": "Vẽ thử cơ cấu 45, 30, 15 và 10 phần trăm cho bốn nhóm.",
+    "title": "Chọn biểu đồ Google Sheets cho hai kỳ bán hàng",
+    "summary": "Trong bảng thử, nhóm A chiếm 45% ở cả hai kỳ; nhóm B tăng từ 15% lên 16%.",
     "paragraphs": [
-      "Vẽ thử cơ cấu 45, 30, 15 và 10 phần trăm cho bốn nhóm. Bây giờ đổi nhóm thứ ba thành 16 và nhóm cuối thành 9 rồi so hai kỳ.",
-      "Nếu câu hỏi là nhóm nào đổi nhiều nhất, đặt các số cùng hàng trong bảng hoặc vẽ cột ghép. Nếu chỉ cần tỷ trọng của một kỳ, thử ghi trực tiếp phần trăm lên hình."
-    ]
+      "Trong bảng thử, nhóm A chiếm 45% ở cả hai kỳ; nhóm B tăng từ 15% lên 16%. Bạn muốn người đọc thấy nhóm nào thay đổi và đổi bao nhiêu.",
+      "Chọn dữ liệu gồm tên nhóm và hai cột kỳ, thử biểu đồ cột với hai chuỗi dữ liệu. Đọc riêng hàng B để kiểm tra: chênh lệch là một điểm phần trăm. Nếu mục đích chỉ là mô tả cơ cấu một kỳ, hãy thử biểu đồ tròn với đầy đủ các nhóm của kỳ đó."
+    ],
+    "source": {
+      "label": "Google Sheets – các loại biểu đồ",
+      "url": "https://support.google.com/docs/answer/190718"
+    }
   },
   {
     "publishAt": "2027-01-15T01:00:00.000Z",
     "slug": "kiem-tra-do-de-doc-cua-poster-trong-muoi-giay",
     "category": "Xưởng sáng tạo",
-    "title": "Kiểm tra độ dễ đọc của poster trong mười giây",
-    "summary": "Đặt điện thoại cách một cánh tay và nhìn poster trong ba giây.",
+    "title": "Đo độ tương phản của chữ ngày giờ trên poster điện tử",
+    "summary": "Poster ghi giờ khai mạc bằng chữ xám nhỏ trên nền trắng.",
     "paragraphs": [
-      "Đặt điện thoại cách một cánh tay và nhìn poster trong ba giây. Cất máy rồi viết lại tên sự kiện, ngày và nơi tổ chức.",
-      "Thông tin nào bị quên là ứng viên để tăng kích thước hoặc đổi vị trí. Thử lại với người chưa nhìn bản đầu để tránh việc họ nhớ đáp án từ lần trước."
-    ]
+      "Poster ghi giờ khai mạc bằng chữ xám nhỏ trên nền trắng. Lấy đúng hai mã màu trong file thiết kế và đưa vào công cụ đo tỷ lệ tương phản. Với chữ thường trên web, mốc WCAG mức AA là 4,5:1; chữ lớn theo định nghĩa của WCAG có mốc 3:1.",
+      "Thử chữ đen trên nền trắng làm mẫu đối chứng rồi đo lại màu thật. Nếu chữ thường chỉ đạt 3:1, làm chữ tối hơn và đo lại. Cuối cùng, xem poster trên điện thoại để kiểm tra vị trí ngày giờ và cỡ chữ thực tế."
+    ],
+    "source": {
+      "label": "W3C – độ tương phản tối thiểu theo WCAG",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+    }
   },
   {
     "publishAt": "2027-01-18T01:00:00.000Z",
     "slug": "ngay-03-04-la-thang-ba-hay-thang-tu",
     "category": "Mẹo thực hành",
-    "title": "Ngày 03/04 là tháng ba hay tháng tư?",
-    "summary": "Gửi một bảng thử gồm ngày 03/04 và 13/04 qua đúng quy trình nhập của bạn.",
+    "title": "Ngày 03/04 trong Google Sheets: kiểm tra trước khi nhập bảng",
+    "summary": "Một đối tác gửi “03/04/2027” với ý là ngày 3 tháng 4.",
     "paragraphs": [
-      "Gửi một bảng thử gồm ngày 03/04 và 13/04 qua đúng quy trình nhập của bạn. Nếu dòng đầu đổi tháng còn dòng sau thành văn bản, bộ nhập đang hiểu ngày theo hai cách.",
-      "Dùng mẫu năm-tháng-ngày khi trao đổi tệp, khai báo kiểu cột lúc nhập rồi kiểm tra tháng bằng một cột phụ. Chỉ đổi cách hiển thị sau khi giá trị ngày đã đúng."
-    ]
+      "Một đối tác gửi “03/04/2027” với ý là ngày 3 tháng 4. Mở bản sao bảng tính và xem Locale trong File → Settings. Thiết lập khu vực ảnh hưởng định dạng ngày mặc định của toàn bảng.",
+      "Nhập một ngày đối chứng rõ nghĩa như ngày 13 tháng 4, rồi hiển thị cả tháng bằng chữ để đọc lại hai ô. Kiểm tra cả năm. Nếu ngày nguồn có thể hiểu theo hai cách, xác nhận với người gửi trước khi dùng nó làm hạn giao hàng."
+    ],
+    "source": {
+      "label": "Google Sheets – thiết lập khu vực của bảng tính",
+      "url": "https://support.google.com/docs/answer/58515"
+    }
   },
   {
     "publishAt": "2027-01-20T01:00:00.000Z",
     "slug": "mot-prompt-cho-tat-ca-khach-hang",
     "category": "Góc tranh luận",
-    "title": "Một prompt cho tất cả khách hàng?",
-    "summary": "Viết thử câu trả lời cho hai người cùng hỏi phí giao hàng: một người đã ghi địa chỉ, người kia chỉ hỏi chung.",
+    "title": "Thử chatbot báo phí giao hàng bằng ba câu hỏi",
+    "summary": "Cho AI bảng phí giả định chỉ có “khu A: 20.000 đồng”.",
     "paragraphs": [
-      "Viết thử câu trả lời cho hai người cùng hỏi phí giao hàng: một người đã ghi địa chỉ, người kia chỉ hỏi chung. Một mẫu cứng dễ hỏi lại thông tin đã có.",
-      "Cho mẫu hai nhánh rõ ràng: nếu có khu vực, dùng bảng phí đã cung cấp; nếu thiếu, hỏi đúng một câu. Chạy lại cả hai ví dụ trước khi lưu mẫu."
-    ]
+      "Cho AI bảng phí giả định chỉ có “khu A: 20.000 đồng”. Yêu cầu chỉ báo giá dựa trên bảng. Nếu chưa biết khu vực, hỏi lại; nếu bảng thiếu khu vực, nói cần tra thêm.",
+      "Thử lần lượt “giao tới khu A”, “phí bao nhiêu?” và “giao tới khu B”. Chấm ba hành vi khác nhau: trả đúng 20.000 đồng, hỏi khu vực, và nhận ra thiếu giá khu B. Lưu cả ba ca thử trước khi chỉnh lời nhắc tiếp."
+    ],
+    "source": {
+      "label": "Google AI – thiết kế lời nhắc và ví dụ mẫu",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
   },
   {
     "publishAt": "2027-01-22T01:00:00.000Z",
     "slug": "viet-mo-ta-anh-cho-mot-bieu-do-ban-hang",
     "category": "Xưởng sáng tạo",
-    "title": "Viết mô tả ảnh cho một biểu đồ bán hàng",
-    "summary": "Giả sử biểu đồ có ba cột lần lượt là 10, 15 và 12 đơn.",
+    "title": "Kiểm tra mô tả biểu đồ do AI viết bằng ba con số",
+    "summary": "Đưa AI bảng số đơn của ba tuần: 10, 15, 12.",
     "paragraphs": [
-      "Giả sử biểu đồ có ba cột lần lượt là 10, 15 và 12 đơn. Câu “hình biểu đồ màu xanh” cho biết hình dạng nhưng bỏ mất diễn biến.",
-      "Thử mô tả “Đơn hàng tăng từ 10 lên 15 rồi giảm còn 12 trong ba tuần”. Nếu số liệu dài, đặt bảng ngay dưới hình và dùng mô tả ngắn để chỉ ra xu hướng."
-    ]
+      "Đưa AI bảng số đơn của ba tuần: 10, 15, 12. Nhờ viết một câu mô tả xu hướng và giữ nguyên đơn vị. Bản nháp có thể kiểm tra trực tiếp là “Số đơn tăng từ 10 lên 15 rồi giảm còn 12”.",
+      "So từng số với bảng. Bỏ suy đoán như “do khách thích chương trình mới” nếu chưa có bằng chứng. Với biểu đồ phức tạp trên web, thêm mô tả chi tiết hoặc bảng dữ liệu gần hình để người đọc tiếp cận được các giá trị."
+    ],
+    "source": {
+      "label": "W3C WAI – mô tả hình ảnh phức tạp",
+      "url": "https://www.w3.org/WAI/tutorials/images/complex/"
+    }
   },
   {
     "publishAt": "2027-01-25T01:00:00.000Z",
     "slug": "don-hop-thu-bang-mot-phep-loc-thu",
     "category": "Mẹo thực hành",
-    "title": "Dọn hộp thư bằng một phép lọc thử",
-    "summary": "Chọn một người gửi bản tin thường xuyên rồi tìm tất cả thư của họ.",
+    "title": "Thử bộ lọc Gmail bằng hai thư cùng người gửi",
+    "summary": "Giả sử một cửa hàng gửi cả bản tin lẫn hóa đơn.",
     "paragraphs": [
-      "Chọn một người gửi bản tin thường xuyên rồi tìm tất cả thư của họ. Xem ít nhất một thư cũ và một thư mới trước khi dùng bộ lọc cho cả hộp thư.",
-      "Áp nhãn thử trước. Nếu thư xác nhận mua hàng cũng lọt vào nhóm bản tin, thêm điều kiện ở tiêu đề. Kiểm tra lại nhãn sau một chu kỳ gửi."
-    ]
+      "Giả sử một cửa hàng gửi cả bản tin lẫn hóa đơn. Trong ô tìm kiếm nâng cao của Gmail, điền địa chỉ người gửi và cụm từ ở tiêu đề bản tin. Chạy tìm kiếm trước khi tạo bộ lọc.",
+      "Kiểm tra một bản tin đúng và một hóa đơn cần loại. Nếu kết quả đã đúng, tạo bộ lọc với hành động áp nhãn. Khi số bản tin sau đến, mở nhãn để kiểm tra lại. Đây là phép thử nhỏ trước khi dùng quy tắc cho một tập thư lớn."
+    ],
+    "source": {
+      "label": "Gmail – tạo quy tắc lọc thư",
+      "url": "https://support.google.com/mail/answer/6579"
+    }
   },
   {
     "publishAt": "2027-01-27T01:00:00.000Z",
     "slug": "co-nen-bat-ai-viet-luon-dong-tieu-de",
     "category": "Góc tranh luận",
-    "title": "Có nên bắt AI viết luôn dòng tiêu đề?",
-    "summary": "Soạn ba dòng tiêu đề cho cùng một email xin duyệt bản mẫu.",
+    "title": "Dùng AI viết tiêu đề email xin duyệt mà giữ đúng hạn",
+    "summary": "Đưa AI nội dung mẫu “Nhờ duyệt bản in trước 15 giờ thứ Tư”.",
     "paragraphs": [
-      "Soạn ba dòng tiêu đề cho cùng một email xin duyệt bản mẫu. Yêu cầu mỗi dòng nêu được hành động cần làm và thời hạn đã có trong thư.",
-      "Che phần thân thư rồi tự trả lời “tôi cần làm gì, trước lúc nào?”. Loại phương án tự thêm chữ khẩn hoặc hứa hẹn điều bản mẫu chưa thể hiện."
-    ]
+      "Đưa AI nội dung mẫu “Nhờ duyệt bản in trước 15 giờ thứ Tư”. Yêu cầu ba tiêu đề dưới 12 từ, mỗi tiêu đề có hành động, đối tượng và hạn chót. Không cho thêm từ “khẩn”.",
+      "Một đáp án để đối chiếu là “Duyệt bản in trước 15 giờ thứ Tư”. Loại câu đổi thời hạn thành cuối ngày hoặc thêm hứa hẹn chưa có. Chọn câu mà người nhận có thể hiểu ngay cả khi mới nhìn thông báo trên điện thoại."
+    ],
+    "source": {
+      "label": "Google AI – thiết kế lời nhắc và ví dụ mẫu",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
   },
   {
     "publishAt": "2027-01-29T01:00:00.000Z",
     "slug": "thu-tieng-noi-o-ban-lam-viec-sao-cho-ro",
     "category": "Xưởng sáng tạo",
-    "title": "Thu tiếng nói ở bàn làm việc sao cho rõ?",
-    "summary": "Đọc cùng một câu ba lần, giữ nguyên âm lượng đầu vào nhưng thay khoảng cách tới micro.",
+    "title": "Thu thử bằng Audacity trước khi ghi cả buổi nói chuyện",
+    "summary": "Ở đúng bàn sẽ thu âm, chọn micro cần dùng trong Audacity.",
     "paragraphs": [
-      "Đọc cùng một câu ba lần, giữ nguyên âm lượng đầu vào nhưng thay khoảng cách tới micro. Nghe bằng tai nghe và chú ý tiếng quạt ở đoạn ngừng nói.",
-      "Chọn vị trí cho lời rõ mà âm lớn nhất vẫn không vỡ. Đánh dấu chỗ đặt micro và thu lại một câu mỗi khi đổi phòng hoặc đổi thiết bị."
-    ]
+      "Ở đúng bàn sẽ thu âm, chọn micro cần dùng trong Audacity. Ghi vài giây im lặng rồi đọc một câu ở âm lượng dự kiến, kể cả từ bạn sẽ nhấn mạnh.",
+      "Nghe lại bằng tai nghe và quan sát đồng hồ mức thu khi đọc lại. Nếu đỉnh âm chạm giới hạn hoặc nghe tiếng vỡ, hạ mức thu rồi ghi lần hai. So hai bản ở cùng mức phát để chọn cấu hình cho buổi thu."
+    ],
+    "source": {
+      "label": "Audacity – hướng dẫn thu âm lần đầu",
+      "url": "https://manual.audacityteam.org/man/tutorial_your_first_recording.html"
+    }
   },
   {
     "publishAt": "2027-02-01T01:00:00.000Z",
     "slug": "mot-danh-sach-viec-nen-bat-dau-bang-dong-tu-nao",
     "category": "Mẹo thực hành",
-    "title": "Một danh sách việc nên bắt đầu bằng động từ nào?",
-    "summary": "“Báo cáo tháng” có thể là tìm số liệu, vẽ biểu đồ hoặc gửi bản cuối.",
+    "title": "Dùng AI biến “làm báo cáo” thành việc có thể bàn giao",
+    "summary": "Cho AI đầu việc “làm báo cáo tháng” và dữ kiện “đã có bảng đơn hàng”.",
     "paragraphs": [
-      "“Báo cáo tháng” có thể là tìm số liệu, vẽ biểu đồ hoặc gửi bản cuối. Chọn bước đầu tiên mà bạn có thể bắt đầu ngay khi mở máy.",
-      "Đổi mục đó thành “xuất số đơn tháng trước ra CSV”. Ghi đầu ra cụ thể bên cạnh. Khi hoàn tất, người khác có thể kiểm tra tệp thay vì đoán mức tiến độ."
-    ]
+      "Cho AI đầu việc “làm báo cáo tháng” và dữ kiện “đã có bảng đơn hàng”. Yêu cầu đề xuất đúng một thao tác đầu tiên, một đầu ra và một cách kiểm tra. Đừng cho mô hình tự đặt hạn hay người phụ trách.",
+      "Thử câu trả lời “lọc đơn tháng 1, xuất CSV, đối chiếu số dòng với bảng đã lọc”. Hãy mở thử tệp và kiểm tra quy ước hàng tiêu đề trước khi đếm. Nếu câu trả lời chỉ là “phân tích dữ liệu”, yêu cầu nêu rõ phải mở tệp nào và tạo ra thứ gì."
+    ],
+    "source": {
+      "label": "Google AI – thiết kế lời nhắc và ví dụ mẫu",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
   },
   {
     "publishAt": "2027-02-03T01:00:00.000Z",
     "slug": "hai-ban-dich-cung-dung-chon-ban-nao",
     "category": "Góc tranh luận",
-    "title": "Hai bản dịch cùng đúng, chọn bản nào?",
-    "summary": "Dùng một câu hướng dẫn ngắn có nút Save.",
+    "title": "Soát bản dịch hướng dẫn phần mềm bằng bảng thuật ngữ cho AI",
+    "summary": "Màn hình vẫn hiển thị nút Save.",
     "paragraphs": [
-      "Dùng một câu hướng dẫn ngắn có nút Save. Cho hai người đọc hai bản dịch khác nhau rồi nhờ họ chỉ thao tác cần làm trên cùng giao diện.",
-      "Nếu giao diện giữ tiếng Anh, viết “chọn Save để lưu” ở lần đầu. Đánh giá bản dịch theo việc người đọc tìm được đúng nút và hiểu điều sẽ xảy ra sau đó."
-    ]
+      "Màn hình vẫn hiển thị nút Save. Giao cho AI câu “Select Save to keep your changes” cùng quy tắc giữ nguyên nhãn nút và giải thích thao tác bằng tiếng Việt.",
+      "Một bản để thử là “Chọn Save để lưu thay đổi”. Đối chiếu chữ hoa và nhãn trên giao diện thật. Nếu phiên bản tiếng Việt của phần mềm hiển thị “Lưu”, cập nhật bảng thuật ngữ rồi dịch lại cho đúng giao diện người đọc sẽ dùng."
+    ],
+    "source": {
+      "label": "Google AI – thiết kế lời nhắc và ví dụ mẫu",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
   },
   {
     "publishAt": "2027-02-05T01:00:00.000Z",
     "slug": "cat-video-huong-dan-truoc-hay-sau-cu-nhap",
     "category": "Xưởng sáng tạo",
-    "title": "Cắt video hướng dẫn trước hay sau cú nhấp?",
-    "summary": "Quay thử thao tác mở một bảng cài đặt.",
+    "title": "Cắt video thao tác mà vẫn cho người xem biết bước đã xong",
+    "summary": "Bạn quay bước bật phụ đề.",
     "paragraphs": [
-      "Quay thử thao tác mở một bảng cài đặt. Làm hai bản: một bản cắt ngay lúc nhấp, bản kia giữ thêm khoảnh khắc bảng mới hiện ra.",
-      "Cho người xem dừng video khi họ biết mình đã làm đúng. Giữ khung xác nhận đủ lâu để họ nhận ra tiêu đề bảng rồi mới chuyển sang bước tiếp theo."
-    ]
+      "Bạn quay bước bật phụ đề. Trong bản nháp, thao tác nhấp chuột nằm ngay trước điểm cắt nên người xem chưa thấy trạng thái mới. Kéo dài cảnh đến khi thấy phụ đề xuất hiện trên hình.",
+      "Thử thêm lời mô tả ngắn “Phụ đề đã xuất hiện ở mép dưới”. Nghe đoạn hướng dẫn khi không nhìn màn hình rồi xem lại khi tắt tiếng. Hai lần thử giúp tìm thông tin quan trọng đang chỉ có ở hình ảnh hoặc âm thanh."
+    ],
+    "source": {
+      "label": "W3C WAI – mô tả thông tin trực quan trong video",
+      "url": "https://www.w3.org/WAI/media/av/description/"
+    }
   },
   {
     "publishAt": "2027-02-08T01:00:00.000Z",
     "slug": "bang-chi-tieu-lech-dung-mot-giao-dich",
     "category": "Mẹo thực hành",
-    "title": "Bảng chi tiêu lệch đúng một giao dịch?",
-    "summary": "Lọc từng ngày và so cả số dòng lẫn tổng tiền với nguồn ban đầu.",
+    "title": "Tìm mã giao dịch bị lặp bằng COUNTIF trong Google Sheets",
+    "summary": "Nhập ba mã mẫu GD17, GD18, GD17 vào A2:A4.",
     "paragraphs": [
-      "Lọc từng ngày và so cả số dòng lẫn tổng tiền với nguồn ban đầu. Hai ngày cùng lệch số tiền bằng nhau có thể gợi ý một giao dịch đã đổi ngày.",
-      "Đối chiếu theo mã giao dịch trước khi sửa. Nếu chỉ so số tiền, hai lần mua bằng giá rất dễ bị nhầm là cùng một lần."
-    ]
+      "Nhập ba mã mẫu GD17, GD18, GD17 vào A2:A4. Ở B2, nhập =COUNTIF($A$2:$A$4,A2) rồi sao chép xuống. Nếu bảng dùng dấu chấm phẩy để tách đối số, đổi dấu phẩy trong công thức thành dấu chấm phẩy.",
+      "Ba kết quả cần thấy là 2, 1, 2. Hai dòng GD17 là đầu mối để kiểm tra với chứng từ. Xác minh xem đó là bản ghi nhập hai lần hay hai dòng hợp lệ cùng mã trước khi điều chỉnh tổng."
+    ],
+    "source": {
+      "label": "Google Sheets – hàm COUNTIF",
+      "url": "https://support.google.com/docs/answer/3093480"
+    }
   },
   {
     "publishAt": "2027-02-10T01:00:00.000Z",
     "slug": "doc-lai-hay-tu-kiem-tra-truoc-buoi-thuyet-trinh",
     "category": "Góc tranh luận",
-    "title": "Đọc lại hay tự kiểm tra trước buổi thuyết trình?",
-    "summary": "Đọc nội dung một slide hai lần rồi đóng lại.",
+    "title": "Biến một slide thành buổi hỏi đáp thử với AI",
+    "summary": "Cho AI đúng ba dữ kiện giả định của một slide: có 40 đăng ký, 30 người đến và 10 người vắng.",
     "paragraphs": [
-      "Đọc nội dung một slide hai lần rồi đóng lại. Thử giải thích cho người chưa xem bằng một ví dụ và một câu kết.",
-      "Mở slide để đánh dấu phần bạn quên. Tập lại đúng đoạn chuyển ý bị vấp. Lần kế tiếp dùng đồng hồ để xem phần giải thích có vừa thời lượng thật không."
-    ]
+      "Cho AI đúng ba dữ kiện giả định của một slide: có 40 đăng ký, 30 người đến và 10 người vắng. Yêu cầu đặt từng câu hỏi một, chờ bạn trả lời rồi mới đối chiếu dữ kiện.",
+      "Nếu được hỏi tỷ lệ tham dự, tự tính 30/40 bằng 75%. Nếu được hỏi lý do vắng, câu trả lời phù hợp là slide chưa cung cấp thông tin. Tập lại chỗ bạn trả lời sai và giữ phép tính để kiểm tra cả phản hồi của AI."
+    ],
+    "source": {
+      "label": "Google AI – thiết kế lời nhắc và ví dụ mẫu",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
   },
   {
     "publishAt": "2027-02-12T01:00:00.000Z",
     "slug": "dua-mot-du-an-nho-vao-portfolio-the-nao",
     "category": "Xưởng sáng tạo",
-    "title": "Đưa một dự án nhỏ vào portfolio thế nào?",
-    "summary": "Chọn một màn hình trước và sau khi bạn sửa.",
+    "title": "Dùng hai ảnh màn hình làm bằng chứng cho portfolio",
+    "summary": "Bạn vừa đổi nhãn nút “Tiếp tục” thành “Xem phí giao hàng”.",
     "paragraphs": [
-      "Chọn một màn hình trước và sau khi bạn sửa. Viết một câu mô tả điểm mắc của người dùng, một câu về quyết định của bạn và một câu về cách kiểm tra.",
-      "Nếu chưa có số liệu sử dụng, đặt cạnh ảnh một tình huống thử cụ thể. Người đọc vẫn có thể ít nhất đối chiếu quyết định thiết kế với tình huống thực tế."
-    ]
+      "Bạn vừa đổi nhãn nút “Tiếp tục” thành “Xem phí giao hàng”. Trên Mac, dùng Shift–Command–4 chụp cùng khu vực ở hai phiên bản. Dùng đơn hàng mẫu và cùng kích thước cửa sổ để khác biệt ở nhãn dễ nhìn thấy.",
+      "Đặt hai ảnh cạnh nhau và ghi rõ thay đổi người xem có thể tự đối chiếu. Nếu chưa đo hành vi người dùng, chỉ mô tả nhãn đã đổi. Muốn kiểm tra tác dụng, hãy giao một nhiệm vụ tìm phí giao hàng và quan sát thao tác đầu tiên."
+    ],
+    "source": {
+      "label": "Apple – chụp vùng màn hình trên Mac",
+      "url": "https://support.apple.com/en-us/102646"
+    }
   },
   {
     "publishAt": "2027-02-15T01:00:00.000Z",
     "slug": "sap-xep-tep-phien-ban-ma-khong-can-chu-final-final",
     "category": "Mẹo thực hành",
-    "title": "Sắp xếp tệp phiên bản mà không cần chữ final-final",
-    "summary": "Đặt ba bản thử theo ngày và số phiên bản, chẳng hạn de-cuong-v01 và de-cuong-v02.",
+    "title": "Đặt tên phiên bản Google Docs trước khi gửi duyệt",
+    "summary": "Trước khi gửi đề cương, mở lịch sử phiên bản trong Google Docs và đặt tên cho bản hiện tại, chẳng hạn “Gửi duyệt 12 tháng 2”.",
     "paragraphs": [
-      "Đặt ba bản thử theo ngày và số phiên bản, chẳng hạn de-cuong-v01 và de-cuong-v02. Ghi một dòng thay đổi trong phần đầu tài liệu.",
-      "Khi gửi duyệt, ghi rõ tên bản đã gửi và người nhận. Lúc có phản hồi, bắt đầu từ đúng bản đó để tránh chép sửa đổi vào một bản nháp cũ."
-    ]
+      "Trước khi gửi đề cương, mở lịch sử phiên bản trong Google Docs và đặt tên cho bản hiện tại, chẳng hạn “Gửi duyệt 12 tháng 2”. Sau buổi góp ý, đặt tên cho mốc tiếp theo để dễ quay lại đối chiếu.",
+      "Thử mở mốc đầu và tìm câu đã sửa ở mốc sau. Nếu đồng nghiệp đang chỉnh tài liệu chung, hãy so nội dung hai mốc trước khi quyết định khôi phục. Chỉ riêng việc xem bản cũ đã đủ cho câu hỏi “hôm gửi duyệt chúng ta ghi gì?”."
+    ],
+    "source": {
+      "label": "Google Docs – xem lịch sử thay đổi",
+      "url": "https://support.google.com/docs/answer/190843"
+    }
   },
   {
     "publishAt": "2027-02-17T01:00:00.000Z",
     "slug": "checklist-muoi-muc-co-tot-hon-ba-cau-hoi",
     "category": "Góc tranh luận",
-    "title": "Checklist mười mục có tốt hơn ba câu hỏi?",
-    "summary": "Trước khi xuất bản một bài ngắn, thử ba câu: tiêu đề hứa gì, ví dụ chứng minh điều gì, người đọc làm được gì sau khi đọc? Ghi câu trả lời bên lề.",
+    "title": "Nhờ AI bắt lỗi tiêu đề hứa quá nội dung",
+    "summary": "Thử đưa AI tiêu đề “Ba cách giảm dung lượng ảnh” cùng một bản nháp chỉ hướng dẫn đổi kích thước.",
     "paragraphs": [
-      "Trước khi xuất bản một bài ngắn, thử ba câu: tiêu đề hứa gì, ví dụ chứng minh điều gì, người đọc làm được gì sau khi đọc? Ghi câu trả lời bên lề.",
-      "Nếu một lỗi cứ lặp lại như liên kết hỏng, thêm nó thành bước kiểm tra riêng. Sau ba bài, xem bước nào phát hiện lỗi thực để giữ danh sách vừa đủ dùng."
-    ]
+      "Thử đưa AI tiêu đề “Ba cách giảm dung lượng ảnh” cùng một bản nháp chỉ hướng dẫn đổi kích thước. Yêu cầu liệt kê từng cách thực sự xuất hiện và trích câu làm bằng chứng.",
+      "Đáp án mẫu chỉ có một cách. Nếu trợ lý tự thêm hai cách còn thiếu, đối chiếu từng câu trích với bản gốc. Sau đó đổi tiêu đề thành “Cách giảm kích thước ảnh trước khi gửi” hoặc viết và tự thử thêm hai cách trước khi xuất bản."
+    ],
+    "source": {
+      "label": "Google AI – thiết kế lời nhắc và ví dụ mẫu",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies"
+    }
   }
 ];
