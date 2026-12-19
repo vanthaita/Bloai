@@ -99,6 +99,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [
         ...staticUrls,
         { url: baseUrl + '/doc-nhanh' },
+        { url: baseUrl + '/doc-nhanh/tao-link-utm' },
         ...publishedBriefs().map(b => ({ url: baseUrl + '/doc-nhanh/' + b.slug })),
         ...blogEntries,
     ];

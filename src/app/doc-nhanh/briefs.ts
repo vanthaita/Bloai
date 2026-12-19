@@ -1,3 +1,4 @@
+import { campaignBriefs } from './campaign-briefs';
 import { scheduled } from './scheduled';
 const initialBriefs = [
   {
@@ -38,6 +39,7 @@ const initialBriefs = [
 export function publishedBriefs(now = Date.now()) {
   return [
     ...scheduled.filter(b => Date.parse(b.publishAt) <= now).reverse(),
+    ...campaignBriefs,
     ...initialBriefs,
   ];
 }
