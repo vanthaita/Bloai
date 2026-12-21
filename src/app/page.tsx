@@ -65,15 +65,17 @@ export const metadata = {
 };
 
 export default async function Home() {
-    // Parallel fetch for better performance
-    const [featuredData, allPostsData] = await Promise.all([
+    // Scheduled briefs should still render when the blog provider is unavailable.
+    const [featuredData, allPostsData] = await Promise.allSettled([
         api.blog.getAllBlog({ includeContent: false, page: 1, limit: 3 }),
         api.blog.getAllBlog({ includeContent: false, page: 1, limit: 18 }),
     ]);
 
-    const featuredPosts = featuredData.blogs || [];
-    const allPostsForCrawlers = allPostsData.blogs || [];
-
+    const allPostsForCrawlers = allPostsData.status === "fulfilled" ? allPostsData.value.blogs : [];
+    const featuredPosts = featuredData.status === "fulfilled" ? featuredData.value.blogs : allPostsForCrawlers.slice(0, 3);
+    if (featuredData.status === "rejected" || allPostsData.status === "rejected") {
+        console.error("Homepage blog feed unavailable");
+    }
     return (
         <main className="flex flex-col min-h-screen bg-slate-50/50 text-slate-900 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:16px_16px]">
             <h1 className="sr-only">Bloai Blog - Tin tức AI và công nghệ mới nhất</h1>
